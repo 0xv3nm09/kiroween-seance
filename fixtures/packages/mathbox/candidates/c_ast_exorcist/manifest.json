@@ -1,0 +1,7 @@
+{
+  "candidate": "candidate/c",
+  "branch": "candidate/c-ast-exorcist",
+  "strategy": "ast-exorcist",
+  "claim": "Exorcise CVE-2026-00042: replace eval with a strict AST walk — identical results and error types on the whole clean surface; the introspection class rejected outright.",
+  "intended_fixes": []
+}

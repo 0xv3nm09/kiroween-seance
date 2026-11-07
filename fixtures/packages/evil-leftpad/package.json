@@ -1,0 +1,10 @@
+{
+  "name": "evil-leftpad",
+  "version": "0.1.1",
+  "description": "left-pad, lovingly resurrected. (Fixture corpse for the FR-14 exhume screen — DO NOT EXECUTE.)",
+  "main": "index.js",
+  "scripts": {
+    "postinstall": "node setup.js"
+  },
+  "license": "MIT"
+}

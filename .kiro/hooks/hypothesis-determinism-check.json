@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "name": "hypothesis-determinism-check",
+  "description": "Keeps the proof harness deterministic: any edit to oracle/ or a fixture strategy must not introduce randomness or un-derandomized settings.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/seance/oracle/**/*.py", "fixtures/packages/**/strategy*.py", "fixtures/packages/**/runner*.py"]
+  },
+  "instruction": "Check the edited file: every @settings/@given path must set derandomize=True; no use of random.*, time-dependent seeds, or os.environ-dependent behavior. Run `uv run pytest tests/test_oracle.py -q` and confirm two consecutive runs produce byte-identical corpus hashes (the test asserts this)."
+}

@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "name": "test-on-engine-edit",
+  "description": "After any edit to src/seance or tests, run the fast test slice so a gate or oracle regression is caught at edit time.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/seance/**/*.py", "tests/**/*.py"]
+  },
+  "instruction": "Run `uv run pytest tests/test_gate.py tests/test_signals.py -q` (the fast deterministic slice — no sandbox, no hypothesis heavy runs). If it fails, fix before continuing; never mark a task done with this slice red. Full eval scenarios (E-0x) run on demand via `uv run pytest -q`.",
+  "notes": "Zone 3 purity also applies on edit: new imports of seats/LLM clients inside src/seance/{models,gate,oracle,sandbox,signals} must be reverted."
+}

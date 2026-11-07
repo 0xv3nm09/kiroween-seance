@@ -1,0 +1,23 @@
+# python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+
+# engine artifacts (run outputs are reproducible; ledger + PR drafts under runs/)
+runs/
+
+# os
+.DS_Store
+Thumbs.db
+
+# NOTE: .kiro/ is deliberately NOT gitignored — Kiroween requires it in the repo.
+
+# local artifacts (never ship)
+/.seance-src.tgz
+
+# local-only material (never public): strategy docs, reviews, reminders
+/local/

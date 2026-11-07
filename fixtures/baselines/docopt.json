@@ -1,0 +1,6 @@
+{
+  "target": "pypi:docopt",
+  "kind": "oracle-corpus-selfcheck",
+  "count": 48,
+  "note": "docopt's sdist ships no runnable test suite. The captured 'original suite' (FR-05) is the oracle-corpus self-check: the corpse must reproduce its own captured outputs under the current environment. If it cannot, every candidate is INCONCLUSIVE (E-09) — never a false safe."
+}

@@ -1,0 +1,10 @@
+{
+  "watch": [
+    { "name": "fastify", "ecosystem": "npm" },
+    { "name": "node-sass", "ecosystem": "npm" },
+    { "name": "nose", "ecosystem": "pypi" },
+    { "name": "docopt", "ecosystem": "pypi" },
+    { "name": "mathbox-cli", "ecosystem": "pypi" }
+  ],
+  "note": "The standing watch's dependency list — in production this is your lockfile. fastify is alive (control); the rest are dead (staged or already known)."
+}

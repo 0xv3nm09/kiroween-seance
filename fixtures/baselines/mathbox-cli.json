@@ -1,0 +1,6 @@
+{
+  "target": "pypi:mathbox-cli",
+  "kind": "oracle-corpus-selfcheck",
+  "count": 48,
+  "note": "Fixture corpse. Oracle-corpus self-check as for mathbox; the parent oracle is captured against the corpse's own (dead) dependency."
+}

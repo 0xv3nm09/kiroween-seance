@@ -1,0 +1,14 @@
+{
+  "name": "istanbul",
+  "ecosystem": "npm",
+  "latest_version": "0.4.5",
+  "license": "BSD-3-Clause",
+  "summary": "The original JS code coverage tool. Superseded by nyc, which still carries its corpse inside.",
+  "last_release": "2016-01-18",
+  "deprecation_notice": "istanbul is unmaintained; use nyc.",
+  "dependents": 210000,
+  "open_cves": 1,
+  "cve_ids": ["CVE-2022-25860"],
+  "months_dead": 130,
+  "mal_advisories": []
+}

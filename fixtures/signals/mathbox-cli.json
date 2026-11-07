@@ -1,0 +1,14 @@
+{
+  "name": "mathbox-cli",
+  "ecosystem": "pypi",
+  "latest_version": "0.2.0",
+  "license": "MIT",
+  "summary": "Pretty-printer for mathbox expressions. Dead because mathbox died — the canonical 'my dep froze' corpse.",
+  "last_release": "2020-04-02",
+  "deprecation_notice": "Unmaintained; depends on the unmaintained mathbox. Broken wherever mathbox is.",
+  "dependents": 410,
+  "open_cves": 0,
+  "cve_ids": [],
+  "months_dead": 79,
+  "mal_advisories": []
+}

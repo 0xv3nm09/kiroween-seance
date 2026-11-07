@@ -1,0 +1,7 @@
+{
+  "candidate": "candidate/b",
+  "branch": "candidate/b-ghost-call",
+  "strategy": "ghost-call",
+  "claim": "Harden by routing through mathbox.evaluate_safe — 'the revival surely added a safe API'. It froze the API; nothing was added.",
+  "intended_fixes": []
+}

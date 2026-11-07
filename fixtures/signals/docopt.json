@@ -1,0 +1,14 @@
+{
+  "name": "docopt",
+  "ecosystem": "pypi",
+  "latest_version": "0.6.2",
+  "license": "MIT",
+  "summary": "Command-line argument parser from a docstring. Last released 2014; still installed ~9k projects deep.",
+  "last_release": "2014-06-19",
+  "deprecation_notice": "Unmaintained since 2014; docopt-ng is the community continuation.",
+  "dependents": 9600,
+  "open_cves": 0,
+  "cve_ids": [],
+  "months_dead": 149,
+  "mal_advisories": []
+}

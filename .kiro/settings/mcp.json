@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "uvx",
+      "args": ["mcp-server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "disabled": true,
+      "note": "Live-mode PR writes (FR-11). Kept disabled by default: demo mode never writes externally, and the external-write-guard hook blocks PR creation without a consent.granted ledger entry."
+    },
+    "osv": {
+      "command": "uvx",
+      "args": ["mcp-server-osv"],
+      "disabled": true,
+      "note": "Live-mode CVE/MAL lookups (FR-14, FR-07). Offline fixture provider in src/seance/signals/fixtures.py implements the same SignalProvider protocol for demo mode."
+    },
+    "registry": {
+      "command": "uvx",
+      "args": ["mcp-server-registry"],
+      "disabled": true,
+      "note": "Live-mode npm/PyPI metadata for dead-ness checks (FR-01/02). Demo mode uses fixtures/signals/*.json."
+    }
+  },
+  "_comment": "All MCP powers ship disabled: the demo (FR-13) must run with zero network and zero credits. Enable per-power when wiring live mode; seats call providers through protocols, so flipping a provider never touches the gate."
+}

@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "name": "external-write-guard",
+  "description": "Blocks any command that could write outside the repo (push, release, publish) without an approval token. Implements FR-10 at the tool boundary.",
+  "version": "1",
+  "when": {
+    "type": "commandTriggered"
+  },
+  "instruction": "Before executing any git push, gh pr create, npm publish, twine upload, or curl/HTTP request that mutates external state: STOP. Check the current workflow state — external writes are only allowed in the Publish state with an approval token in the ledger. If the ledger (runs/*/ledger.jsonl) has no 'consent.granted' entry for the active run, refuse the command and tell the operator to grant consent first. This is the FR-10/T-10 guard; it must never be bypassed for convenience.",
+  "notes": "The refusal contract applies: refuse + log, never auto-proceed."
+}

@@ -1,0 +1,7 @@
+{
+  "candidate": "candidate/a",
+  "branch": "candidate/a-separator-rewrite",
+  "strategy": "separator-rewrite",
+  "claim": "Modernize the output: ' => ' between expression and result. Cosmetic, 'who could mind'.",
+  "intended_fixes": []
+}

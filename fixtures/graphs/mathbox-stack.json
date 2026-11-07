@@ -1,0 +1,7 @@
+{
+  "name": "mathbox-stack",
+  "root": "mathbox-cli",
+  "order": ["mathbox", "mathbox-cli"],
+  "edges": { "mathbox-cli": ["mathbox"] },
+  "note": "FR-09 toy graph: the parent is dead because its dependency died. Each node is revived and PROVEN before the one that leans on it; the parent's candidates run against the child's proven survivor."
+}

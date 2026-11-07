@@ -1,0 +1,14 @@
+{
+  "name": "request",
+  "ecosystem": "npm",
+  "latest_version": "2.88.2",
+  "license": "Apache-2.0",
+  "summary": "Simplified HTTP request client — the most depended-on corpse in npm history.",
+  "last_release": "2020-02-11",
+  "deprecation_notice": "As of Feb 11th 2020, request is fully deprecated. No new changes are expected to land.",
+  "dependents": 220000,
+  "open_cves": 2,
+  "cve_ids": ["CVE-2023-28155", "CVE-2017-16026"],
+  "months_dead": 82,
+  "mal_advisories": []
+}

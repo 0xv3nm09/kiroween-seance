@@ -1,0 +1,45 @@
+{
+  "name": "mathbox",
+  "ecosystem": "pypi",
+  "kind": "target-harness",
+  "corpse_dir": ".",
+  "module": "mathbox",
+  "public_modules": ["mathbox.py"],
+  "entry": "evaluate(expr)",
+  "runner": "runner.py",
+  "strategy": "strategy.py",
+  "language": "python",
+  "note": "Fixture corpse: a tiny unmaintained calculator (in the spirit of eval-based micro-libs). Its CVE-2026-00042 is real code, not real history: eval() with emptied builtins is escapeable via attribute introspection — the exact class the exorcist must close.",
+  "security": {
+    "advisory": "CVE-2026-00042",
+    "fixture_cve": true,
+    "malicious_key": "malicious",
+    "claim": "Every payload in the malicious class must change behaviour (the path closes); every clean input must hold byte-for-byte."
+  },
+  "candidates": [
+    {
+      "name": "candidate/a",
+      "strategy": "decimal-precision",
+      "dir": "candidates/a_decimal_precision",
+      "claim": "Upgrade correctness: return Decimal for non-integral results. 'More precise, same API.'"
+    },
+    {
+      "name": "candidate/b",
+      "strategy": "blacklist-filter",
+      "dir": "candidates/b_blacklist_filter",
+      "claim": "Minimal security patch: block the '__import__' pattern. Keeps eval, 'so nothing else changes'."
+    },
+    {
+      "name": "candidate/c",
+      "strategy": "ast-exorcist",
+      "dir": "candidates/c_ast_exorcist",
+      "claim": "Exorcise the CVE: replace eval with a strict AST walk — identical results and error types on the whole clean surface, the introspection class rejected outright."
+    }
+  ],
+  "intended_fixes": [
+    {
+      "when_input": { "malicious": true },
+      "note": "CVE-2026-00042: sandbox-escape payloads are now rejected instead of evaluated"
+    }
+  ]
+}

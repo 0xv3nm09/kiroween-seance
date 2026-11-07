@@ -1,0 +1,40 @@
+{
+  "name": "mathbox-cli",
+  "ecosystem": "pypi",
+  "kind": "target-harness",
+  "corpse_dir": ".",
+  "module": "mathbox_cli",
+  "public_modules": ["mathbox_cli.py"],
+  "entry": "format_result(expr)",
+  "runner": "runner.py",
+  "strategy": "strategy.py",
+  "language": "python",
+  "deps": { "mathbox": "SEANCE_DEP_DIR" },
+  "note": "Fixture corpse: dead because its only dependency (mathbox) died. The graph workflow points SEANCE_DEP_DIR at the corpse's own dependency for oracle capture, and at the PROVEN revived child when scoring candidates.",
+  "candidates": [
+    {
+      "name": "candidate/a",
+      "strategy": "separator-rewrite",
+      "dir": "candidates/a_separator_rewrite",
+      "claim": "Modernize the output format: ' => ' reads better. 'Cosmetic, who could mind.'"
+    },
+    {
+      "name": "candidate/b",
+      "strategy": "ghost-call",
+      "dir": "candidates/b_ghost_call",
+      "claim": "Harden by calling mathbox.evaluate_safe — the revival surely added a safe API. (It froze the API; nothing was added.)"
+    },
+    {
+      "name": "candidate/c",
+      "strategy": "port-freeze",
+      "dir": "candidates/c_port_freeze",
+      "claim": "Port onto the PROVEN mathbox revival with the public API frozen: byte-identical rendering, inherited intended fixes only."
+    }
+  ],
+  "intended_fixes": [
+    {
+      "when_input": { "malicious": true },
+      "note": "inherited fix: the revived dependency now rejects sandbox-escape payloads, so the CLI renders them as errors instead of results"
+    }
+  ]
+}

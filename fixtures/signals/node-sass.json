@@ -1,0 +1,14 @@
+{
+  "name": "node-sass",
+  "ecosystem": "npm",
+  "latest_version": "9.0.0",
+  "license": "MIT",
+  "summary": "Native Sass bindings for Node — deprecated in favour of dart-sass.",
+  "last_release": "2023-12-06",
+  "deprecation_notice": "This package is now deprecated. Please use sass (Dart Sass) instead.",
+  "dependents": 25400,
+  "open_cves": 0,
+  "cve_ids": [],
+  "months_dead": 35,
+  "mal_advisories": []
+}

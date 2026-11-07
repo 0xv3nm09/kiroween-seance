@@ -1,0 +1,7 @@
+{
+  "candidate": "candidate/c",
+  "branch": "candidate/c-port-freeze",
+  "strategy": "port-freeze",
+  "claim": "Port onto the PROVEN mathbox revival, public API and rendering frozen; the only behavioural change is inherited from the child's proven CVE fix.",
+  "intended_fixes": []
+}

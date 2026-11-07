@@ -1,0 +1,15 @@
+{
+  "name": "fastify",
+  "ecosystem": "npm",
+  "latest_version": "5.6.1",
+  "license": "MIT",
+  "summary": "Alive and maintained — the intake refuser uses this to prove FR-01.",
+  "last_release": "2026-10-28",
+  "deprecation_notice": null,
+  "dependents": 310000,
+  "open_cves": 0,
+  "cve_ids": [],
+  "months_dead": 0,
+  "mal_advisories": [],
+  "alive": true
+}

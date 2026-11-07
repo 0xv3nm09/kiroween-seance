@@ -1,0 +1,14 @@
+{
+  "name": "python-memcached",
+  "ecosystem": "pypi",
+  "latest_version": "1.59",
+  "license": "PSF",
+  "summary": "Pure-python memcached client, pinned by a generation of Django deployments.",
+  "last_release": "2017-05-24",
+  "deprecation_notice": "Upstream suggests pymemcache; python-memcached is unmaintained.",
+  "dependents": 38400,
+  "open_cves": 0,
+  "cve_ids": [],
+  "months_dead": 114,
+  "mal_advisories": []
+}

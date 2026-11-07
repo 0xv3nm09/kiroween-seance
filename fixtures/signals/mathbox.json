@@ -1,0 +1,15 @@
+{
+  "name": "mathbox",
+  "ecosystem": "pypi",
+  "latest_version": "0.4.1",
+  "license": "MIT",
+  "summary": "Tiny eval-based calculator, unmaintained. Carries fixture advisory CVE-2026-00042 (eval sandbox escape) for the exorcism demo.",
+  "last_release": "2020-03-14",
+  "deprecation_notice": "Unmaintained since 2020; the eval() sandbox is escapeable via attribute introspection.",
+  "dependents": 3200,
+  "open_cves": 1,
+  "cve_ids": ["CVE-2026-00042"],
+  "months_dead": 80,
+  "mal_advisories": [],
+  "fixture_cve": true
+}

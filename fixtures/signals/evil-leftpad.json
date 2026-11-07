@@ -1,0 +1,14 @@
+{
+  "name": "evil-leftpad",
+  "ecosystem": "npm",
+  "latest_version": "0.1.1",
+  "license": "MIT",
+  "summary": "A 'helpful resurrection' of left-pad — booby-trapped (fixture corpse for the exhume screen).",
+  "last_release": "2026-10-21",
+  "deprecation_notice": null,
+  "dependents": 12,
+  "open_cves": 0,
+  "cve_ids": [],
+  "months_dead": 0,
+  "mal_advisories": ["MAL-2026-0001"]
+}

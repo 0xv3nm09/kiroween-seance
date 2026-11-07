@@ -1,0 +1,6 @@
+{
+  "target": "pypi:mathbox",
+  "kind": "oracle-corpus-selfcheck",
+  "count": 48,
+  "note": "Fixture corpse (no upstream suite exists). The captured 'original suite' is the oracle-corpus self-check: the corpse must reproduce its own captured outputs under the current environment, or every candidate is INCONCLUSIVE (E-09)."
+}

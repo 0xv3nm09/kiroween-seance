@@ -1,0 +1,7 @@
+{
+  "candidate": "candidate/b",
+  "branch": "candidate/b-blacklist-filter",
+  "strategy": "blacklist-filter",
+  "claim": "Minimal security patch: reject any expression containing '__import__'. Keeps eval, 'so nothing else changes'.",
+  "intended_fixes": []
+}
