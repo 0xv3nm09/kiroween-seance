@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import shutil
 import sys
 import tempfile
 from dataclasses import dataclass, field
@@ -52,6 +53,12 @@ class Harness:
     @property
     def corpse_dir(self) -> Path:
         return self.dir / self.manifest.get("corpse_dir", ".")
+
+    @property
+    def runtime(self) -> str:
+        """The interpreter the batch runner needs: 'python' (default) or 'node'
+        for JS targets (FR-08). Strategies stay Python either way."""
+        return self.manifest.get("runtime", "python")
 
     def intended_fixes(self) -> list[dict[str, Any]]:
         return list(self.manifest.get("intended_fixes", []))
@@ -126,7 +133,8 @@ def _run_batch(
     inputs_path.write_text(
         "".join(json.dumps({"i": i, **inp}, sort_keys=True) + "\n" for i, inp in enumerate(inputs))
     )
-    command = [sys.executable, str(harness.runner.resolve()), str(tree.resolve()), str(inputs_path)]
+    interpreter = sys.executable if harness.runtime == "python" else shutil.which("node") or "node"
+    command = [interpreter, str(harness.runner.resolve()), str(tree.resolve()), str(inputs_path)]
     outcome = sandbox.run(command, cwd=str(workdir), env_extra=env_extra)
 
     receipt = outcome.receipt

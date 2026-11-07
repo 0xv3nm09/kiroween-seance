@@ -1,0 +1,7 @@
+{
+  "candidate": "candidate/a",
+  "branch": "candidate/a-promise-rewrite",
+  "strategy": "promise-rewrite",
+  "claim": "Drag it to modern JS: the callback body contract becomes a shaped {status, body} object. 'The API everyone actually wants.'",
+  "intended_fixes": []
+}

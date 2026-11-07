@@ -4,7 +4,7 @@
 
 > *A resurrection engine for dead software: it brings the beloved dead back, proves it didn't change them, and refuses the ones that are booby-trapped.*
 
-Kiroween 2026 · Category: **Resurrection** · Status: **engine complete — 65 tests, eval scenarios E-01…E-09 green**
+Kiroween 2026 · Category: **Resurrection** · Status: **engine complete — all fourteen requirements tested (70 tests, E-01…E-09)**
 
 ---
 
@@ -36,8 +36,9 @@ injection scans. Booby-trapped corpses are refused — never executed.
 
 ```bash
 uv venv --python 3.12 && uv pip install -e '.[dev]'
-uv run seance revive docopt --eco pypi          # the séance, end to end
-uv run seance revive mathbox --eco pypi --yes   # the CVE exorcism (E-03)
+uv run seance revive docopt                     # the séance, end to end
+uv run seance revive mathbox --yes              # the CVE exorcism (E-03)
+uv run seance revive request --yes              # the runtime jump on Node 26 (E-04)
 uv run seance revive evil-leftpad --eco npm     # the booby-trapped corpse → REFUSED
 uv run seance revive-graph mathbox-stack --yes  # bottom-up stack revival (FR-09)
 uv run seance watch --once                      # the standing watch (FR-12)
@@ -47,14 +48,15 @@ uv run seance serve                             # the Resurrection Console (http
 Demo mode scripts the crew's *choices* but never the *results*: candidates are really
 built, really executed in sandboxes, really measured by the oracle.
 
-**Vendored vs catalog — read this before the demo.** Four targets are fully vendored
-(real code, real proofs): `docopt 0.6.2` (the genuine PyPI sdist — MIT, dead since
-2014-06-19, still installed ~9,600 projects deep), the `mathbox` / `mathbox-cli`
-fixture stack, and the booby-trapped `evil-leftpad`. The Graveyard's other tombstones
-(`request`, `istanbul`, `nose`, `node-sass`, …) are **catalog entries** — real
-dead-ness metadata driving the blast-radius ranking, but not yet vendored with
-harnesses. The recorded demos run on the vendored four; `request` lands with the
-JS oracle runner (FR-08, the one open spec gap).
+**Vendored targets — real code, real proofs.** `docopt 0.6.2` (the genuine PyPI
+sdist — MIT, dead since 2014-06-19, still installed ~9,600 projects deep), the
+`mathbox` / `mathbox-cli` fixture stack, the booby-trapped `evil-leftpad`, and
+`request@2.88.2` — the real npm sdist with its dependency tree, proven on Node 26:
+the pre-4.5 `safe-buffer` shim retires in the survivor with every observable HTTP
+byte frozen, while a "modernize onto URLSearchParams" candidate is killed at 50%
+identical (it silently flattens array params from `a[0]=x&a[1]=y` to `a=x&a=y`).
+Other Graveyard tombstones (`istanbul`, `nose`, `node-sass`) are catalog entries —
+real dead-ness metadata driving the blast-radius ranking, awaiting harnesses.
 
 Run artifacts (ledger, candidate trees, evidence PR) land in `runs/<run-id>/`.
 
@@ -101,10 +103,11 @@ dependencies and stages their revival before the next CVE lands (FR-12).
 Built: intake & refusal (FR-01/02), exhumation screen (FR-14), oracle capture (FR-03),
 3 sandboxed candidates (FR-04), differential proof + scorecards (FR-05), pure gate
 (FR-06), CVE exorcism with the `cve_closed` rule and allow-listed intended fixes
-(FR-07), bottom-up graph revival (FR-09), consent + provenance (FR-10/11), standing
-watch (FR-12), offline demo mode (FR-13), Console (S-01…S-07). 61 tests cover the
-E-01…E-09 eval scenarios.
-Remaining: runtime-jump revival (FR-08 — needs the vendored `request` + a JS oracle
-runner) and live model-backed seats behind the existing `Seat` protocol.
+(FR-07), runtime-jump revival on a JS target (FR-08), bottom-up graph revival
+(FR-09), consent + provenance (FR-10/11), standing watch (FR-12), offline demo mode
+(FR-13), Console (S-01…S-07). All fourteen requirements have executable proof;
+70 tests cover the E-01…E-09 eval scenarios.
+Remaining: live model-backed seats behind the existing `Seat` protocol (demo mode
+is scripted by design — zero model credits).
 
 MIT licensed. `.kiro/specs/` is the spec — EARS requirements, design decisions, task state.

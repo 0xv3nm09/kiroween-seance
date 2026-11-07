@@ -1,0 +1,7 @@
+{
+  "candidate": "candidate/b",
+  "branch": "candidate/b-urlsearchparams-encode",
+  "strategy": "urlsearchparams-encode",
+  "claim": "Modernize query encoding onto the platform URLSearchParams primitive. 'Standard, built-in, same strings.'",
+  "intended_fixes": []
+}

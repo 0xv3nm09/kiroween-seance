@@ -1,0 +1,7 @@
+{
+  "candidate": "candidate/c",
+  "branch": "candidate/c-retire-safe-buffer-shim",
+  "strategy": "retire-safe-buffer-shim",
+  "claim": "The runtime jump, proven: request shipped safe-buffer because Node < 4.5 had no stable Buffer. On Node 26 the platform Buffer is the real thing — retire the shim, declare engines, freeze every observable byte.",
+  "intended_fixes": []
+}

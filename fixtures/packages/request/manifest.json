@@ -1,0 +1,36 @@
+{
+  "name": "request",
+  "ecosystem": "npm",
+  "kind": "target-harness",
+  "corpse_dir": ".",
+  "module": "request",
+  "public_modules": ["node_modules/request/request.js"],
+  "entry": "request(options, cb) against a local fixture server",
+  "runner": "runner.js",
+  "strategy": "strategy.py",
+  "runtime": "node",
+  "language": "javascript",
+  "note": "Real corpse: request@2.88.2 vendored from the npm registry (Apache-2.0, fully deprecated 2020-02-11, ~220k dependents) with its dependency tree, run on Node 26. The oracle surface is the observable HTTP behaviour (status, echoed path, raw query string, body, error codes) against a deterministic local fixture server — no external network, ever.",
+  "api_surface_note": "JS targets have no AST surface analyzer yet; api_diff reports [] and the gate holds via the identical-% rule (the only safe pass path anyway).",
+  "candidates": [
+    {
+      "name": "candidate/a",
+      "strategy": "promise-rewrite",
+      "dir": "candidates/a_promise_rewrite",
+      "claim": "Drag it to modern JS: callbacks become promises returning a shaped {status, body} object. 'The API everyone actually wants.'"
+    },
+    {
+      "name": "candidate/b",
+      "strategy": "urlsearchparams-encode",
+      "dir": "candidates/b_urlsearchparams_encode",
+      "claim": "Modernize query encoding onto the platform URLSearchParams. 'Same strings, standard primitive, who could mind.'"
+    },
+    {
+      "name": "candidate/c",
+      "strategy": "retire-safe-buffer-shim",
+      "dir": "candidates/c_retire_safe_buffer_shim",
+      "claim": "The runtime jump, proven: request shipped safe-buffer because Node < 4.5 lacked a stable Buffer. On Node 26 the platform Buffer is the real thing — retire the shim, add engines, freeze every observable byte."
+    }
+  ],
+  "intended_fixes": []
+}

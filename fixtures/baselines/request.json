@@ -1,0 +1,6 @@
+{
+  "target": "npm:request",
+  "kind": "oracle-corpus-selfcheck",
+  "count": 48,
+  "note": "request's historical suite (vows/expresso era) does not run on modern Node. The captured 'original suite' is the oracle-corpus self-check: the corpse must reproduce its own captured HTTP behaviour on Node 26, or every candidate is INCONCLUSIVE — never a false safe."
+}

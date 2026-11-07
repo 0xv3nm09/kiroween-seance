@@ -18,16 +18,16 @@ mirrored 1:1 in `tests/`.
 - [x] Console: live Resurrection Console over SSE
 - [x] Tests: gate units + E-01/E-02/E-05/E-08/E-09
 
-## Milestone 2 — proof depth ✅ done (except FR-08)
+## Milestone 2 — proof depth ✅ done
 
 - [x] CVE exorcism path (FR-07): `cve_closed` gate rule, allow-listed intended
       fixes, `mathbox` fixture with a real eval() sandbox escape — the gate
       refuses a candidate that is 100% identical because the payload class
       still works (E-03)
-- [ ] **FR-08 runtime jump (E-04)** — the remaining gap: needs `request@2.88.2`
-      vendored + a Node/fast-check oracle runner (node-sass adds native-build
-      risk). Blocked on the JS harness, not the engine — the engine is
-      target-agnostic.
+- [x] Runtime jump (FR-08, E-04): real `request@2.88.2` vendored from npm
+      (with its dependency tree) and proven on Node 26 — the pre-4.5
+      `safe-buffer` shim retires in the survivor with every observable HTTP
+      byte frozen; per-target runtimes (python|node) in the harness manifest
 
 ## Milestone 3 — agentic breadth ✅ done (except live seats)
 
@@ -43,8 +43,6 @@ mirrored 1:1 in `tests/`.
 
 ## Milestone 4 — breadth targets
 
-- [ ] Vendored `request@2.88.2` + JS oracle runner (unlocks FR-08 and the
-      highest-blast-radius catalog target)
 - [ ] Console: graph tab driven by live graph runs (currently static SVG)
 - [ ] DockerSandbox validated end-to-end on a VM backend (demo runs dummy mode)
 - [ ] Multi-node graphs (3+) and a CVE-bearing Python corpse with a real

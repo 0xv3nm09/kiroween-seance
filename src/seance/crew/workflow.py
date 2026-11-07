@@ -399,7 +399,7 @@ def _write_evidence_bundle(
     table = "\n".join(_fmt_divergence(d) for d in divergences[:8]) or "| — | — | — | — |"
     intended = "\n".join(_fmt_divergence(d) for d in scorecard.intended_fixes[:8]) or "_none_"
     if scorecard.cve_closed is None:
-        cve_row = "| Known CVEs | none on target |"
+        cve_row = "| Known CVEs | not exercised by this run's payload class |"
     elif scorecard.cve_closed:
         cve_row = "| Vulnerable path (CVE) | **CLOSED** — no payload behaves as before (differential proof) |"
     else:
