@@ -94,7 +94,10 @@ dependencies and stages their revival before the next CVE lands (FR-12).
   provenance) vs Zone 2 (the seats). See `.kiro/specs/seance-revival/design.md`.
 - `fixtures/packages/` — vendored corpses + per-target harnesses (strategy, runner,
   candidate patches). Adding a corpse = adding a fixture dir, not engine code.
-- `console/` — the Resurrection Console (static, SSE-driven, no build step).
+- `console/` — the Resurrection Console as a judge-runnable page set (no build
+  step, no login): home, live console (SSE), use cases, proof & logs (real
+  hash-chained ledger snapshots), stack & FR proof map. Pages detect the engine
+  live vs static and say so honestly.
 - `.kiro/` — Kiro spec (EARS), steering, hooks, MCP config. **Required at repo root.**
 - `tests/` — the eval harness; test names mirror the E-01…E-09 eval scenarios.
 

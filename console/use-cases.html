@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Séance — the complex use cases</title>
+<link rel="stylesheet" href="/static/tokens.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <div class="row">
+        <span class="sigil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="1.5"><path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8zm0 8v6m-7-7h2m10 0h2" stroke-linecap="round"/></svg></span>
+        <h1>SÉANCE</h1>
+      </div>
+      <p>proof, not a promise</p>
+    </div>
+    <nav class="mono" style="display:flex;flex-direction:column;gap:3px;padding:14px 0;flex:1">
+      <a class="tab" style="border-left-color:transparent" href="/">home</a>
+      <a class="tab" style="border-left-color:transparent" href="/console.html">live console</a>
+      <b style="color:var(--witch);padding:8px 12px">use cases</b>
+      <a class="tab" style="border-left-color:transparent" href="/logs.html">proof &amp; logs</a>
+      <a class="tab" style="border-left-color:transparent" href="/stack.html">stack</a>
+    </nav>
+    <div class="foot">
+      <span class="status-pill"><span class="dot"></span>ENGINE COMPLETE · 70 TESTS</span>
+      <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>MIT · Python 3.12 + Node 26</p>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="wrap content">
+      <div class="sitenav mono"><a href="/">home</a><span>·</span><a href="/console.html">live console</a><span>·</span><b>use cases</b><span>·</span><a href="/logs.html">proof &amp; logs</a><span>·</span><a href="/stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
+
+      <div class="band">
+        <p class="over">the complex use cases</p>
+        <h2>Each one needs the verification engine to even exist</h2>
+        <p class="lead">A dependency-bump bot can do none of these. The moat is the generated-oracle: bots bump; they don't <b>prove</b>.</p>
+      </div>
+
+      <div class="ucs">
+        <article class="uc"><div class="hd"><span class="ix">UC-1</span><h3>Proof-carrying revival</h3></div>
+          <p>Revive a dead library and ship a behaviour-preservation proof generated from its own old version. The PR's evidence is a test corpus, not a promise. <span class="mono" style="font-size:.7rem;color:var(--cyan)">seance revive docopt</span></p>
+          <p class="moat"><b>moat:</b> the Coroner + generated-oracle. E-01 proves it green.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-2</span><h3>CVE exorcism, blast-radius proven</h3></div>
+          <p>Patch the vulnerable path and prove the change is isolated: every payload in the vulnerable class must change (the path closes) and every clean input must hold. <span class="mono" style="font-size:.7rem;color:var(--cyan)">seance revive mathbox</span></p>
+          <p class="moat"><b>moat:</b> differential PBT + the cve_closed rule — a 100%-identical candidate is REFUSED if the CVE still works. E-03.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-3</span><h3>Resurrection across a runtime jump</h3></div>
+          <p>Carry code over a chasm — request@2.88.2 from the Node 0.10 era onto Node 26 — and prove behaviour held byte-for-byte while era shims retire. <span class="mono" style="font-size:.7rem;color:var(--cyan)">seance revive request</span></p>
+          <p class="moat"><b>moat:</b> the old runtime's behaviour IS the oracle; the jump is verified, not hoped. E-04.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-4</span><h3>Bottom-up graveyard revival</h3></div>
+          <p>Resurrect a tool that died because its dependency died: the graph walks topo order, each node proven before its parent, inherited fixes flowing through to the parent's PR. <span class="mono" style="font-size:.7rem;color:var(--cyan)">seance revive-graph mathbox-stack</span></p>
+          <p class="moat"><b>moat:</b> dependency-aware orchestration a one-shot agent can't sequence. E-07.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-5</span><h3>Consent-gated publication + provenance</h3></div>
+          <p>Nothing is written anywhere without an explicit approval token; every step lands on a sha256-chained ledger that ships inside the evidence PR.</p>
+          <p class="moat"><b>moat:</b> the declined-consent test (E-05) proves the negative: no write, nothing shipped.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-6</span><h3>The standing watch</h3></div>
+          <p>Stateful sweeps detect the alive→dead transition on your watchlist and stage the revival before the next CVE lands. <span class="mono" style="font-size:.7rem;color:var(--cyan)">seance watch --once</span></p>
+          <p class="moat"><b>moat:</b> resurrection as prevention. T-12 proves transition-only staging.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-7</span><h3>Contained resurrection</h3></div>
+          <p>Corpse and candidate code executes only inside the sandbox: scrubbed env, planted canaries, wall-clock limits, egress scanning — every run emits a containment receipt.</p>
+          <p class="moat"><b>moat:</b> receipts ride inside the PR. A canary trip flips the verdict to SUSPICIOUS.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-8</span><h3>Malware autopsy</h3></div>
+          <p>Some corpses are booby-trapped. The exhume screen (OSV MAL + injection + static risk) refuses them before anything runs — the execution log stays empty.</p>
+          <p class="moat"><b>moat:</b> screen-before-execute, proven by the empty-executions assertion. E-08.</p></article>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/static/page.js"></script>
+</body>
+</html>

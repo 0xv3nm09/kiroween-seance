@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Séance — Live Console</title>
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+</head>
+<body>
+<div class="shell">
+
+  <!-- ═══ console rail (Vultr-style) ═══ -->
+  <aside class="rail">
+    <div class="brand">
+      <div class="row">
+        <span class="sigil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="1.5"><path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8zm0 8v6m-7-7h2m10 0h2" stroke-linecap="round"/></svg></span>
+        <h1>SÉANCE</h1>
+      </div>
+      <p>resurrection console · proof, not a promise</p>
+    </div>
+
+    <nav role="tablist" aria-label="Console surfaces">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p-grave" id="t-grave">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 20h14M7 20V9l5-4 5 4v11M10 12h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        The Graveyard <span class="mono">/watch</span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-seance" id="t-seance" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 3.5 5 6.2 5 9a5 5 0 11-10 0c0-2.8 2-5.5 5-9z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        The Séance <span class="mono">/revive</span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-autopsy" id="t-autopsy" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v10m0 0a3 3 0 103 3M4 21h16M8 21a4 4 0 118-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Autopsy <span class="mono">/proof</span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-map" id="t-map" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="16" r="2.4"/><circle cx="12" cy="6" r="2.4"/><path d="M7.6 16.4L10.8 8m2.4.4l3.6 5.4M8.4 18l7.2-1.4" stroke-linecap="round"/></svg>
+        Graveyard Map <span class="mono">/graph</span></button>
+    </nav>
+
+    <div class="foot">
+      <span class="status-pill"><span class="dot"></span>CREW ACTIVE · 3 SEATS</span>
+      <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>sandbox: dummy · no-net</p>
+    </div>
+  </aside>
+
+  <!-- ═══ main column ═══ -->
+  <div class="main">
+      <div class="sitenav mono">
+    <a href="/">home</a><span>·</span>
+    <b>live console</b><span>·</span>
+    <a href="/use-cases.html">use cases</a><span>·</span>
+    <a href="/logs.html">proof &amp; logs</a><span>·</span>
+    <a href="/stack.html">stack</a>
+    <span id="api-badge" class="api-badge">…</span>
+  </div>
+<div class="wrap content">
+
+      <div class="band">
+        <p class="over">resurrection console · kiroween 2026</p>
+        <h2 id="band-title">The Graveyard</h2>
+        <p class="lead">A Kiro Crew that brings beloved dead code back — <b>with proof</b>. Every revival ships a machine-generated behaviour-preservation proof; the proof decides what ships, and booby-trapped corpses are refused on the slab.</p>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="panelbox">
+
+        <!-- GRAVEYARD -->
+        <section role="tabpanel" id="p-grave" aria-labelledby="t-grave">
+          <p class="lead" style="margin-bottom:16px">Every tombstone is a package the world still imports but nobody maintains. Séance watches for the newly-dead, ranks them by <b>blast radius</b> (dependents × open CVEs × time dead), and stages the most dangerous for revival. Click a vendored corpse to open its séance.</p>
+          <div class="graves" id="graves"></div>
+          <p class="haunt" style="margin-top:14px">⚑ Blast radius is the ranking spine: a dead package 220,000 projects import with a live CVE outranks a beloved toy nobody ships.</p>
+        </section>
+
+        <!-- SÉANCE -->
+        <section role="tabpanel" id="p-seance" aria-labelledby="t-seance" hidden>
+          <p class="lead" style="margin-bottom:16px">A Kiro Crew of three seats runs the ritual. Each candidate is built and tested in its <b>own isolated sandbox</b> — and only a candidate that passes the proof survives. No human picks the winner. No model picks the winner. The gate does.</p>
+          <div class="card">
+            <div class="formrow">
+              <input id="f-name" placeholder="package (e.g. docopt)" aria-label="package name" style="min-width:180px">
+              <select id="f-eco" aria-label="ecosystem"><option value="pypi">pypi</option><option value="npm">npm</option></select>
+              <input id="f-ex" type="number" value="48" min="8" max="400" aria-label="oracle corpus size" style="width:92px">
+              <button class="btn" id="b-revive">open the séance →</button>
+              <span class="mono" style="font-size:.62rem;color:var(--faint)">demo mode · offline · dummy sandbox</span>
+            </div>
+            <div class="consent" id="consent" role="alert" aria-live="polite">
+              <h4>✋ Consent required — nothing ships without you</h4>
+              <p id="consent-msg"></p>
+              <button class="btn" id="b-approve">approve · open evidence PR →</button>
+              <button class="btn danger" id="b-decline">decline · ship nothing</button>
+            </div>
+            <div class="feed" id="feed" aria-live="polite"><div class="t">— the crew is idle; no séance open —</div></div>
+          </div>
+        </section>
+
+        <!-- AUTOPSY -->
+        <section role="tabpanel" id="p-autopsy" aria-labelledby="t-autopsy" hidden>
+          <p class="lead" style="margin-bottom:16px">The part no dependency-bot ships: before a single line is kept, Séance mines the <b>old</b> version for behaviour, then proves the revived version still does exactly that. The proof travels with the PR.</p>
+          <div class="runlist" id="runlist"></div>
+          <div id="autopsy-body">
+            <p class="sub-note">No séance yet — open one in the Séance tab (or click a vendored grave).</p>
+          </div>
+        </section>
+
+        <!-- MAP -->
+        <section role="tabpanel" id="p-map" aria-labelledby="t-map" hidden>
+          <p class="lead" style="margin-bottom:16px">Some tools are dead only because their dependencies died first. Séance resurrects the whole graveyard <b>bottom-up</b> — each node revived and proven before the one that leans on it. (FR-09 — on the build plan.)</p>
+          <div class="mapbox">
+            <svg viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="Dependency graveyard: four dead packages reviving bottom-up">
+              <line class="edge live" x1="120" y1="200" x2="230" y2="120"/>
+              <line class="edge live" x1="320" y1="200" x2="230" y2="120"/>
+              <line class="edge" x1="520" y1="200" x2="230" y2="120"/>
+              <line class="edge live" x1="230" y1="120" x2="330" y2="48"/>
+              <g><circle cx="120" cy="200" r="26" fill="var(--witch-bg)" stroke="var(--witch-dim)"/><text x="120" y="198" text-anchor="middle">leftpad</text><text x="120" y="212" text-anchor="middle" class="sub">✓ revived</text></g>
+              <g><circle cx="320" cy="200" r="26" fill="var(--witch-bg)" stroke="var(--witch-dim)"/><text x="320" y="198" text-anchor="middle">qs</text><text x="320" y="212" text-anchor="middle" class="sub">✓ revived</text></g>
+              <g><circle cx="520" cy="200" r="26" fill="var(--panel-3)" stroke="var(--line-2)"/><text x="520" y="198" text-anchor="middle">tough</text><text x="520" y="212" text-anchor="middle" class="sub">queued</text></g>
+              <g><circle cx="230" cy="120" r="30" fill="rgba(169,139,255,.1)" stroke="#3a3350"/><text x="230" y="117" text-anchor="middle">har-val</text><text x="230" y="132" text-anchor="middle" class="sub" style="fill:var(--violet)">● in séance</text></g>
+              <g><circle cx="330" cy="48" r="28" fill="var(--panel-3)" stroke="var(--ember)"/><text x="330" y="46" text-anchor="middle">request</text><text x="330" y="60" text-anchor="middle" class="sub" style="fill:var(--ember)">waits on deps</text></g>
+            </svg>
+          </div>
+          <div class="legend">
+            <span><span class="swatch" style="background:var(--witch-bg);border:1px solid var(--witch-dim)"></span>revived + proven</span>
+            <span><span class="swatch" style="background:rgba(169,139,255,.15);border:1px solid #3a3350"></span>in séance</span>
+            <span><span class="swatch" style="background:var(--panel-3);border:1px solid var(--line-2)"></span>queued</span>
+            <span><span class="swatch" style="background:var(--panel-3);border:1px solid var(--ember)"></span>blocked on a dead dep</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- USE CASE VAULT -->
+      <div class="uc-head">
+        <h2 class="vault"><span class="n">02</span> The complex use cases <span style="font-size:.6em;color:var(--faint);font-family:'JetBrains Mono',monospace;font-weight:400">— why a dependency-bump bot can't do any of them</span></h2>
+        <p class="lead" style="margin-top:8px">Each one needs the verification engine to even exist.</p>
+      </div>
+      <div class="ucs">
+        <article class="uc"><div class="hd"><span class="ix">UC-1</span><h3>Proof-carrying revival</h3></div>
+          <p>Revive a dead library and ship a behaviour-preservation proof generated from its own old version. The PR's evidence is a test corpus, not a promise.</p>
+          <p class="moat"><b>moat:</b> the Coroner + generated-oracle. Bots bump; they don't prove.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-2</span><h3>CVE exorcism, blast-radius proven</h3></div>
+          <p>Patch a known CVE in the dead package and prove the patch touches only the vulnerable path — zero behaviour change elsewhere, by differential property testing.</p>
+          <p class="moat"><b>moat:</b> differential PBT = "we changed exactly this, nothing else."</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-3</span><h3>Resurrection across a runtime jump</h3></div>
+          <p>Carry code over a chasm it can't survive on its own — Python 2 → 3.13, Node 0.x → 26 — and prove behaviour held across the jump. Everyone has this ghost.</p>
+          <p class="moat"><b>moat:</b> old runtime is the oracle; the jump is verified, not hoped.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-4</span><h3>Bottom-up graveyard revival</h3></div>
+          <p>Resurrect a tool that's dead because its dependencies died — revive the whole graph in order, each node proven before its parent. The Map tab, live.</p>
+          <p class="moat"><b>moat:</b> dependency-aware orchestration a one-shot agent can't sequence.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-5</span><h3>Consent-gated fork + provenance</h3></div>
+          <p>Every revived change carries provenance — which seat, which evidence, which rule fired — and a human approves the fork before it's published. Nothing ships silently.</p>
+          <p class="moat"><b>moat:</b> approval token + hash-chained ledger, enforced by hook and gate.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-8</span><h3>Malware autopsy</h3></div>
+          <p>Some corpses are booby-trapped. The exhume screen (OSV MAL + injection + static risk) refuses them before anything runs — try <span class="mono">evil-leftpad</span> in the Séance tab.</p>
+          <p class="moat"><b>moat:</b> screen-before-execute; the execution log stays empty.</p></article>
+      </div>
+
+      <p class="mono" style="font-size:.6rem;color:var(--faint);text-align:center;padding:14px 0 0"> graveyard figures are demo fixtures · séance results are real, measured, and reproducible </p>
+    </div>
+  </div>
+</div>
+
+<!-- console status bar -->
+<div class="statusbar" role="contentinfo">
+  <span><b>ENGINE</b> verification-gated</span>
+  <span><b>SANDBOX</b> dummy · canaries planted</span>
+  <span><b>SIGNALS</b> fixtures (offline)</span>
+  <span><b>GATE</b> suite ∧ identical ≥ 0.98 ∧ api_diff = 0</span>
+  <span><b>LEDGER</b> sha256-chained</span>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -247,6 +247,13 @@ def create_app(runs_root: Path | None = None) -> FastAPI:
     def index() -> HTMLResponse:
         return (CONSOLE_DIR / "index.html").read_text()
 
+    @app.get("/{page}", response_class=HTMLResponse)
+    def page(page: str) -> HTMLResponse:
+        allowed = {"console.html", "use-cases.html", "logs.html", "stack.html"}
+        if page not in allowed or not (CONSOLE_DIR / page).exists():
+            raise HTTPException(404, "no such page")
+        return (CONSOLE_DIR / page).read_text()
+
     app.mount("/static", StaticFiles(directory=CONSOLE_DIR), name="static")
     app.mount(
         "/runs",

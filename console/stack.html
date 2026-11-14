@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Séance — stack &amp; architecture</title>
+<link rel="stylesheet" href="/static/tokens.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <div class="row">
+        <span class="sigil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="1.5"><path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8zm0 8v6m-7-7h2m10 0h2" stroke-linecap="round"/></svg></span>
+        <h1>SÉANCE</h1>
+      </div>
+      <p>proof, not a promise</p>
+    </div>
+    <nav class="mono" style="display:flex;flex-direction:column;gap:3px;padding:14px 0;flex:1">
+      <a class="tab" style="border-left-color:transparent" href="/">home</a>
+      <a class="tab" style="border-left-color:transparent" href="/console.html">live console</a>
+      <a class="tab" style="border-left-color:transparent" href="/use-cases.html">use cases</a>
+      <a class="tab" style="border-left-color:transparent" href="/logs.html">proof &amp; logs</a>
+      <b style="color:var(--witch);padding:8px 12px">stack</b>
+    </nav>
+    <div class="foot">
+      <span class="status-pill"><span class="dot"></span>ENGINE COMPLETE · 70 TESTS</span>
+      <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>MIT · Python 3.12 + Node 26</p>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="wrap content">
+      <div class="sitenav mono"><a href="/">home</a><span>·</span><a href="/console.html">live console</a><span>·</span><a href="/use-cases.html">use cases</a><span>·</span><a href="/logs.html">proof &amp; logs</a><span>·</span><b>stack</b><span id="api-badge" class="api-badge">…</span></div>
+
+      <div class="band">
+        <p class="over">stack &amp; architecture</p>
+        <h2>Deterministic code owns the verdict; the seats only do language</h2>
+        <p class="lead">Four zones with hard trust boundaries. Zone 3 — the control plane — contains <b>no model and no network</b>: the gate is a pure rule table over measured results, and every execution of corpse or candidate code happens in a contained sandbox.</p>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <h3 class="sub">Zone architecture <span class="tag">trust boundaries</span></h3>
+          <div class="loop" style="margin-top:12px">
+            <div class="node"><p class="role">Zone 1 · Operator</p><p class="who">owns intent + consent</p><p class="does">CLI / live console; the consent gate; nothing ships without the approval token.</p></div>
+            <div class="node"><p class="role">Zone 2 · Crew seats</p><p class="who">language, never the verdict</p><p class="does">Archaeologist (oracle), Surgeon (3 candidates), Coroner (scorecards).</p></div>
+            <div class="node"><p class="role">Zone 3 · Control plane</p><p class="who">deterministic · no LLM · no net</p><p class="does">Sandbox + canaries, Hypothesis oracle, pure gate rule table, sha256 ledger.</p></div>
+            <div class="node"><p class="role">Zone 4 · External</p><p class="who">read-mostly</p><p class="does">OSV / registries behind one protocol; fixtures stand in for offline demo mode.</p></div>
+          </div>
+          <div class="gate">
+            <h4>⟡ The gate (pure function)</h4>
+            <p><span class="mono">suite=PASS ∧ identical ≥ θ ∧ api_diff = 0</span> — ordered rule table: containment trip → SUSPICIOUS; broken baseline → INCONCLUSIVE; CVE path still reachable → NEEDS_CHANGES (even at 100% identical). Lives in <span class="mono">gate.py</span>; no I/O, no model.</p>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h3 class="sub">Tech stack <span class="tag">pinned, reproducible</span></h3>
+            <table style="min-width:0">
+              <tbody>
+                <tr><td>Language</td><td class="mono">Python ≥3.12 via uv (.python-version pinned)</td></tr>
+                <tr><td>Property-based proof ★</td><td class="mono">Hypothesis 6.170, derandomize=True</td></tr>
+                <tr><td>JS targets</td><td class="mono">Node 26 · vendored request@2.88.2</td></tr>
+                <tr><td>Sandbox</td><td class="mono">DummySandbox (demo) / DockerSandbox (network-none, pid+mem caps)</td></tr>
+                <tr><td>Verdict</td><td class="mono">pure rule table (gate.py)</td></tr>
+                <tr><td>Signals</td><td class="mono">OSV + registries behind SignalProvider; offline fixtures</td></tr>
+                <tr><td>API/UI</td><td class="mono">FastAPI + SSE; static console (no build step)</td></tr>
+                <tr><td>Kiro assets</td><td class="mono">.kiro/ spec (EARS), steering, hooks, MCP config</td></tr>
+                <tr><td>Quality</td><td class="mono">ruff clean · 70 tests = eval scenarios</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3 class="sub">Sandbox contract <span class="tag">the safety story</span></h3>
+            <p class="sub-note" style="margin-bottom:8px">Every execution of corpse or candidate code goes through <span class="mono">Sandbox.run()</span>: planted canary env vars, wall-clock + output limits, egress/canary/outside-write scanning → a containment receipt that rides inside the evidence PR. Findings flip the verdict to SUSPICIOUS — never silent.</p>
+            <p class="sub-note" style="margin:0">Demo mode is honest about its limit: DummySandbox enforces the <b style="color:var(--fg)">environment</b> and detects attempts in captured output; kernel-level network isolation is the Docker backend's job (built, VM-validated as roadmap).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 class="sub">Requirements → executable proof <span class="tag">all fourteen</span></h3>
+        <div class="scroll">
+          <table class="frmap">
+            <thead><tr><th>FR</th><th>Requirement</th><th>Proof</th><th>Test</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">01</td><td>resolve + refuse alive/maintained targets</td><td class="ok">fastify rejected at intake</td><td class="mono">T-01</td></tr>
+              <tr><td class="mono">02</td><td>blast-radius ranking (dependents × CVEs × months-dead)</td><td class="ok">deterministic catalog ranking</td><td class="mono">T-02</td></tr>
+              <tr><td class="mono">03</td><td>behaviour oracle from the last published version</td><td class="ok">corpus capture + self-check</td><td class="mono">T-03</td></tr>
+              <tr><td class="mono">04</td><td>≥3 candidates in isolated trees</td><td class="ok">3 materialized + sandboxed</td><td class="mono">T-04</td></tr>
+              <tr><td class="mono">05</td><td>suite result, identical %, API diff per candidate</td><td class="ok">scorecards</td><td class="mono">T-05</td></tr>
+              <tr><td class="mono">06</td><td>pure-code gate selects the survivor</td><td class="ok">rule table + determinism</td><td class="mono">T-06</td></tr>
+              <tr><td class="mono">07</td><td>CVE closed, isolated by differential PBT</td><td class="ok">mathbox exorcism</td><td class="mono">E-03</td></tr>
+              <tr><td class="mono">08</td><td>runtime jump with behaviour held</td><td class="ok">request@2.88.2 → Node 26</td><td class="mono">E-04</td></tr>
+              <tr><td class="mono">09</td><td>bottom-up graph revival, child proven first</td><td class="ok">mathbox-stack</td><td class="mono">E-07</td></tr>
+              <tr><td class="mono">10</td><td>no external write without consent; provenance</td><td class="ok">decline proves the negative</td><td class="mono">E-05</td></tr>
+              <tr><td class="mono">11</td><td>evidence PR: scorecard + divergences + receipt + ledger</td><td class="ok">PR bundle</td><td class="mono">T-11</td></tr>
+              <tr><td class="mono">12</td><td>standing watch detects newly-dead, stages revival</td><td class="ok">alive→dead transition</td><td class="mono">T-12</td></tr>
+              <tr><td class="mono">13</td><td>full pipeline offline, no network, no credits</td><td class="ok">every test runs offline</td><td class="mono">T-13</td></tr>
+              <tr><td class="mono">14</td><td>malice screen refuses before any execution</td><td class="ok">evil-leftpad, empty exec log</td><td class="mono">E-08</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/static/page.js"></script>
+</body>
+</html>

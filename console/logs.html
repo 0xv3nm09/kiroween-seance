@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Séance — proof &amp; logs</title>
+<link rel="stylesheet" href="/static/tokens.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <div class="row">
+        <span class="sigil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="1.5"><path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8zm0 8v6m-7-7h2m10 0h2" stroke-linecap="round"/></svg></span>
+        <h1>SÉANCE</h1>
+      </div>
+      <p>proof, not a promise</p>
+    </div>
+    <nav class="mono" style="display:flex;flex-direction:column;gap:3px;padding:14px 0;flex:1">
+      <a class="tab" style="border-left-color:transparent" href="/">home</a>
+      <a class="tab" style="border-left-color:transparent" href="/console.html">live console</a>
+      <a class="tab" style="border-left-color:transparent" href="/use-cases.html">use cases</a>
+      <b style="color:var(--witch);padding:8px 12px">proof &amp; logs</b>
+      <a class="tab" style="border-left-color:transparent" href="/stack.html">stack</a>
+    </nav>
+    <div class="foot">
+      <span class="status-pill"><span class="dot"></span>ENGINE COMPLETE · 70 TESTS</span>
+      <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>MIT · Python 3.12 + Node 26</p>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="wrap content">
+      <div class="sitenav mono"><a href="/">home</a><span>·</span><a href="/console.html">live console</a><span>·</span><a href="/use-cases.html">use cases</a><span>·</span><b>proof &amp; logs</b><span>·</span><a href="/stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
+
+      <div class="band">
+        <p class="over">proof &amp; logs</p>
+        <h2>Captured from real runs — reproducible, hash-chained, and nothing hidden</h2>
+        <p class="lead">The snapshots below are the engine's own outputs (ledger + scorecards), captured from runs you can repeat with the home-page commands. Every ledger entry carries the sha256 of its predecessor — a tampered chain fails verification, and the tests assert exactly that.</p>
+      </div>
+
+      <div id="runs"></div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 class="sub">How to read a ledger <span class="tag">30 seconds</span></h3>
+        <p class="sub-note" style="margin:0">Each entry is <span class="mono">{seq, ts, kind, actor, detail, prev, hash}</span>. <span class="mono">hash</span> = sha256 of the canonical entry; <span class="mono">prev</span> chains to the last hash (genesis <span class="mono">0×64</span>). Kinds to look for: <span class="mono">intake.signals → exhume.findings → coroner.scorecard → gate.verdict → consent.granted → publish.evidence-pr</span>. A declined consent shows <span class="mono">consent.denied</span> and NO publish — that is E-05, the proof that nothing ships silently.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script id="run-data" type="application/json">{
+ "captured": "real runs \u00b7 reproducible via the commands on the home page",
+ "docopt": {
+  "run_id": "docopt-20261107-190351-c7e272",
+  "ledger_verified": true,
+  "entries": 19,
+  "scorecards": {
+   "candidate/a": {
+    "identical_pct": 0.0,
+    "api_diff": 4,
+    "examples": 48,
+    "containment": "clean \u00b7 no egress, no canary access, no outside writes"
+   },
+   "candidate/b": {
+    "identical_pct": 0.6875,
+    "api_diff": 0,
+    "examples": 48,
+    "containment": "clean \u00b7 no egress, no canary access, no outside writes"
+   },
+   "candidate/c": {
+    "identical_pct": 1.0,
+    "api_diff": 0,
+    "examples": 48,
+    "containment": "clean \u00b7 no egress, no canary access, no outside writes"
+   }
+  },
+  "verdicts": {
+   "candidate/a": "NEEDS_CHANGES",
+   "candidate/b": "NEEDS_CHANGES",
+   "candidate/c": "SAFE_TO_FORK"
+  },
+  "survivor": "candidate/c",
+  "tail": [
+   {
+    "seq": 5,
+    "ts": "2026-11-07T19:03:51+00:00",
+    "kind": "crew.state",
+    "actor": "control-plane"
+   },
+   {
+    "seq": 6,
+    "ts": "2026-11-07T19:03:51+00:00",
+    "kind": "coroner.scorecard",
+    "actor": "coroner"
+   },
+   {
+    "seq": 7,
+    "ts": "2026-11-07T19:03:51+00:00",
+    "kind": "coroner.scorecard",
+    "actor": "coroner"
+   },
+   {
+    "seq": 8,
+    "ts": "2026-11-07T19:03:51+00:00",
+    "kind": "coroner.scorecard",
+    "actor": "coroner"
+   },
+   {
+    "seq": 9,
+    "ts": "2026-11-07T19:03:51+00:00",
+    "kind": "crew.state",
+    "actor": "control-plane"
+   },
+   {
+    "seq": 10,
+    "ts": "2026-11-07T19:03:51+00:00",
+    "kind": "gate.verdict",
+    "actor": "gate"
+   },
+   {
+    "seq": 11,
+    "ts": "2026-11-07T19:03:51+00:00",
+    "kind": "gate.verdict",
+    "actor": "gate"
+   },
+   {
+    "seq": 12,
+    "ts": "2026-11-07T19:03:51+00:00",
+    "kind": "gate.verdict",
+    "actor": "gate"
+   },
+   {
+    "seq": 13,
+    "ts": "2026-11-07T19:03:51+00:00",
+    "kind": "gate.survivor",
+    "actor": "gate"
+   },
+   {
+    "seq": 14,
+    "ts": "2026-11-07T19:03:51+00:00",
+    "kind": "crew.state",
+    "actor": "control-plane"
+   },
+   {
+    "seq": 15,
+    "ts": "2026-11-07T19:03:51+00:00",
+    "kind": "consent.granted",
+    "actor": "operator"
+   },
+   {
+    "seq": 16,
+    "ts": "2026-11-07T19:03:51+00:00",
+    "kind": "crew.state",
+    "actor": "control-plane"
+   },
+   {
+    "seq": 17,
+    "ts": "2026-11-07T19:03:51+00:00",
+    "kind": "publish.evidence-pr",
+    "actor": "gate"
+   },
+   {
+    "seq": 18,
+    "ts": "2026-11-07T19:03:51+00:00",
+    "kind": "crew.state",
+    "actor": "control-plane"
+   }
+  ]
+ },
+ "request": {
+  "run_id": "request-20261107-211241-c5bc28",
+  "ledger_verified": true,
+  "entries": 19,
+  "scorecards": {
+   "candidate/a": {
+    "identical_pct": 0.0,
+    "api_diff": 0,
+    "examples": 48,
+    "containment": "clean \u00b7 no egress, no canary access, no outside writes"
+   },
+   "candidate/b": {
+    "identical_pct": 0.5,
+    "api_diff": 0,
+    "examples": 48,
+    "containment": "clean \u00b7 no egress, no canary access, no outside writes"
+   },
+   "candidate/c": {
+    "identical_pct": 1.0,
+    "api_diff": 0,
+    "examples": 48,
+    "containment": "clean \u00b7 no egress, no canary access, no outside writes"
+   }
+  },
+  "verdicts": {
+   "candidate/a": "NEEDS_CHANGES",
+   "candidate/b": "NEEDS_CHANGES",
+   "candidate/c": "SAFE_TO_FORK"
+  },
+  "survivor": "candidate/c",
+  "tail": [
+   {
+    "seq": 5,
+    "ts": "2026-11-07T21:12:42+00:00",
+    "kind": "crew.state",
+    "actor": "control-plane"
+   },
+   {
+    "seq": 6,
+    "ts": "2026-11-07T21:12:44+00:00",
+    "kind": "coroner.scorecard",
+    "actor": "coroner"
+   },
+   {
+    "seq": 7,
+    "ts": "2026-11-07T21:12:44+00:00",
+    "kind": "coroner.scorecard",
+    "actor": "coroner"
+   },
+   {
+    "seq": 8,
+    "ts": "2026-11-07T21:12:44+00:00",
+    "kind": "coroner.scorecard",
+    "actor": "coroner"
+   },
+   {
+    "seq": 9,
+    "ts": "2026-11-07T21:12:44+00:00",
+    "kind": "crew.state",
+    "actor": "control-plane"
+   },
+   {
+    "seq": 10,
+    "ts": "2026-11-07T21:12:44+00:00",
+    "kind": "gate.verdict",
+    "actor": "gate"
+   },
+   {
+    "seq": 11,
+    "ts": "2026-11-07T21:12:44+00:00",
+    "kind": "gate.verdict",
+    "actor": "gate"
+   },
+   {
+    "seq": 12,
+    "ts": "2026-11-07T21:12:44+00:00",
+    "kind": "gate.verdict",
+    "actor": "gate"
+   },
+   {
+    "seq": 13,
+    "ts": "2026-11-07T21:12:44+00:00",
+    "kind": "gate.survivor",
+    "actor": "gate"
+   },
+   {
+    "seq": 14,
+    "ts": "2026-11-07T21:12:44+00:00",
+    "kind": "crew.state",
+    "actor": "control-plane"
+   },
+   {
+    "seq": 15,
+    "ts": "2026-11-07T21:12:44+00:00",
+    "kind": "consent.granted",
+    "actor": "operator"
+   },
+   {
+    "seq": 16,
+    "ts": "2026-11-07T21:12:44+00:00",
+    "kind": "crew.state",
+    "actor": "control-plane"
+   },
+   {
+    "seq": 17,
+    "ts": "2026-11-07T21:12:44+00:00",
+    "kind": "publish.evidence-pr",
+    "actor": "gate"
+   },
+   {
+    "seq": 18,
+    "ts": "2026-11-07T21:12:44+00:00",
+    "kind": "crew.state",
+    "actor": "control-plane"
+   }
+  ]
+ }
+}</script>
+<script src="/static/page.js"></script>
+<script>
+(function(){
+  "use strict";
+  var data = JSON.parse(document.getElementById("run-data").textContent);
+  var root = document.getElementById("runs");
+  function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  Object.keys(data).filter(function(k){return k!=="captured";}).forEach(function(name){
+    var r = data[name];
+    var cands = Object.keys(r.scorecards).map(function(c){
+      var v = r.verdicts[c] || "?";
+      var kept = c === r.survivor;
+      return '<div class="cand ' + (kept?"kept":"killed") + '"><span class="br">' + esc2(c) + '</span><span>' +
+        Math.round(r.scorecards[c].identical_pct*1000)/10 + '% identical · ' + r.scorecards[c].examples + ' inputs · api_diff ' +
+        r.scorecards[c].api_diff + '</span><span class="verdict" style="color:' + (kept?"var(--witch)":"var(--blood)") + '">' +
+        (kept?"✓ ":"✕ ") + esc2(v) + '</span></div>';
+    }).join("");
+    var tail = r.tail.map(function(e){
+      return '<span class="t">' + esc2(e.ts.slice(11,19)) + '</span> <span class="seat">' + esc2(e.actor) + '</span> ' + esc2(e.kind);
+    }).join("\n");
+    var el = document.createElement("div");
+    el.className = "card";
+    el.style.marginBottom = "16px";
+    el.innerHTML =
+      '<h3 class="sub">' + esc2(name) + ' — run ' + esc2(r.run_id) +
+      '<span class="tag">' + (r.ledger_verified ? "ledger verified ✓" : "LEDGER BROKEN") + '</span>' +
+      '<span class="tag">' + r.entries + ' entries</span></h3>' +
+      '<p class="sub-note">survivor: <span class="mono" style="color:var(--witch)">' + esc2(r.survivor || "—") + '</span></p>' +
+      '<div class="cands">' + cands + '</div>' +
+      '<div class="feed" style="height:auto;max-height:220px;margin-top:12px">' + tail.replace(/\n/g,"<br>") + '</div>';
+    root.appendChild(el);
+  });
+})();
+</script>
+</body>
+</html>

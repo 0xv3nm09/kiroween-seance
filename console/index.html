@@ -3,408 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Séance — Resurrection Console</title>
-<style>
-  /* ── Séance design tokens ─ necromancer identity, Vultr-console bones ──
-     navy depths + aurora sweeps + royal-blue interactive accent (Vultr),
-     witch-green brand + Cinzel/Spectral/JetBrains Mono (the design system). */
-  :root{
-    --bg:#07090d; --bg-2:#0a0e16;                       /* page depths */
-    --panel:#0d121b; --panel-2:#111827; --panel-3:#151d2e;
-    --line:#1d2735; --line-2:#2a3850;
-    --fg:#e8e4d9; --muted:#97a1aa; --faint:#667080;
-    --witch:#6ee7a0; --witch-dim:#2f6b4c; --witch-bg:rgba(110,231,160,.09);
-    --azure:#5b8cff; --azure-dim:#2b4a9e; --azure-bg:rgba(91,140,255,.10);
-    --ember:#ff7a45; --violet:#a98bff; --blood:#e8595f; --gold:#e8c468; --cyan:#5fd0e0;
-    color-scheme:dark; --maxw:78rem; --rail:216px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);
-    color:var(--fg);font-family:"Spectral",Georgia,serif;line-height:1.55;font-size:15px;
-    -webkit-font-smoothing:antialiased;min-height:100vh;margin:0;position:relative}
-  /* Vultr-style aurora: layered navy sweeps with violet/cyan hints */
-  body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-    background:
-      radial-gradient(120% 85% at 78% -12%, rgba(43,74,158,.34), transparent 58%),
-      radial-gradient(95% 70% at 110% 28%, rgba(63,48,132,.26), transparent 55%),
-      radial-gradient(85% 65% at -8% 4%, rgba(24,86,64,.20), transparent 52%),
-      radial-gradient(70% 55% at 50% 118%, rgba(29,42,94,.30), transparent 60%),
-      linear-gradient(180deg, var(--bg-2), var(--bg) 46%);}
-  /* fine contour lines, Vultr's thin-stroke decorations */
-  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
-    background-image:
-      repeating-radial-gradient(circle at 104% 6%, transparent 0 46px, rgba(91,140,255,.055) 46px 47px),
-      repeating-radial-gradient(circle at -6% 96%, transparent 0 62px, rgba(110,231,160,.045) 62px 63px);}
-
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
-  h1,h2,h3,.disp{font-family:"Cinzel",Georgia,serif;text-wrap:balance}
-  .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
-  .tnum{font-variant-numeric:tabular-nums}
-
-  /* ───────────────────────── shell: console rail + main (Vultr pattern) */
-  .shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);min-height:100vh}
-  .rail{border-right:1px solid var(--line);background:rgba(10,14,22,.72);backdrop-filter:blur(6px);
-    display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:18px 14px}
-  .brand{display:flex;flex-direction:column;gap:12px;padding:2px 8px 18px;border-bottom:1px solid var(--line)}
-  .brand .row{display:flex;align-items:center;gap:11px}
-  .sigil{width:38px;height:38px;flex:none;border:1px solid var(--witch-dim);border-radius:11px;
-    display:grid;place-items:center;background:var(--witch-bg);box-shadow:0 0 22px rgba(110,231,160,.14) inset}
-  .sigil svg{width:21px;height:21px}
-  .brand h1{font-size:1.18rem;margin:0;letter-spacing:.16em;font-weight:700}
-  .brand p{margin:0;font-size:.62rem;color:var(--muted);font-family:"JetBrains Mono",monospace;letter-spacing:.05em}
-  nav[role="tablist"]{display:flex;flex-direction:column;gap:3px;padding:14px 0;flex:1}
-  .tab{display:flex;align-items:center;gap:11px;font-family:"Cinzel",serif;font-size:.86rem;letter-spacing:.04em;
-    background:none;border:0;border-left:2px solid transparent;color:var(--muted);
-    padding:11px 12px;cursor:pointer;border-radius:0 9px 9px 0;text-align:left;position:relative}
-  .tab svg{width:16px;height:16px;flex:none;opacity:.8}
-  .tab:hover{color:var(--fg);background:rgba(91,140,255,.05)}
-  .tab:focus-visible{outline:2px solid var(--azure);outline-offset:2px}
-  .tab[aria-selected="true"]{color:var(--witch);border-left-color:var(--witch);
-    background:linear-gradient(90deg,var(--witch-bg),transparent 82%)}
-  .tab[aria-selected="true"] svg{opacity:1}
-  .tab .mono{font-size:.58rem;color:var(--faint);margin-left:auto;letter-spacing:.06em}
-  .rail .foot{border-top:1px solid var(--line);padding:12px 8px 2px;display:flex;flex-direction:column;gap:8px}
-  .status-pill{font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.1em;
-    border:1px solid var(--witch-dim);color:var(--witch);border-radius:999px;padding:6px 11px;
-    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;align-self:flex-start}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--witch);box-shadow:0 0 9px var(--witch);
-    animation:pulse 2.4s ease-in-out infinite;flex:none}
-  @keyframes pulse{50%{opacity:.35}}
-  @media (prefers-reduced-motion:reduce){.dot{animation:none}}
-  .rail .foot .note{font-family:"JetBrains Mono",monospace;font-size:.56rem;color:var(--faint);line-height:1.7}
-
-  .main{min-width:0;display:flex;flex-direction:column}
-  .main .content{flex:1;padding-bottom:60px}
-
-  /* mobile: rail collapses to a top bar */
-  @media (max-width:880px){
-    .shell{grid-template-columns:1fr}
-    .rail{position:static;height:auto;flex-direction:column;padding:12px 14px 0}
-    .brand{flex-direction:row;align-items:center;justify-content:space-between;border-bottom:0;padding-bottom:8px}
-    .brand p{display:none}
-    nav[role="tablist"]{flex-direction:row;overflow-x:auto;padding:6px 0 10px;gap:6px}
-    .tab{border-left:0;border-bottom:2px solid transparent;border-radius:8px;white-space:nowrap;padding:9px 12px}
-    .tab[aria-selected="true"]{border-left-color:transparent;border-bottom-color:var(--witch);background:var(--witch-bg)}
-    .tab .mono{display:none}
-    .rail .foot{display:none}
-  }
-
-  /* ───────────────────────── page header band */
-  .band{padding:26px 0 6px;position:relative}
-  .band .over{font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--azure);margin:0 0 8px}
-  .band h2{font-size:1.7rem;margin:0 0 8px}
-  .band .lead{color:var(--muted);max-width:66ch;margin:0}
-  .band .lead b{color:var(--fg);font-style:italic}
-
-  /* ───────────────────────── stats (KPI row) */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 8px}
-  @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .stat{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--panel-2),var(--panel));
-    padding:14px 16px;position:relative;overflow:hidden;transition:border-color .2s, transform .2s}
-  .stat:hover{border-color:var(--line-2);transform:translateY(-1px)}
-  .stat .k{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 9px}
-  .stat .v{font-family:"Cinzel",serif;font-size:1.8rem;line-height:1;margin:0}
-  .stat .v small{font-size:.85rem;color:var(--muted)}
-  .stat .s{font-family:"JetBrains Mono",monospace;font-size:.62rem;margin:8px 0 0}
-  .up{color:var(--witch)} .warn{color:var(--ember)} .crit{color:var(--blood)} .neu{color:var(--muted)} .az{color:var(--azure)}
-  .stat.hero{border-color:var(--azure-dim);background:linear-gradient(135deg,var(--azure-bg),rgba(110,231,160,.05) 65%,transparent)}
-  .stat.hero .v{color:#cfe0ff}
-
-  /* ───────────────────────── cards / surfaces */
-  .card{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--panel-2),var(--panel));
-    padding:18px;margin:0}
-  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
-  @media(max-width:760px){.split{grid-template-columns:1fr}}
-  h3.sub{font-size:1.08rem;margin:0 0 4px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  h3.sub .tag{font-family:"JetBrains Mono",monospace;font-size:.58rem;color:var(--azure);letter-spacing:.1em;
-    border:1px solid var(--azure-dim);padding:2px 7px;border-radius:6px;background:var(--azure-bg)}
-  .sub-note{color:var(--muted);font-size:.82rem;margin:0 0 14px}
-
-  /* meters */
-  .meter-wrap{margin:14px 0}
-  .meter-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
-  .meter-top .big{font-family:"Cinzel",serif;font-size:1.75rem;color:var(--witch)}
-  .meter-top .big.bad{color:var(--blood)}
-  .meter-top .lab{font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-  .meter{height:10px;border-radius:999px;background:var(--panel-3);overflow:hidden;border:1px solid var(--line)}
-  .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--witch-dim),var(--witch));border-radius:999px;
-    box-shadow:0 0 14px rgba(110,231,160,.35)}
-  .meter.danger i{background:linear-gradient(90deg,#5a2b2b,var(--blood));box-shadow:0 0 14px rgba(232,89,95,.3)}
-
-  /* tables */
-  table{border-collapse:collapse;width:100%;font-size:.8rem;min-width:420px}
-  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-  tbody tr{transition:background .15s}
-  tbody tr:hover{background:rgba(91,140,255,.04)}
-  thead th{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);background:var(--panel-2)}
-  tbody tr:last-child td{border-bottom:0}
-  td .mono{font-family:"JetBrains Mono",monospace}
-  .ok{color:var(--witch)} .no{color:var(--blood)}
-
-  /* graveyard grid */
-  .graves{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-  .grave{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--panel-2),var(--panel));
-    padding:14px 15px;display:flex;flex-direction:column;gap:9px;transition:border-color .2s, transform .2s, box-shadow .2s}
-  .grave.clickable{cursor:pointer}
-  .grave.clickable:hover{border-color:var(--witch-dim);transform:translateY(-2px);
-    box-shadow:0 10px 26px rgba(0,0,0,.4), 0 0 0 1px var(--witch-bg)}
-  .grave .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-  .grave .nm{font-family:"JetBrains Mono",monospace;font-size:.9rem;color:var(--fg);min-width:0;word-break:break-all}
-  .grave .eco{font-family:"JetBrains Mono",monospace;font-size:.56rem;color:var(--azure);border:1px solid var(--azure-dim);
-    border-radius:4px;padding:1px 5px;flex:none;background:var(--azure-bg)}
-  .grave .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:.74rem;color:var(--muted)}
-  .grave .meta .mono{color:var(--fg)}
-  .grave .meta .lab{color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;display:block}
-  .pill{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.07em;padding:3px 9px;border-radius:999px;
-    border:1px solid var(--line-2);white-space:nowrap;align-self:flex-start}
-  .pill.watch{color:var(--muted)} .pill.seance{color:var(--violet);border-color:#3a3350;background:rgba(169,139,255,.08)}
-  .pill.revived{color:var(--witch);border-color:var(--witch-dim);background:var(--witch-bg)}
-  .pill.proof{color:var(--gold);border-color:#4a3f22}
-  .pill.mal{color:var(--blood);border-color:#4a2626;background:rgba(232,89,95,.08)}
-  .grave .haunt{font-size:.72rem;color:var(--ember);font-family:"JetBrains Mono",monospace}
-
-  /* crew loop + gate */
-  .loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 18px}
-  .node{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:13px 14px}
-  .node .role{font-family:"Cinzel",serif;font-size:.92rem;margin:0 0 3px}
-  .node .who{font-family:"JetBrains Mono",monospace;font-size:.55rem;color:var(--violet);letter-spacing:.06em;text-transform:uppercase;margin:0 0 7px}
-  .node .does{font-size:.75rem;color:var(--muted);margin:0}
-  .gate{border:1px dashed var(--witch-dim);border-radius:12px;background:var(--witch-bg);padding:14px 16px;margin:4px 0 0}
-  .gate h4{font-family:"Cinzel",serif;margin:0 0 4px;color:var(--witch);font-size:.98rem}
-  .gate p{margin:0;font-size:.8rem;color:var(--fg)}
-  .gate .mono{color:var(--witch)}
-  .cands{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-  .cand{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
-    border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--panel);font-size:.78rem}
-  .cand.kept{border-color:var(--witch-dim);background:var(--witch-bg);box-shadow:0 0 18px rgba(110,231,160,.08) inset}
-  .cand.killed{opacity:.55}
-  .cand .br{font-family:"JetBrains Mono",monospace;color:var(--muted)}
-  .cand .verdict{font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.06em}
-  .cand.kept .verdict{color:var(--witch)} .cand.killed .verdict{color:var(--blood)}
-
-  /* live feed + deploy-style form */
-  .formrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
-  .formrow input,.formrow select{background:var(--panel-3);border:1px solid var(--line-2);color:var(--fg);
-    font-family:"JetBrains Mono",monospace;font-size:.76rem;border-radius:9px;padding:10px 12px;min-width:0;
-    transition:border-color .15s, box-shadow .15s}
-  .formrow input:focus-visible,.formrow select:focus-visible{outline:none;border-color:var(--azure);
-    box-shadow:0 0 0 3px var(--azure-bg)}
-  .btn{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.06em;border:1px solid transparent;
-    background:var(--witch);color:#08130c;border-radius:9px;padding:10px 16px;cursor:pointer;font-weight:600;
-    display:inline-flex;align-items:center;gap:8px;transition:filter .15s, transform .15s}
-  .btn:hover{filter:brightness(1.1)}
-  .btn:active{transform:translateY(1px)}
-  .btn.ghost{background:transparent;color:var(--witch);border-color:var(--witch-dim);font-weight:400}
-  .btn.ghost:hover{background:var(--witch-bg);filter:none}
-  .btn.danger{background:transparent;color:var(--blood);border-color:#4a2626;font-weight:400}
-  .btn.danger:hover{background:rgba(232,89,95,.08);filter:none}
-  .btn:focus-visible{outline:2px solid var(--azure);outline-offset:2px}
-  .btn:disabled{opacity:.4;cursor:default}
-  .feed{font-family:"JetBrains Mono",monospace;font-size:.7rem;line-height:1.75;background:rgba(7,10,15,.8);
-    border:1px solid var(--line);border-radius:10px;padding:12px 14px;height:300px;overflow-y:auto}
-  .feed .seat{color:var(--violet)} .feed .state{color:var(--witch)} .feed .t{color:var(--faint)}
-
-  /* consent (the human gate) */
-  .consent{border:1px solid #4a3f22;background:rgba(232,196,104,.07);border-radius:12px;padding:14px 16px;margin:0 0 16px;display:none}
-  .consent.on{display:block}
-  .consent h4{font-family:"Cinzel",serif;color:var(--gold);margin:0 0 6px}
-  .consent p{margin:0 0 10px;font-size:.83rem;color:var(--fg)}
-
-  /* graveyard map */
-  .mapbox{border:1px solid var(--line);border-radius:12px;background:rgba(7,10,15,.7);padding:8px;overflow-x:auto}
-  svg .edge{stroke:var(--line-2);stroke-width:1.5}
-  svg .edge.live{stroke:var(--witch-dim)}
-  svg text{font-family:"JetBrains Mono",monospace;font-size:11px;fill:var(--fg)}
-  svg text.sub{fill:var(--faint);font-size:9px}
-  .legend{display:flex;gap:16px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:.62rem;color:var(--muted);margin-top:10px}
-  .legend span{display:inline-flex;align-items:center;gap:6px}
-  .swatch{width:11px;height:11px;border-radius:3px;display:inline-block}
-
-  /* use case vault */
-  .uc-head{margin:38px 0 4px}
-  h2.vault{font-size:1.35rem;margin:0 0 4px;display:flex;align-items:baseline;gap:.5em}
-  h2.vault .n{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--azure);letter-spacing:.1em}
-  .ucs{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px;margin-top:14px}
-  .uc{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--panel-2),var(--panel));
-    padding:16px 17px;display:flex;flex-direction:column;gap:7px;transition:border-color .2s, transform .2s}
-  .uc:hover{border-color:var(--line-2);transform:translateY(-2px)}
-  .uc .hd{display:flex;align-items:baseline;gap:9px}
-  .uc .ix{font-family:"JetBrains Mono",monospace;font-size:.66rem;color:var(--azure);border:1px solid var(--azure-dim);border-radius:6px;padding:2px 7px;flex:none;background:var(--azure-bg)}
-  .uc h3{font-size:1rem;margin:0}
-  .uc p{margin:0;font-size:.82rem;color:var(--muted)}
-  .uc .moat{font-family:"JetBrains Mono",monospace;font-size:.6rem;color:var(--violet);letter-spacing:.04em;margin-top:2px}
-  .uc .moat b{color:var(--faint);font-weight:400}
-
-  /* console status bar (Vultr-console footer strip) */
-  .statusbar{position:fixed;left:var(--rail);right:0;bottom:0;z-index:20;
-    border-top:1px solid var(--line);background:rgba(7,10,15,.88);backdrop-filter:blur(6px);
-    font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.08em;color:var(--faint);
-    display:flex;gap:18px;flex-wrap:wrap;padding:7px 20px;justify-content:center}
-  .statusbar b{color:var(--muted);font-weight:400}
-  @media (max-width:880px){.statusbar{left:0}}
-
-  .runlist{margin:0 0 14px;display:flex;gap:8px;flex-wrap:wrap}
-  .runchip{font-family:"JetBrains Mono",monospace;font-size:.62rem;border:1px solid var(--line-2);border-radius:999px;
-    padding:5px 11px;cursor:pointer;color:var(--muted);background:var(--panel)}
-  .runchip[aria-pressed="true"]{color:var(--witch);border-color:var(--witch-dim);background:var(--witch-bg)}
-</style>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<title>Séance — proof-carrying resurrection for dead open-source libraries</title>
+<link rel="stylesheet" href="/static/tokens.css">
 </head>
 <body>
 <div class="shell">
-
-  <!-- ═══ console rail (Vultr-style) ═══ -->
   <aside class="rail">
     <div class="brand">
       <div class="row">
         <span class="sigil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="1.5"><path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8zm0 8v6m-7-7h2m10 0h2" stroke-linecap="round"/></svg></span>
         <h1>SÉANCE</h1>
       </div>
-      <p>resurrection console · proof, not a promise</p>
+      <p>proof, not a promise</p>
     </div>
-
-    <nav role="tablist" aria-label="Console surfaces">
-      <button class="tab" role="tab" aria-selected="true" aria-controls="p-grave" id="t-grave">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 20h14M7 20V9l5-4 5 4v11M10 12h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        The Graveyard <span class="mono">/watch</span></button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-seance" id="t-seance" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 3.5 5 6.2 5 9a5 5 0 11-10 0c0-2.8 2-5.5 5-9z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        The Séance <span class="mono">/revive</span></button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-autopsy" id="t-autopsy" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v10m0 0a3 3 0 103 3M4 21h16M8 21a4 4 0 118-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Autopsy <span class="mono">/proof</span></button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-map" id="t-map" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="16" r="2.4"/><circle cx="12" cy="6" r="2.4"/><path d="M7.6 16.4L10.8 8m2.4.4l3.6 5.4M8.4 18l7.2-1.4" stroke-linecap="round"/></svg>
-        Graveyard Map <span class="mono">/graph</span></button>
+    <nav class="mono" style="display:flex;flex-direction:column;gap:3px;padding:14px 0;flex:1">
+      <b style="color:var(--witch);padding:8px 12px">home</b>
+      <a class="tab" style="border-left-color:transparent" href="/console.html">live console</a>
+      <a class="tab" style="border-left-color:transparent" href="/use-cases.html">use cases</a>
+      <a class="tab" style="border-left-color:transparent" href="/logs.html">proof &amp; logs</a>
+      <a class="tab" style="border-left-color:transparent" href="/stack.html">stack</a>
     </nav>
-
     <div class="foot">
-      <span class="status-pill"><span class="dot"></span>CREW ACTIVE · 3 SEATS</span>
-      <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>sandbox: dummy · no-net</p>
+      <span class="status-pill"><span class="dot"></span>ENGINE COMPLETE · 70 TESTS</span>
+      <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>MIT · Python 3.12 + Node 26</p>
     </div>
   </aside>
 
-  <!-- ═══ main column ═══ -->
   <div class="main">
     <div class="wrap content">
+      <div class="sitenav mono"><b>home</b><span>·</span><a href="/console.html">live console</a><span>·</span><a href="/use-cases.html">use cases</a><span>·</span><a href="/logs.html">proof &amp; logs</a><span>·</span><a href="/stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
 
       <div class="band">
-        <p class="over">resurrection console · kiroween 2026</p>
-        <h2 id="band-title">The Graveyard</h2>
-        <p class="lead">A Kiro Crew that brings beloved dead code back — <b>with proof</b>. Every revival ships a machine-generated behaviour-preservation proof; the proof decides what ships, and booby-trapped corpses are refused on the slab.</p>
+        <p class="over">resurrection · verification-gated · offline-provable</p>
+        <h1 class="big-thesis">Séance resurrects dead open-source libraries — and ships each revival with a machine-generated <b>proof that behaviour is preserved</b>. The proof decides what ships. Booby-trapped corpses are refused on the slab.</h1>
+        <p class="lead">Famous libraries die; millions of projects keep importing them. A crew of three agent seats mines the <b>old version</b> for behaviour, builds three candidate revivals in isolated sandboxes, replays a deterministic property-based corpus against every candidate — and a pure rule table picks the survivor: <span class="mono" style="font-size:.8rem;color:var(--witch)">suite=PASS ∧ identical ≥ 0.98 ∧ api_diff = 0</span>. No human picks the winner. No model picks the winner. The gate does.</p>
       </div>
 
-      <div class="stats" id="stats"></div>
+      <div class="proofstrip">
+        <div class="p"><p class="k">Proven targets</p><p class="v">4</p><p class="s neu">real vendored corpses</p></div>
+        <div class="p"><p class="k">Deterministic corpus</p><p class="v">48+</p><p class="s neu">identical on every machine</p></div>
+        <div class="p"><p class="k">Eval scenarios</p><p class="v">E-01…E-09</p><p class="s neu">all green · 70 tests</p></div>
+      </div>
 
-      <div class="panelbox">
-
-        <!-- GRAVEYARD -->
-        <section role="tabpanel" id="p-grave" aria-labelledby="t-grave">
-          <p class="lead" style="margin-bottom:16px">Every tombstone is a package the world still imports but nobody maintains. Séance watches for the newly-dead, ranks them by <b>blast radius</b> (dependents × open CVEs × time dead), and stages the most dangerous for revival. Click a vendored corpse to open its séance.</p>
-          <div class="graves" id="graves"></div>
-          <p class="haunt" style="margin-top:14px">⚑ Blast radius is the ranking spine: a dead package 220,000 projects import with a live CVE outranks a beloved toy nobody ships.</p>
-        </section>
-
-        <!-- SÉANCE -->
-        <section role="tabpanel" id="p-seance" aria-labelledby="t-seance" hidden>
-          <p class="lead" style="margin-bottom:16px">A Kiro Crew of three seats runs the ritual. Each candidate is built and tested in its <b>own isolated sandbox</b> — and only a candidate that passes the proof survives. No human picks the winner. No model picks the winner. The gate does.</p>
+      <div class="home-grid">
+        <div>
           <div class="card">
-            <div class="formrow">
-              <input id="f-name" placeholder="package (e.g. docopt)" aria-label="package name" style="min-width:180px">
-              <select id="f-eco" aria-label="ecosystem"><option value="pypi">pypi</option><option value="npm">npm</option></select>
-              <input id="f-ex" type="number" value="48" min="8" max="400" aria-label="oracle corpus size" style="width:92px">
-              <button class="btn" id="b-revive">open the séance →</button>
-              <span class="mono" style="font-size:.62rem;color:var(--faint)">demo mode · offline · dummy sandbox</span>
-            </div>
-            <div class="consent" id="consent" role="alert" aria-live="polite">
-              <h4>✋ Consent required — nothing ships without you</h4>
-              <p id="consent-msg"></p>
-              <button class="btn" id="b-approve">approve · open evidence PR →</button>
-              <button class="btn danger" id="b-decline">decline · ship nothing</button>
-            </div>
-            <div class="feed" id="feed" aria-live="polite"><div class="t">— the crew is idle; no séance open —</div></div>
+            <h3 class="sub">Three beats you can reproduce <span class="tag">commands included</span></h3>
+            <div class="beat"><p class="t">BEAT 1 · THE COLD OPEN — some corpses are booby-trapped</p>
+              <p><span class="mono" style="font-size:.72rem;color:var(--cyan)">uv run seance revive evil-leftpad</span><br>
+              The exhume screen refuses the corpse on MAL advisory + canary + egress findings — <b style="color:var(--fg)">before any execution</b>. The run's sandbox execution log stays empty.</p></div>
+            <div class="beat"><p class="t">BEAT 2 · THE RUNTIME JUMP — request@2.88.2 on Node 26</p>
+              <p>The famous corpse shipped a <span class="mono" style="font-size:.72rem">safe-buffer</span> shim for pre-4.5 Node. The survivor retires it with every observable HTTP byte frozen — while a "modernize onto URLSearchParams" candidate dies at 50%: it silently flattens array params from <span class="mono" style="font-size:.7rem">a[0]=x&amp;a[1]=y</span> to <span class="mono" style="font-size:.7rem">a=x&amp;a=y</span>.</p></div>
+            <div class="beat"><p class="t">BEAT 3 · THE PROOF — docopt, dead since 2014</p>
+              <p>A sneaky one-character repr "fix" dies at 68.8% identical: property-based testing checks <b style="color:var(--fg)">observable output</b>, not "does it still parse". The modernize+freeze candidate survives at 100%.</p></div>
+            <p class="sub-note" style="margin:10px 0 0">Full per-candidate scorecards, divergence tables and hash-chained ledgers on the <a href="/logs.html" style="color:var(--azure)">proof &amp; logs</a> page.</p>
           </div>
-        </section>
-
-        <!-- AUTOPSY -->
-        <section role="tabpanel" id="p-autopsy" aria-labelledby="t-autopsy" hidden>
-          <p class="lead" style="margin-bottom:16px">The part no dependency-bot ships: before a single line is kept, Séance mines the <b>old</b> version for behaviour, then proves the revived version still does exactly that. The proof travels with the PR.</p>
-          <div class="runlist" id="runlist"></div>
-          <div id="autopsy-body">
-            <p class="sub-note">No séance yet — open one in the Séance tab (or click a vendored grave).</p>
+        </div>
+        <div>
+          <div class="card">
+            <h3 class="sub">Run it <span class="tag">offline · no credits</span></h3>
+            <div class="codebox"><span class="c"># Python 3.12 via uv; Node 26 for the JS target</span>
+uv venv --python 3.12
+uv pip install -e '.[dev]'
+uv run seance revive evil-leftpad
+uv run seance revive docopt --yes
+uv run seance revive request --yes
+uv run seance revive-graph mathbox-stack --yes
+uv run seance watch --once
+uv run seance serve <span class="c"># → live console</span></div>
+            <p class="sub-note" style="margin:12px 0 0">Or open the <a href="/console.html" style="color:var(--azure)">live console</a> while the server runs — the séance streams over SSE, and nothing ships without the consent gate.</p>
+            <div class="offline-banner" id="offline-banner">This page is a static snapshot (no engine detected here). The proofs on <a href="/logs.html" style="color:var(--cyan)">proof &amp; logs</a> are captured from real runs and reproducible with the commands above.</div>
           </div>
-        </section>
-
-        <!-- MAP -->
-        <section role="tabpanel" id="p-map" aria-labelledby="t-map" hidden>
-          <p class="lead" style="margin-bottom:16px">Some tools are dead only because their dependencies died first. Séance resurrects the whole graveyard <b>bottom-up</b> — each node revived and proven before the one that leans on it. (FR-09 — on the build plan.)</p>
-          <div class="mapbox">
-            <svg viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="Dependency graveyard: four dead packages reviving bottom-up">
-              <line class="edge live" x1="120" y1="200" x2="230" y2="120"/>
-              <line class="edge live" x1="320" y1="200" x2="230" y2="120"/>
-              <line class="edge" x1="520" y1="200" x2="230" y2="120"/>
-              <line class="edge live" x1="230" y1="120" x2="330" y2="48"/>
-              <g><circle cx="120" cy="200" r="26" fill="var(--witch-bg)" stroke="var(--witch-dim)"/><text x="120" y="198" text-anchor="middle">leftpad</text><text x="120" y="212" text-anchor="middle" class="sub">✓ revived</text></g>
-              <g><circle cx="320" cy="200" r="26" fill="var(--witch-bg)" stroke="var(--witch-dim)"/><text x="320" y="198" text-anchor="middle">qs</text><text x="320" y="212" text-anchor="middle" class="sub">✓ revived</text></g>
-              <g><circle cx="520" cy="200" r="26" fill="var(--panel-3)" stroke="var(--line-2)"/><text x="520" y="198" text-anchor="middle">tough</text><text x="520" y="212" text-anchor="middle" class="sub">queued</text></g>
-              <g><circle cx="230" cy="120" r="30" fill="rgba(169,139,255,.1)" stroke="#3a3350"/><text x="230" y="117" text-anchor="middle">har-val</text><text x="230" y="132" text-anchor="middle" class="sub" style="fill:var(--violet)">● in séance</text></g>
-              <g><circle cx="330" cy="48" r="28" fill="var(--panel-3)" stroke="var(--ember)"/><text x="330" y="46" text-anchor="middle">request</text><text x="330" y="60" text-anchor="middle" class="sub" style="fill:var(--ember)">waits on deps</text></g>
-            </svg>
-          </div>
-          <div class="legend">
-            <span><span class="swatch" style="background:var(--witch-bg);border:1px solid var(--witch-dim)"></span>revived + proven</span>
-            <span><span class="swatch" style="background:rgba(169,139,255,.15);border:1px solid #3a3350"></span>in séance</span>
-            <span><span class="swatch" style="background:var(--panel-3);border:1px solid var(--line-2)"></span>queued</span>
-            <span><span class="swatch" style="background:var(--panel-3);border:1px solid var(--ember)"></span>blocked on a dead dep</span>
-          </div>
-        </section>
+        </div>
       </div>
 
-      <!-- USE CASE VAULT -->
-      <div class="uc-head">
-        <h2 class="vault"><span class="n">02</span> The complex use cases <span style="font-size:.6em;color:var(--faint);font-family:'JetBrains Mono',monospace;font-weight:400">— why a dependency-bump bot can't do any of them</span></h2>
-        <p class="lead" style="margin-top:8px">Each one needs the verification engine to even exist.</p>
-      </div>
-      <div class="ucs">
-        <article class="uc"><div class="hd"><span class="ix">UC-1</span><h3>Proof-carrying revival</h3></div>
-          <p>Revive a dead library and ship a behaviour-preservation proof generated from its own old version. The PR's evidence is a test corpus, not a promise.</p>
-          <p class="moat"><b>moat:</b> the Coroner + generated-oracle. Bots bump; they don't prove.</p></article>
-        <article class="uc"><div class="hd"><span class="ix">UC-2</span><h3>CVE exorcism, blast-radius proven</h3></div>
-          <p>Patch a known CVE in the dead package and prove the patch touches only the vulnerable path — zero behaviour change elsewhere, by differential property testing.</p>
-          <p class="moat"><b>moat:</b> differential PBT = "we changed exactly this, nothing else."</p></article>
-        <article class="uc"><div class="hd"><span class="ix">UC-3</span><h3>Resurrection across a runtime jump</h3></div>
-          <p>Carry code over a chasm it can't survive on its own — Python 2 → 3.13, Node 0.x → 26 — and prove behaviour held across the jump. Everyone has this ghost.</p>
-          <p class="moat"><b>moat:</b> old runtime is the oracle; the jump is verified, not hoped.</p></article>
-        <article class="uc"><div class="hd"><span class="ix">UC-4</span><h3>Bottom-up graveyard revival</h3></div>
-          <p>Resurrect a tool that's dead because its dependencies died — revive the whole graph in order, each node proven before its parent. The Map tab, live.</p>
-          <p class="moat"><b>moat:</b> dependency-aware orchestration a one-shot agent can't sequence.</p></article>
-        <article class="uc"><div class="hd"><span class="ix">UC-5</span><h3>Consent-gated fork + provenance</h3></div>
-          <p>Every revived change carries provenance — which seat, which evidence, which rule fired — and a human approves the fork before it's published. Nothing ships silently.</p>
-          <p class="moat"><b>moat:</b> approval token + hash-chained ledger, enforced by hook and gate.</p></article>
-        <article class="uc"><div class="hd"><span class="ix">UC-8</span><h3>Malware autopsy</h3></div>
-          <p>Some corpses are booby-trapped. The exhume screen (OSV MAL + injection + static risk) refuses them before anything runs — try <span class="mono">evil-leftpad</span> in the Séance tab.</p>
-          <p class="moat"><b>moat:</b> screen-before-execute; the execution log stays empty.</p></article>
-      </div>
-
-      <p class="mono" style="font-size:.6rem;color:var(--faint);text-align:center;padding:14px 0 0"> graveyard figures are demo fixtures · séance results are real, measured, and reproducible </p>
+      <p class="mono" style="font-size:.6rem;color:var(--faint);text-align:center;padding:18px 0 6px"> graveyard figures are demo fixtures · séance results are real, measured, and reproducible · MIT licensed · .kiro/ spec at repo root </p>
     </div>
   </div>
 </div>
-
-<!-- console status bar -->
-<div class="statusbar" role="contentinfo">
-  <span><b>ENGINE</b> verification-gated</span>
-  <span><b>SANDBOX</b> dummy · canaries planted</span>
-  <span><b>SIGNALS</b> fixtures (offline)</span>
-  <span><b>GATE</b> suite ∧ identical ≥ 0.98 ∧ api_diff = 0</span>
-  <span><b>LEDGER</b> sha256-chained</span>
-</div>
-
-<script src="/static/app.js"></script>
+<script src="/static/page.js"></script>
 </body>
 </html>
