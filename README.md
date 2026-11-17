@@ -114,3 +114,5 @@ Remaining: live model-backed seats behind the existing `Seat` protocol (demo mod
 is scripted by design — zero model credits).
 
 MIT licensed. `.kiro/specs/` is the spec — EARS requirements, design decisions, task state.
+`competition/` holds the hackathon reference records (rules, judging criteria, prizes,
+and the submission-requirement compliance matrix) captured from the official site.
