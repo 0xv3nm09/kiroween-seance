@@ -4,7 +4,7 @@
 
 > *A resurrection engine for dead software: it brings the beloved dead back, proves it didn't change them, and refuses the ones that are booby-trapped.*
 
-Kiroween 2026 · Category: **Resurrection** · Status: **engine complete — all fourteen requirements tested (70 tests, E-01…E-09)**
+Kiroween 2026 · Category: **Resurrection** · Status: **engine complete — all fourteen requirements tested (105 tests, E-01…E-09)**
 
 ---
 
@@ -109,7 +109,7 @@ Built: intake & refusal (FR-01/02), exhumation screen (FR-14), oracle capture (F
 (FR-07), runtime-jump revival on a JS target (FR-08), bottom-up graph revival
 (FR-09), consent + provenance (FR-10/11), standing watch (FR-12), offline demo mode
 (FR-13), Console (S-01…S-07). All fourteen requirements have executable proof;
-70 tests cover the E-01…E-09 eval scenarios.
+105 tests cover the E-01…E-09 eval scenarios, the API layer, the sandbox contract, and the CLI surface.
 Remaining: live model-backed seats behind the existing `Seat` protocol (demo mode
 is scripted by design — zero model credits).
 

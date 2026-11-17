@@ -15,6 +15,7 @@ dependencies = [
 dev = [
     "pytest>=8.4",
     "ruff>=0.17",
+    "httpx>=0.28",   # FastAPI TestClient for the API layer
     "docker>=7.2",   # DockerSandbox backend (optional at runtime)
 ]
 

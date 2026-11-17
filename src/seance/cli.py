@@ -45,7 +45,7 @@ def _consent_prompt(survivor: str, scorecard) -> bool:
     return answer in ("y", "yes")
 
 
-def _resolve_eco(name: str, requested: str | None, provider: FixtureProvider) -> str:
+def _resolve_eco(name: str, requested: str | None, provider: FixtureProvider, *, quiet: bool = False) -> str:
     """Demo footgun guard (review fix): evil-leftpad is npm — with the old
     pypi default, the cold open died at intake instead of at the exhume
     screen. The catalog knows every vendored/fixture package's ecosystem."""
@@ -53,14 +53,15 @@ def _resolve_eco(name: str, requested: str | None, provider: FixtureProvider) ->
         return requested
     detected = provider.ecosystem_of(name)
     if detected is not None:
-        print(f"   (ecosystem auto-detected from the graveyard: {detected})")
+        if not quiet:
+            print(f"   (ecosystem auto-detected from the graveyard: {detected})")
         return detected
     return Ecosystem.PYPI.value
 
 
 def cmd_revive(args: argparse.Namespace) -> int:
     provider = FixtureProvider()
-    eco = _resolve_eco(args.name, args.eco, provider)
+    eco = _resolve_eco(args.name, args.eco, provider, quiet=bool(args.json))
     sandbox = pick_sandbox(prefer_docker=False)  # demo mode: offline, deterministic
     consent = None
     if args.yes:
@@ -70,8 +71,9 @@ def cmd_revive(args: argparse.Namespace) -> int:
     else:
         consent = _consent_prompt
 
-    print(f"\n🕯  SÉANCE — reviving {eco}:{args.name}")
-    print(f"   sandbox: {sandbox.name} · signals: fixtures (demo mode) · gate: pure code\n")
+    if not args.json:
+        print(f"\n🕯  SÉANCE — reviving {eco}:{args.name}")
+        print(f"   sandbox: {sandbox.name} · signals: fixtures (demo mode) · gate: pure code\n")
 
     workflow = ReviveWorkflow(
         args.name,
@@ -82,7 +84,8 @@ def cmd_revive(args: argparse.Namespace) -> int:
         n_examples=args.examples,
         runs_root=Path(args.runs_dir) if args.runs_dir else None,
     )
-    workflow.bus.subscribe(_print_event)
+    if not args.json:
+        workflow.bus.subscribe(_print_event)
     result = workflow.run()
 
     if args.json:

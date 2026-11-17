@@ -1,0 +1,69 @@
+"""Console statics under test: the five-page set must stay coherent — pages
+present, shared assets referenced, the embedded proof snapshots parse and their
+ledgers verify. These are the files judges (and GitHub Pages) actually serve.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from seance.api import create_app
+
+CONSOLE = Path(__file__).resolve().parents[1] / "console"
+PAGES = ["index.html", "console.html", "use-cases.html", "logs.html", "stack.html"]
+
+
+def test_all_five_pages_exist_and_share_the_stylesheet():
+    for page in PAGES:
+        text = (CONSOLE / page).read_text()
+        assert '/static/tokens.css' in text, f"{page} must link the shared stylesheet"
+        assert "kiroween 2026" in text.lower() or "séance" in text.lower()
+    assert (CONSOLE / "tokens.css").exists()
+    assert (CONSOLE / "app.js").exists()
+    assert (CONSOLE / "page.js").exists()
+
+
+def test_live_console_page_keeps_its_wiring():
+    text = (CONSOLE / "console.html").read_text()
+    for anchor in ("b-revive", "b-approve", "b-decline", "feed", "consent"):
+        assert f'id="{anchor}"' in text
+    assert '/static/app.js' in text
+
+
+def test_logs_embedded_snapshots_are_real_and_verified():
+    text = (CONSOLE / "logs.html").read_text()
+    match = re.search(
+        r'<script id="run-data" type="application/json">(.*?)</script>', text, re.S
+    )
+    assert match, "the embedded run-data blob must exist"
+    data = json.loads(match.group(1))
+    for target in ("docopt", "request"):
+        run = data[target]
+        assert run["ledger_verified"] is True, f"{target}'s snapshot ledger must verify"
+        assert run["survivor"] == "candidate/c"
+        assert run["scorecards"], "scorecards must be embedded"
+
+
+def test_stack_page_maps_every_requirement():
+    text = (CONSOLE / "stack.html").read_text()
+    for fr in range(1, 15):
+        assert f">{fr:02d}<" in text or f">{fr}<" in text, f"FR-{fr:02d} missing from the proof map"
+
+
+def test_pages_served_by_the_api(tmp_path):
+    client = TestClient(create_app(runs_root=tmp_path / "runs"))
+    for page in ("", "console.html", "use-cases.html", "logs.html", "stack.html"):
+        assert client.get(f"/{page}").status_code == 200
+    assert client.get("/tokens.css").status_code == 404  # assets live under /static
+
+
+def test_engine_live_badge_endpoint_backs_the_pages(tmp_path):
+    """page.js decides live-vs-static from /api/catalog — the contract the
+    honest banner depends on."""
+    client = TestClient(create_app(runs_root=tmp_path / "runs"))
+    rows = client.get("/api/catalog").json()
+    assert isinstance(rows, list) and rows

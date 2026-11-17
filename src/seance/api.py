@@ -191,6 +191,7 @@ def create_app(runs_root: Path | None = None) -> FastAPI:
     bus = EventBus()
     manager = RunManager(bus)
     runs_root = runs_root or Path(__file__).resolve().parents[2] / "runs"
+    runs_root.mkdir(parents=True, exist_ok=True)  # fresh clone + serve: the /runs mount needs it
 
     def _track_state(ev: Event) -> None:
         if ev.kind == "crew.state":
@@ -205,7 +206,7 @@ def create_app(runs_root: Path | None = None) -> FastAPI:
             Ecosystem(eco)
         except ValueError:
             raise HTTPException(400, f"unknown ecosystem {eco}") from None
-        run_id = manager.start(req.name, eco, req.examples)
+        run_id = manager.start(req.name, eco, req.examples, runs_root=runs_root)
         return {"run_id": run_id}
 
     @app.get("/api/runs")

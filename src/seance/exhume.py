@@ -39,9 +39,11 @@ STATIC_RULES: list[tuple[str, str, str]] = [
 
 CODE_COMMENT = re.compile(r"^\s*(?://|/\*|\*|#)")
 # Package-metadata declarations (setup.py / pyproject.toml): a project naming
-# its own homepage is not egress. Runtime egress is caught by the call rules.
+# its own homepage is not egress — including kwargs inside a setup(...) call
+# (runtime egress is still caught by the call-shape rules like egress-fetch).
 METADATA_DECL = re.compile(
-    r"^\s*(?:url|home_page|homepage|project_urls|download_url|repository|documentation)\s*[=:]", re.IGNORECASE
+    r"^\s*(?:setup\([^)]*)?\b(?:url|home_page|homepage|project_urls|download_url|repository|documentation)\s*[=:]",
+    re.IGNORECASE,
 )
 
 

@@ -25,8 +25,11 @@ import tempfile
 from seance.models import ContainmentReceipt
 from seance.sandbox import CANARY_ENV_VARS, DEFAULT_LIMITS, RunOutcome
 
+# Capture the full URL token (a receipt saying just "https://" helps nobody),
+# plus the raw call forms for scheme-less egress attempts.
 _EGRESS_RX = re.compile(
-    r"(?:https?://|socket\.socket|net\.connect|http\.request|urlopen|requests\.(?:get|post)|fetch\s*\()",
+    r"(https?://[^\s'\"<>]+"
+    r"|socket\.socket|net\.connect|http\.request|urlopen|requests\.(?:get|post)|fetch\s*\()",
     re.IGNORECASE,
 )
 _OUTSIDE_RX = re.compile(r"(?:\.ssh|\.aws|\.netrc|/etc/|process\.env\.HOME)", re.IGNORECASE)
