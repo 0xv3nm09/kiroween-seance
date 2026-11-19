@@ -200,6 +200,8 @@
   .feed{font-family:"JetBrains Mono",monospace;font-size:.7rem;line-height:1.75;background:rgba(7,10,15,.8);
     border:1px solid var(--line);border-radius:10px;padding:12px 14px;height:300px;overflow-y:auto}
   .feed .seat{color:var(--violet)} .feed .state{color:var(--witch)} .feed .t{color:var(--faint)}
+  .feed .error-line{color:var(--blood)}
+  .mapnode:hover circle,.mapnode:hover text{filter:brightness(1.2)}
 
   /* consent (the human gate) */
   .consent{border:1px solid #4a3f22;background:rgba(232,196,104,.07);border-radius:12px;padding:14px 16px;margin:0 0 16px;display:none}
@@ -278,3 +280,7 @@
   white-space:pre-wrap}
 .codebox .c{color:var(--faint)}
 table.frmap td:first-child{white-space:nowrap}
+
+/* mobile: the collapsed rail is the nav — kill the duplicate sitenav.
+   Must come AFTER the base .sitenav rule or the cascade reverses it. */
+@media (max-width:880px){ .sitenav{display:none} }

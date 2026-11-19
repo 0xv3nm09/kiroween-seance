@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Séance — proof-carrying resurrection for dead open-source libraries</title>
-<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="static/tokens.css">
 </head>
 <body>
 <div class="shell">
@@ -18,10 +18,10 @@
     </div>
     <nav class="mono" style="display:flex;flex-direction:column;gap:3px;padding:14px 0;flex:1">
       <b style="color:var(--witch);padding:8px 12px">home</b>
-      <a class="tab" style="border-left-color:transparent" href="/console.html">live console</a>
-      <a class="tab" style="border-left-color:transparent" href="/use-cases.html">use cases</a>
-      <a class="tab" style="border-left-color:transparent" href="/logs.html">proof &amp; logs</a>
-      <a class="tab" style="border-left-color:transparent" href="/stack.html">stack</a>
+      <a class="tab" style="border-left-color:transparent" href="console.html">live console</a>
+      <a class="tab" style="border-left-color:transparent" href="use-cases.html">use cases</a>
+      <a class="tab" style="border-left-color:transparent" href="logs.html">proof &amp; logs</a>
+      <a class="tab" style="border-left-color:transparent" href="stack.html">stack</a>
     </nav>
     <div class="foot">
       <span class="status-pill"><span class="dot"></span>ENGINE COMPLETE · 105 TESTS</span>
@@ -31,7 +31,7 @@
 
   <div class="main">
     <div class="wrap content">
-      <div class="sitenav mono"><b>home</b><span>·</span><a href="/console.html">live console</a><span>·</span><a href="/use-cases.html">use cases</a><span>·</span><a href="/logs.html">proof &amp; logs</a><span>·</span><a href="/stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
+      <div class="sitenav mono"><b>home</b><span>·</span><a href="console.html">live console</a><span>·</span><a href="use-cases.html">use cases</a><span>·</span><a href="logs.html">proof &amp; logs</a><span>·</span><a href="stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
 
       <div class="band">
         <p class="over">resurrection · verification-gated · offline-provable</p>
@@ -56,7 +56,7 @@
               <p>The famous corpse shipped a <span class="mono" style="font-size:.72rem">safe-buffer</span> shim for pre-4.5 Node. The survivor retires it with every observable HTTP byte frozen — while a "modernize onto URLSearchParams" candidate dies at 50%: it silently flattens array params from <span class="mono" style="font-size:.7rem">a[0]=x&amp;a[1]=y</span> to <span class="mono" style="font-size:.7rem">a=x&amp;a=y</span>.</p></div>
             <div class="beat"><p class="t">BEAT 3 · THE PROOF — docopt, dead since 2014</p>
               <p>A sneaky one-character repr "fix" dies at 68.8% identical: property-based testing checks <b style="color:var(--fg)">observable output</b>, not "does it still parse". The modernize+freeze candidate survives at 100%.</p></div>
-            <p class="sub-note" style="margin:10px 0 0">Full per-candidate scorecards, divergence tables and hash-chained ledgers on the <a href="/logs.html" style="color:var(--azure)">proof &amp; logs</a> page.</p>
+            <p class="sub-note" style="margin:10px 0 0">Full per-candidate scorecards, divergence tables and hash-chained ledgers on the <a href="logs.html" style="color:var(--azure)">proof &amp; logs</a> page.</p>
           </div>
         </div>
         <div>
@@ -71,8 +71,8 @@ uv run seance revive request --yes
 uv run seance revive-graph mathbox-stack --yes
 uv run seance watch --once
 uv run seance serve <span class="c"># → live console</span></div>
-            <p class="sub-note" style="margin:12px 0 0">Or open the <a href="/console.html" style="color:var(--azure)">live console</a> while the server runs — the séance streams over SSE, and nothing ships without the consent gate.</p>
-            <div class="offline-banner" id="offline-banner">This page is a static snapshot (no engine detected here). The proofs on <a href="/logs.html" style="color:var(--cyan)">proof &amp; logs</a> are captured from real runs and reproducible with the commands above.</div>
+            <p class="sub-note" style="margin:12px 0 0">Or open the <a href="console.html" style="color:var(--azure)">live console</a> while the server runs — the séance streams over SSE, and nothing ships without the consent gate.</p>
+            <div class="offline-banner" id="offline-banner">This page is a static snapshot (no engine detected here). The proofs on <a href="logs.html" style="color:var(--cyan)">proof &amp; logs</a> are captured from real runs and reproducible with the commands above.</div>
           </div>
         </div>
       </div>
@@ -81,6 +81,6 @@ uv run seance serve <span class="c"># → live console</span></div>
     </div>
   </div>
 </div>
-<script src="/static/page.js"></script>
+<script src="static/page.js"></script>
 </body>
 </html>

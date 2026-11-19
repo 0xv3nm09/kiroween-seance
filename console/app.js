@@ -113,10 +113,22 @@
     fetch("/api/revive", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: name, ecosystem: eco, examples: examples }),
-    }).then(function (r) { return r.json(); }).then(function (data) {
+      // empty select = auto-detect from the graveyard (the cold open must not
+      // depend on a picker either — same rule as the CLI)
+      body: JSON.stringify({ name: name, ecosystem: eco || null, examples: examples }),
+    }).then(function (r) {
+      if (!r.ok) {
+        return r.json().catch(function () { return { detail: "HTTP " + r.status }; })
+          .then(function (body) { throw new Error(JSON.stringify(body.detail || body)); });
+      }
+      return r.json();
+    }).then(function (data) {
       currentRun = data.run_id;
       $("consent").classList.remove("on");
+    }).catch(function (err) {
+      currentRun = null;
+      feedLine("console", "could not open the séance: " + err.message +
+        " — is the engine running? (uv run seance serve)", "error-line");
     });
   }
 
@@ -169,11 +181,13 @@
       if (ev.kind === "gate.survivor" || (ev.kind === "crew.state" && ev.data && ev.data.state === "Consent")) {
         pollOnce();
       }
-      if (ev.kind === "crew.state" && ev.data && (ev.data.state === "Done" || ev.data.state === "Shelve")) {
+      if (ev.kind === "crew.state" && ev.data &&
+          (ev.data.state === "Done" || ev.data.state === "Shelve")) {
         pollOnce(); refreshRuns();
       }
-      if (ev.kind === "crew.state" && (ev.data.state === "Refuse" || ev.data.state === "Reject")) {
-        pollOnce();
+      if (ev.kind === "crew.state" && ev.data &&
+          (ev.data.state === "Refuse" || ev.data.state === "Reject" || ev.data.state === "Unavailable")) {
+        pollOnce(); refreshRuns();
       }
     };
     es.onerror = function () { /* EventSource auto-reconnects */ };
@@ -182,10 +196,13 @@
   /* ---------- runs + autopsy ---------- */
   function pollOnce() {
     if (!currentRun) return;
-    fetch("/api/runs/" + currentRun).then(function (r) { return r.json(); }).then(function (snap) {
-      if (snap.consent_pending) showConsent(snap);
-      renderAutopsy(snap);
-    });
+    fetch("/api/runs/" + currentRun).then(function (r) { return r.json(); })
+      .catch(function () { feedLine("console", "lost contact with the engine — results unavailable", "error-line"); })
+      .then(function (snap) {
+        if (!snap) return;
+        if (snap.consent_pending) showConsent(snap);
+        renderAutopsy(snap);
+      });
   }
   function refreshRuns() {
     fetch("/api/runs").then(function (r) { return r.json(); }).then(function (list) {
@@ -211,8 +228,31 @@
   }
 
   function renderAutopsy(snap) {
-    if (!snap || !snap.scorecards || !snap.scorecards.length) { return; }
-    var result = snap.result || {};
+    if (!snap || !snap.result) { return; }
+    var result = snap.result;
+    // terminal states with no candidates (refused / rejected / unavailable /
+    // declined) get an honest explanation card — never a blank proof surface
+    if (!snap.scorecards || !snap.scorecards.length) {
+      var state = result.status;
+      var refused = state === "refused";
+      var head = refused ? "Malware autopsy — refusal record"
+        : state === "rejected" ? "Intake refusal"
+        : state === "unavailable" ? "Dependency-down — the pipeline paused"
+        : state === "declined" ? "Consent declined — nothing shipped"
+        : "Séance closed — " + state;
+      var colour = refused ? "var(--blood)" : state === "unavailable" ? "var(--gold)" : "var(--muted)";
+      $("autopsy-body").innerHTML =
+        '<div class="card"><h3 class="sub">' + head + ' <span class="tag">' + escapeHtml(snap.target || "") +
+        '</span></h3><p class="sub-note">run status: <span class="mono">' + escapeHtml(state) + "</span>" +
+        (result.verdict ? ' · gate verdict: <span class="mono">' + escapeHtml(result.verdict) + "</span>" : "") +
+        '</p><div class="gate" style="border-color:' + colour + ';background:rgba(0,0,0,.15)"><h4 style="color:' +
+        colour + '">' + (refused ? "⚑ REFUSED — booby-trapped corpse" : "⟡ " + escapeHtml(state).toUpperCase()) +
+        '</h4><p>' + escapeHtml(result.note || "no candidate was produced.") + '</p></div>' +
+        (refused ? '<p class="sub-note" style="margin:10px 0 0">The exhume screen stopped the séance before any execution: ' +
+          'the run\'s sandbox execution log is empty by design. Findings and the decision are on the hash-chained ledger.</p>' : "") +
+        "</div>";
+      return;
+    }
     var survivor = result.survivor;
     var rows = snap.scorecards.map(function (c) {
       var pct = Math.round(c.identical_pct * 1000) / 10;
@@ -249,6 +289,22 @@
       '<p class="sub-note">kept iff suite=PASS ∧ identical≥0.98 ∧ api_diff=0 — pure code.</p>' +
       '<div class="cands">' + rows + "</div></div></div>";
   }
+
+  /* ---------- graveyard map: click a node to open its séance ---------- */
+  [].slice.call(document.querySelectorAll(".mapnode")).forEach(function (node) {
+    node.style.cursor = "pointer";
+    node.addEventListener("click", function () {
+      var name = node.getAttribute("data-name");
+      var cat = (window.__catalog || []).filter(function (c) { return c.name === name; })[0];
+      selTab(tabs[1]); tabs[1].focus();
+      $("f-name").value = name;
+      $("f-eco").value = cat ? cat.ecosystem : "npm";
+      $("f-ex").focus();
+      if (!cat) {
+        feedLine("console", name + " is a catalog entry — real dead-ness metadata, no harness yet. Try docopt, mathbox, request or evil-leftpad.", "");
+      }
+    });
+  });
 
   /* ---------- boot ---------- */
   fetch("/api/catalog").then(function (r) { return r.json(); }).then(function (catalog) {

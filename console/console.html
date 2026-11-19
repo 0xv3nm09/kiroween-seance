@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Séance — Live Console</title>
-<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="static/tokens.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 </head>
@@ -45,11 +45,11 @@
   <!-- ═══ main column ═══ -->
   <div class="main">
       <div class="sitenav mono">
-    <a href="/">home</a><span>·</span>
+    <a href="index.html">home</a><span>·</span>
     <b>live console</b><span>·</span>
-    <a href="/use-cases.html">use cases</a><span>·</span>
-    <a href="/logs.html">proof &amp; logs</a><span>·</span>
-    <a href="/stack.html">stack</a>
+    <a href="use-cases.html">use cases</a><span>·</span>
+    <a href="logs.html">proof &amp; logs</a><span>·</span>
+    <a href="stack.html">stack</a>
     <span id="api-badge" class="api-badge">…</span>
   </div>
 <div class="wrap content">
@@ -77,7 +77,7 @@
           <div class="card">
             <div class="formrow">
               <input id="f-name" placeholder="package (e.g. docopt)" aria-label="package name" style="min-width:180px">
-              <select id="f-eco" aria-label="ecosystem"><option value="pypi">pypi</option><option value="npm">npm</option></select>
+              <select id="f-eco" aria-label="ecosystem"><option value="">auto · graveyard</option><option value="pypi">pypi</option><option value="npm">npm</option></select>
               <input id="f-ex" type="number" value="48" min="8" max="400" aria-label="oracle corpus size" style="width:92px">
               <button class="btn" id="b-revive">open the séance →</button>
               <span class="mono" style="font-size:.62rem;color:var(--faint)">demo mode · offline · dummy sandbox</span>
@@ -103,18 +103,18 @@
 
         <!-- MAP -->
         <section role="tabpanel" id="p-map" aria-labelledby="t-map" hidden>
-          <p class="lead" style="margin-bottom:16px">Some tools are dead only because their dependencies died first. Séance resurrects the whole graveyard <b>bottom-up</b> — each node revived and proven before the one that leans on it. (FR-09 — on the build plan.)</p>
+          <p class="lead" style="margin-bottom:16px">Some tools are dead only because their dependencies died first. Séance resurrects the whole graveyard <b>bottom-up</b> — each node revived and proven before the one that leans on it. <b>FR-09 is built</b> — <span class="mono" style="font-size:.72rem;color:var(--cyan)">seance revive-graph mathbox-stack</span> proves the 2-node stack end-to-end; the diagram below is the illustrative multi-node map. Click a node to open its séance.</p>
           <div class="mapbox">
             <svg viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="Dependency graveyard: four dead packages reviving bottom-up">
               <line class="edge live" x1="120" y1="200" x2="230" y2="120"/>
               <line class="edge live" x1="320" y1="200" x2="230" y2="120"/>
               <line class="edge" x1="520" y1="200" x2="230" y2="120"/>
               <line class="edge live" x1="230" y1="120" x2="330" y2="48"/>
-              <g><circle cx="120" cy="200" r="26" fill="var(--witch-bg)" stroke="var(--witch-dim)"/><text x="120" y="198" text-anchor="middle">leftpad</text><text x="120" y="212" text-anchor="middle" class="sub">✓ revived</text></g>
-              <g><circle cx="320" cy="200" r="26" fill="var(--witch-bg)" stroke="var(--witch-dim)"/><text x="320" y="198" text-anchor="middle">qs</text><text x="320" y="212" text-anchor="middle" class="sub">✓ revived</text></g>
-              <g><circle cx="520" cy="200" r="26" fill="var(--panel-3)" stroke="var(--line-2)"/><text x="520" y="198" text-anchor="middle">tough</text><text x="520" y="212" text-anchor="middle" class="sub">queued</text></g>
-              <g><circle cx="230" cy="120" r="30" fill="rgba(169,139,255,.1)" stroke="#3a3350"/><text x="230" y="117" text-anchor="middle">har-val</text><text x="230" y="132" text-anchor="middle" class="sub" style="fill:var(--violet)">● in séance</text></g>
-              <g><circle cx="330" cy="48" r="28" fill="var(--panel-3)" stroke="var(--ember)"/><text x="330" y="46" text-anchor="middle">request</text><text x="330" y="60" text-anchor="middle" class="sub" style="fill:var(--ember)">waits on deps</text></g>
+              <g class="mapnode" data-name="left-pad"><circle cx="120" cy="200" r="26" fill="var(--witch-bg)" stroke="var(--witch-dim)"/><text x="120" y="198" text-anchor="middle">leftpad</text><text x="120" y="212" text-anchor="middle" class="sub">✓ revived</text></g>
+              <g class="mapnode" data-name="qs"><circle cx="320" cy="200" r="26" fill="var(--witch-bg)" stroke="var(--witch-dim)"/><text x="320" y="198" text-anchor="middle">qs</text><text x="320" y="212" text-anchor="middle" class="sub">✓ revived</text></g>
+              <g class="mapnode" data-name="tough"><circle cx="520" cy="200" r="26" fill="var(--panel-3)" stroke="var(--line-2)"/><text x="520" y="198" text-anchor="middle">tough</text><text x="520" y="212" text-anchor="middle" class="sub">queued</text></g>
+              <g class="mapnode" data-name="har-val"><circle cx="230" cy="120" r="30" fill="rgba(169,139,255,.1)" stroke="#3a3350"/><text x="230" y="117" text-anchor="middle">har-val</text><text x="230" y="132" text-anchor="middle" class="sub" style="fill:var(--violet)">● in séance</text></g>
+              <g class="mapnode" data-name="request"><circle cx="330" cy="48" r="28" fill="var(--panel-3)" stroke="var(--ember)"/><text x="330" y="46" text-anchor="middle">request</text><text x="330" y="60" text-anchor="middle" class="sub" style="fill:var(--ember)">waits on deps</text></g>
             </svg>
           </div>
           <div class="legend">
@@ -166,6 +166,7 @@
   <span><b>LEDGER</b> sha256-chained</span>
 </div>
 
-<script src="/static/app.js"></script>
+<script src="static/page.js"></script>
+<script src="static/app.js"></script>
 </body>
 </html>

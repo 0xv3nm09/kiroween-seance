@@ -52,6 +52,7 @@ class RunResult:
     scorecards: dict[str, Scorecard] = field(default_factory=dict)
     pr_path: Path | None = None
     run_dir: Path | None = None
+    note: str = ""  # why the run ended this way — refusals carry their findings
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -62,6 +63,7 @@ class RunResult:
             "survivor": self.survivor,
             "scorecards": {k: v.identical_pct for k, v in self.scorecards.items()},
             "pr": str(self.pr_path) if self.pr_path else None,
+            "note": self.note,
         }
 
 
@@ -177,7 +179,8 @@ class ReviveWorkflow:
             # The pipeline pauses and ships nothing (fail-case catalog, E-06).
             self.ledger.append("dependency.down", "control-plane", {"error": str(exc)})
             self._go(State.UNAVAILABLE, f"signal provider unavailable — shipping nothing: {exc}")
-            self._finish("unavailable", None, None)
+            self._finish("unavailable", None, None,
+                         note=f"registry/OSV unavailable after the retry budget: {exc}")
             return self.result  # type: ignore[return-value]
 
     def _run(self) -> RunResult:
@@ -206,7 +209,7 @@ class ReviveWorkflow:
             if reason:
                 self.ledger.append("intake.rejected", "control-plane", {"reason": reason})
                 self._go(State.REJECT, f"{self.ref.key()} refused at intake: {reason}")
-                self._finish("rejected", None, None)
+                self._finish("rejected", None, None, note=reason)
                 return self.result  # type: ignore[return-value]
             self._go(
                 State.EXHUME,
@@ -234,7 +237,12 @@ class ReviveWorkflow:
                 f"({len(report.findings)} findings). The corpse was never executed.",
                 findings=[f"{f.kind}:{f.severity}" for f in report.findings],
             )
-            self._finish("refused", Verdict.SUSPICIOUS, None)
+            self._finish(
+                "refused", Verdict.SUSPICIOUS, None,
+                note=(f"{len(report.findings)} exhume findings: "
+                      + ", ".join(sorted({f.kind for f in report.findings}))
+                      + " — the corpse was never executed (empty sandbox log)"),
+            )
             return self.result  # type: ignore[return-value]
         self._go(State.EXCAVATE, f"Exhumation clean — {self.ref.key()} is safe to approach.")
         harness = self._harness()
@@ -311,6 +319,8 @@ class ReviveWorkflow:
             self._finish(
                 "inconclusive" if overall is Verdict.INCONCLUSIVE else "needs-changes",
                 overall, None, scorecards,
+                note=("no candidate proved safe — " + "; ".join(
+                    f"{n}: {v.value}" for n, v in per.items())) + ". Shelved honestly, divergences on record.",
             )
             return self.result  # type: ignore[return-value]
 
@@ -322,7 +332,8 @@ class ReviveWorkflow:
                 {"survivor": survivor, "note": "no external write performed"},
             )
             self._go(State.SHELVE, "Consent declined — nothing ships. Decline logged.")
-            self._finish("declined", Verdict.SAFE_TO_FORK, survivor, scorecards)
+            self._finish("declined", Verdict.SAFE_TO_FORK, survivor, scorecards,
+                         note="the proof passed, but consent was declined — no external write, no PR")
             return self.result  # type: ignore[return-value]
 
         # ---- PUBLISH (FR-11) ---------------------------------------------------
@@ -338,7 +349,8 @@ class ReviveWorkflow:
              "note": "demo mode: local evidence bundle; live mode: GitHub MCP write on the fork"},
         )
         self._go(State.DONE, f"Evidence PR drafted at {pr_path}. The séance is closed.")
-        self._finish("safe-to-fork", Verdict.SAFE_TO_FORK, survivor, scorecards, pr_path)
+        self._finish("safe-to-fork", Verdict.SAFE_TO_FORK, survivor, scorecards, pr_path,
+                     note=f"survivor {survivor} — proof passed; evidence PR drafted")
         return self.result  # type: ignore[return-value]
 
     def _ask_consent(self, survivor: str, scorecard: Scorecard) -> tuple[bool, dict]:
@@ -363,11 +375,12 @@ class ReviveWorkflow:
         survivor: str | None,
         scorecards: dict[str, Scorecard] | None = None,
         pr_path: Path | None = None,
+        note: str = "",
     ) -> None:
         self.result = RunResult(
             run_id=self.run_id, ref=self.ref, status=status, verdict=verdict,
             survivor=survivor, scorecards=scorecards or {}, pr_path=pr_path,
-            run_dir=self.run_dir,
+            run_dir=self.run_dir, note=note,
         )
 
 

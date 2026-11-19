@@ -20,18 +20,40 @@ PAGES = ["index.html", "console.html", "use-cases.html", "logs.html", "stack.htm
 def test_all_five_pages_exist_and_share_the_stylesheet():
     for page in PAGES:
         text = (CONSOLE / page).read_text()
-        assert '/static/tokens.css' in text, f"{page} must link the shared stylesheet"
+        assert 'static/tokens.css' in text, f"{page} must link the shared stylesheet (relative)"
         assert "kiroween 2026" in text.lower() or "séance" in text.lower()
     assert (CONSOLE / "tokens.css").exists()
     assert (CONSOLE / "app.js").exists()
     assert (CONSOLE / "page.js").exists()
 
 
+def test_links_are_relative_for_subfolder_hosting():
+    """Pages must work under a project subfolder (e.g. username.github.io/repo/):
+    page + asset links relative; only /api and /runs stay absolute (live engine).
+    """
+    import re
+
+    for page in PAGES:
+        text = (CONSOLE / page).read_text()
+        for m in re.finditer(r'(?:href|src)="(/[^"]*)"', text):
+            target = m.group(1)
+            assert target.startswith(("/api/", "/runs/")), (
+                f"{page}: root-absolute link {m.group(0)!r} breaks subfolder hosting"
+            )
+
+
+def test_live_console_carries_health_check_and_refusal_surface():
+    text = (CONSOLE / "console.html").read_text()
+    assert 'src="static/page.js"' in text  # the health-check badge driver
+    assert "mapnode" in text  # clickable dependency map
+    assert "FR-09 is built" in text  # no stale roadmap claim
+
+
 def test_live_console_page_keeps_its_wiring():
     text = (CONSOLE / "console.html").read_text()
     for anchor in ("b-revive", "b-approve", "b-decline", "feed", "consent"):
         assert f'id="{anchor}"' in text
-    assert '/static/app.js' in text
+    assert 'static/app.js' in text
 
 
 def test_logs_embedded_snapshots_are_real_and_verified():
