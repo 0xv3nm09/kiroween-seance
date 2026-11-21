@@ -284,3 +284,43 @@ table.frmap td:first-child{white-space:nowrap}
 /* mobile: the collapsed rail is the nav — kill the duplicate sitenav.
    Must come AFTER the base .sitenav rule or the cascade reverses it. */
 @media (max-width:880px){ .sitenav{display:none} }
+
+/* ── trace drawer (one component, opened from anywhere) ── */
+.trace-drawer{position:fixed;inset:0;z-index:60;pointer-events:none}
+.trace-drawer .trace-backdrop{position:absolute;inset:0;background:rgba(4,6,10,.55);opacity:0;transition:opacity .25s}
+.trace-drawer .trace-panel{position:absolute;top:0;right:0;height:100%;width:min(480px,92vw);
+  background:linear-gradient(180deg,var(--panel-2),var(--panel));border-left:1px solid var(--witch-dim);
+  transform:translateX(102%);transition:transform .28s ease;display:flex;flex-direction:column;
+  padding:16px;overflow-y:auto;outline:none}
+.trace-drawer.open{pointer-events:auto}
+.trace-drawer.open .trace-backdrop{opacity:1}
+.trace-drawer.open .trace-panel{transform:translateX(0)}
+.trace-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.trace-kicker{font-size:.58rem;letter-spacing:.14em;color:var(--azure);text-transform:uppercase}
+.trace-title{font-family:"Cinzel",serif;font-size:1.02rem;margin:0;flex:1}
+.trace-close{padding:6px 10px}
+.trace-meta{font-size:.6rem;color:var(--violet);letter-spacing:.06em;padding:8px 0 0;display:none}
+.trace-body{flex:1;padding:10px 0}
+.trace-section{margin:0 0 14px}
+.trace-section h4{font-family:"Cinzel",serif;font-size:.85rem;margin:0 0 6px;color:var(--witch)}
+.trace-section p{margin:0;font-size:.82rem;color:var(--muted)}
+.trace-json{max-height:260px;overflow:auto;font-size:.62rem}
+.trace-foot{border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;gap:10px;
+  font-size:.6rem;color:var(--faint)}
+@media (prefers-reduced-motion:reduce){.trace-drawer .trace-panel,.trace-drawer .trace-backdrop{transition:none}}
+
+/* ── inspection grid (the Graveyard centrepiece) ── */
+.grid-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.grid-tools input,.grid-tools select{background:var(--panel-3);border:1px solid var(--line-2);color:var(--fg);
+  font-family:"JetBrains Mono",monospace;font-size:.74rem;border-radius:8px;padding:9px 12px}
+.grid-tools input:focus-visible,.grid-tools select:focus-visible{outline:none;border-color:var(--azure);box-shadow:0 0 0 3px var(--azure-bg)}
+.grid-tools .spacer{flex:1}
+.vpill{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.06em;padding:3px 9px;border-radius:999px;border:1px solid;white-space:nowrap;cursor:pointer}
+.vpill.safe{color:var(--witch);border-color:var(--witch-dim);background:var(--witch-bg)}
+.vpill.needs{color:var(--gold);border-color:#4a3f22;background:rgba(232,196,104,.08)}
+.vpill.susp{color:var(--blood);border-color:#4a2626;background:rgba(232,89,95,.08)}
+.vpill.incon{color:var(--muted);border-color:var(--line-2)}
+.vpill:hover{filter:brightness(1.15)}
+tbody tr.traceable{cursor:pointer}
+tbody tr.traceable:hover{background:rgba(91,140,255,.06)}
+.trace-glyph{font-family:"JetBrains Mono",monospace;font-size:.56rem;color:var(--azure);margin-left:6px}

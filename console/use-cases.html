@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Séance — the complex use cases</title>
-<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="tokens.css?v=2">
 </head>
 <body>
 <div class="shell">
@@ -19,6 +19,9 @@
     <nav class="mono" style="display:flex;flex-direction:column;gap:3px;padding:14px 0;flex:1">
       <a class="tab" style="border-left-color:transparent" href="index.html">home</a>
       <a class="tab" style="border-left-color:transparent" href="console.html">live console</a>
+      <a class="tab" style="border-left-color:transparent" href="graveyard.html">graveyard grid</a>
+      <a class="tab" style="border-left-color:transparent" href="explorer.html">proof explorer</a>
+
       <b style="color:var(--witch);padding:8px 12px">use cases</b>
       <a class="tab" style="border-left-color:transparent" href="logs.html">proof &amp; logs</a>
       <a class="tab" style="border-left-color:transparent" href="stack.html">stack</a>
@@ -30,7 +33,7 @@
   </aside>
   <div class="main">
     <div class="wrap content">
-      <div class="sitenav mono"><a href="index.html">home</a><span>·</span><a href="console.html">live console</a><span>·</span><b>use cases</b><span>·</span><a href="logs.html">proof &amp; logs</a><span>·</span><a href="stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
+      <div class="sitenav mono"><a href="index.html">home</a><span>·</span><a href="console.html">live console</a><span>·</span><a href="graveyard.html">graveyard grid</a><span>·</span><a href="explorer.html">proof explorer</a><span>·</span><b>use cases</b><span>·</span><a href="logs.html">proof &amp; logs</a><span>·</span><a href="stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
 
       <div class="band">
         <p class="over">the complex use cases</p>
@@ -67,6 +70,69 @@
     </div>
   </div>
 </div>
-<script src="page.js"></script>
+<script src="drawer.js?v=2"></script>
+<script src="page.js?v=2"></script>
+<script>
+(function(){
+  "use strict";
+  var MAP = {
+    "UC-1": { target: "pypi:docopt", label: "the real revival run (proof passed, consent approved)" },
+    "UC-2": { target: "pypi:mathbox", label: "the CVE exorcism run (payload class closed)" },
+    "UC-3": { target: "npm:request", label: "the runtime-jump run (Node 26)" },
+    "UC-4": { target: "pypi:mathbox-cli", label: "the bottom-up graph revival (child proven first)" },
+    "UC-5": { target: "pypi:docopt:declined", label: "the declined-consent run (nothing shipped)" },
+    "UC-8": { target: "npm:evil-leftpad", label: "the malware autopsy (never executed)" }
+  };
+  var seed = null;
+  function loadSeed(cb) {
+    if (seed) return cb(seed);
+    fetch("seed.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (s) {
+      seed = s; cb(s);
+    }).catch(function () {
+      window.SeanceTrace.open({ title: "Trace unavailable", kicker: "static",
+        sections: [{ heading: "No snapshot data", body: "data/seed.json not found — run scripts/generate_seed.py." }] });
+    });
+  }
+  [].slice.call(document.querySelectorAll(".uc")).forEach(function (card) {
+    var ix = card.querySelector(".ix");
+    if (!ix) return;
+    var uc = ix.textContent.trim();
+    card.style.cursor = "pointer";
+    card.addEventListener("click", function () {
+      loadSeed(function (s) {
+        var m = MAP[uc];
+        var run = null;
+        if (m) {
+          run = (s.runs || []).filter(function (r) {
+            return r.result.target === (m.target.split(":declined")[0]) &&
+              (m.target.indexOf(":declined") >= 0 ? r.result.status === "declined" : true);
+          })[0] || null;
+        }
+        if (run) {
+          window.SeanceTrace.open({
+            title: uc + " — real run trace",
+            kicker: m.label,
+            evidenceId: "uc:" + uc,
+            sections: [
+              { heading: "Run result", json: run.result },
+              { heading: "Scorecards (measured)", json: run.scorecards }
+            ],
+            raw: run
+          });
+        } else {
+          window.SeanceTrace.open({
+            title: uc + " — shown, not seeded",
+            kicker: "roadmap or CLI flow",
+            sections: [{ heading: "Where to see it",
+              body: uc === "UC-6" ? "Run <span class='mono'>uv run seance watch --once</span> — the watch sweeps a watchlist and stages revivals on the alive→dead transition (T-12 tests the staging)."
+              : uc === "UC-7" ? "Every séance emits a containment receipt — visible on the proof explorer and inside every evidence PR."
+              : "This surface is demonstrated in the recorded demo / roadmap slide." }]
+          });
+        }
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>

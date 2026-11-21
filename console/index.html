@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Séance — proof-carrying resurrection for dead open-source libraries</title>
-<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="tokens.css?v=2">
 </head>
 <body>
 <div class="shell">
@@ -19,6 +19,9 @@
     <nav class="mono" style="display:flex;flex-direction:column;gap:3px;padding:14px 0;flex:1">
       <b style="color:var(--witch);padding:8px 12px">home</b>
       <a class="tab" style="border-left-color:transparent" href="console.html">live console</a>
+      <a class="tab" style="border-left-color:transparent" href="graveyard.html">graveyard grid</a>
+      <a class="tab" style="border-left-color:transparent" href="explorer.html">proof explorer</a>
+
       <a class="tab" style="border-left-color:transparent" href="use-cases.html">use cases</a>
       <a class="tab" style="border-left-color:transparent" href="logs.html">proof &amp; logs</a>
       <a class="tab" style="border-left-color:transparent" href="stack.html">stack</a>
@@ -31,7 +34,7 @@
 
   <div class="main">
     <div class="wrap content">
-      <div class="sitenav mono"><b>home</b><span>·</span><a href="console.html">live console</a><span>·</span><a href="use-cases.html">use cases</a><span>·</span><a href="logs.html">proof &amp; logs</a><span>·</span><a href="stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
+      <div class="sitenav mono"><b>home</b><span>·</span><a href="console.html">live console</a><span>·</span><a href="graveyard.html">graveyard grid</a><span>·</span><a href="explorer.html">proof explorer</a><span>·</span><a href="use-cases.html">use cases</a><span>·</span><a href="logs.html">proof &amp; logs</a><span>·</span><a href="stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
 
       <div class="band">
         <p class="over">resurrection · verification-gated · offline-provable</p>
@@ -81,6 +84,6 @@ uv run seance serve <span class="c"># → live console</span></div>
     </div>
   </div>
 </div>
-<script src="page.js"></script>
+<script src="page.js?v=2"></script>
 </body>
 </html>

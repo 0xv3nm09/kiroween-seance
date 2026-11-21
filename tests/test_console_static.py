@@ -14,7 +14,8 @@ from fastapi.testclient import TestClient
 from seance.api import create_app
 
 CONSOLE = Path(__file__).resolve().parents[1] / "console"
-PAGES = ["index.html", "console.html", "use-cases.html", "logs.html", "stack.html"]
+PAGES = ["index.html", "console.html", "use-cases.html", "logs.html", "stack.html",
+         "graveyard.html", "explorer.html"]
 
 
 def test_all_five_pages_exist_and_share_the_stylesheet():
@@ -44,7 +45,7 @@ def test_links_are_relative_for_subfolder_hosting():
 
 def test_live_console_carries_health_check_and_refusal_surface():
     text = (CONSOLE / "console.html").read_text()
-    assert 'src="page.js"' in text  # the health-check badge driver
+    assert 'src="page.js?v=2"' in text  # the health-check badge driver
     assert "mapnode" in text  # clickable dependency map
     assert "FR-09 is built" in text  # no stale roadmap claim
 
@@ -53,7 +54,7 @@ def test_live_console_page_keeps_its_wiring():
     text = (CONSOLE / "console.html").read_text()
     for anchor in ("b-revive", "b-approve", "b-decline", "feed", "consent"):
         assert f'id="{anchor}"' in text
-    assert 'src="app.js"' in text
+    assert 'src="app.js?v=2"' in text
 
 
 def test_logs_embedded_snapshots_are_real_and_verified():
@@ -96,11 +97,11 @@ def test_seed_snapshot_exists_and_is_real():
     seed.json must exist, parse, and carry REAL captured runs — the cold-open
     refusal, a declined consent, and two revivals — so the interactive page
     tells the whole story with the engine absent."""
-    seed = json.loads((CONSOLE / "data" / "seed.json").read_text())
+    seed = json.loads((CONSOLE / "seed.json").read_text())
     assert len(seed["catalog"]) == 11
     statuses = [r["result"]["status"] for r in seed["runs"]]
     assert "refused" in statuses and "declined" in statuses
-    assert statuses.count("safe-to-fork") == 2
+    assert statuses.count("safe-to-fork") == 4  # docopt + request + both graph nodes
     for run in seed["runs"]:
         assert set(run) >= {"run_id", "target", "result", "scorecards"}
         if run["result"]["status"] == "refused":
@@ -113,4 +114,32 @@ def test_seed_snapshot_exists_and_is_real():
 def test_console_html_has_static_banner():
     text = (CONSOLE / "console.html").read_text()
     assert 'id="offline-banner"' in text
-    assert 'src="page.js"' in text  # drives the badge + banner
+    assert 'src="page.js?v=2"' in text  # drives the badge + banner
+
+
+def test_trace_drawer_component_present():
+    text = (CONSOLE / "drawer.js").read_text()
+    assert "SeanceTrace" in text and "trace=" in text  # deep-linking
+    for page in ("graveyard.html", "explorer.html", "use-cases.html"):
+        assert "drawer.js?v=2" in (CONSOLE / page).read_text()
+
+
+def test_seed_has_proof_explorer_depth():
+    seed = json.loads((CONSOLE / "seed.json").read_text())
+    request_run = [r for r in seed["runs"] if r["result"]["target"] == "npm:request"][0]
+    b = [c for c in request_run["scorecards"] if c["candidate"] == "candidate/b"][0]
+    assert b["divergences"], "the sneaky candidate must carry its divergence evidence"
+    div = b["divergences"][0]
+    assert set(div) >= {"input", "old", "new", "classification"}
+    # gate inputs exported for the rule-replay drawer
+    for card in request_run["scorecards"]:
+        assert {"suite_pass", "baseline_ok", "build_ok", "cve_closed"} <= set(card)
+        assert card["verdict"] in {"SAFE_TO_FORK", "NEEDS_CHANGES", "SUSPICIOUS", "INCONCLUSIVE"}
+
+
+def test_seed_carries_the_graph_stack():
+    targets = [r["result"]["target"] for r in json.loads((CONSOLE / "seed.json").read_text())["runs"]]
+    assert "pypi:mathbox" in targets and "pypi:mathbox-cli" in targets
+    parent = [r for r in json.loads((CONSOLE / "seed.json").read_text())["runs"]
+              if r["result"]["target"] == "pypi:mathbox-cli"][0]
+    assert parent["result"]["status"] == "safe-to-fork"

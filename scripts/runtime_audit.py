@@ -28,7 +28,8 @@ from fastapi.testclient import TestClient
 
 REPO = Path(__file__).resolve().parents[1]
 CONSOLE = REPO / "console"
-PAGES = ["index.html", "console.html", "use-cases.html", "logs.html", "stack.html"]
+PAGES = ["index.html", "console.html", "use-cases.html", "logs.html", "stack.html",
+         "graveyard.html", "explorer.html"]
 
 sys.path.insert(0, str(REPO / "src"))
 from seance.api import create_app  # noqa: E402
@@ -85,6 +86,8 @@ def main() -> int:
             "use-cases.html": "UC-8",
             "logs.html": 'id="run-data"',
             "stack.html": 'class="frmap"',
+            "graveyard.html": 'id="grid"',
+            "explorer.html": 'id="explorer"',
         }[page]
         ok = r.status_code == 200 and anchors in text
         call(f"GET {route}", ok, f"{r.status_code}, anchor `{anchors}` present")

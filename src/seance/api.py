@@ -248,17 +248,20 @@ def create_app(runs_root: Path | None = None) -> FastAPI:
     def index() -> HTMLResponse:
         return (CONSOLE_DIR / "index.html").read_text()
 
-    _PAGES = {"console.html", "use-cases.html", "logs.html", "stack.html"}
-    _ASSETS = {"tokens.css", "app.js", "page.js"}
+    _PAGES = {"console.html", "use-cases.html", "logs.html", "stack.html",
+              "graveyard.html", "explorer.html"}
+    _ASSETS = {"tokens.css", "app.js", "page.js", "drawer.js", "seed.json"}
 
     @app.get("/{name}")
     def root_file(name: str) -> FileResponse:
         # pages + the three console assets, at bare relative names so the same
         # pages serve from FastAPI root, GitHub Pages root, or any subfolder
         if name in _PAGES:
-            return FileResponse(CONSOLE_DIR / name, media_type="text/html")
+            return FileResponse(CONSOLE_DIR / name, media_type="text/html",
+                                headers={"Cache-Control": "no-cache"})
         if name in _ASSETS:
-            return FileResponse(CONSOLE_DIR / name)
+            return FileResponse(CONSOLE_DIR / name,
+                                headers={"Cache-Control": "no-cache"})
         raise HTTPException(404, "no such page")
 
     app.mount("/static", StaticFiles(directory=CONSOLE_DIR), name="static")

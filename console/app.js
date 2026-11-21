@@ -393,7 +393,7 @@
   }
   function bootStatic() {
     staticMode = true;
-    fetch("data/seed.json").then(function (r) { return r.json(); }).then(function (seed) {
+    fetch("seed.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (seed) {
       window.__catalog = seed.catalog;
       runs = seed.runs;
       renderStats(seed.catalog, seed.runs);
@@ -407,8 +407,22 @@
       feedLine("console", "no engine and no seed data: " + err.message, "error-line");
     });
   }
+  function prefillFromURL() {
+    var pkg = new URLSearchParams(location.search).get("pkg");
+    if (!pkg) return;
+    selTab(tabs[1]);
+    $("f-name").value = pkg;
+    $("f-eco").value = "";
+    $("f-ex").focus();
+  }
   fetch("/api/catalog").then(function (r) {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
-  }).then(bootLive).catch(bootStatic);
+  }).then(function (catalog) {
+    bootLive(catalog);
+    prefillFromURL();
+  }).catch(function () {
+    bootStatic();
+    prefillFromURL();
+  });
 })();

@@ -1,0 +1,1860 @@
+{
+ "generated": "captured from real headless runs \u2014 regenerate with scripts/generate_seed.py",
+ "catalog": [
+  {
+   "name": "request",
+   "ecosystem": "npm",
+   "blast_radius": 36080000,
+   "dependents": 220000,
+   "open_cves": 2,
+   "months_dead": 82,
+   "last_release": "2020-02-11",
+   "mal": false,
+   "vendored": true
+  },
+  {
+   "name": "istanbul",
+   "ecosystem": "npm",
+   "blast_radius": 27300000,
+   "dependents": 210000,
+   "open_cves": 1,
+   "months_dead": 130,
+   "last_release": "2016-01-18",
+   "mal": false,
+   "vendored": false
+  },
+  {
+   "name": "mathbox",
+   "ecosystem": "pypi",
+   "blast_radius": 256000,
+   "dependents": 3200,
+   "open_cves": 1,
+   "months_dead": 80,
+   "last_release": "2020-03-14",
+   "mal": false,
+   "vendored": true
+  },
+  {
+   "name": "fastify",
+   "ecosystem": "npm",
+   "blast_radius": 0,
+   "dependents": 310000,
+   "open_cves": 0,
+   "months_dead": 0,
+   "last_release": "2026-10-28",
+   "mal": false,
+   "vendored": false
+  },
+  {
+   "name": "nose",
+   "ecosystem": "pypi",
+   "blast_radius": 0,
+   "dependents": 92000,
+   "open_cves": 0,
+   "months_dead": 137,
+   "last_release": "2015-06-06",
+   "mal": false,
+   "vendored": false
+  },
+  {
+   "name": "python-memcached",
+   "ecosystem": "pypi",
+   "blast_radius": 0,
+   "dependents": 38400,
+   "open_cves": 0,
+   "months_dead": 114,
+   "last_release": "2017-05-24",
+   "mal": false,
+   "vendored": false
+  },
+  {
+   "name": "node-sass",
+   "ecosystem": "npm",
+   "blast_radius": 0,
+   "dependents": 25400,
+   "open_cves": 0,
+   "months_dead": 35,
+   "last_release": "2023-12-06",
+   "mal": false,
+   "vendored": false
+  },
+  {
+   "name": "left-pad",
+   "ecosystem": "npm",
+   "blast_radius": 0,
+   "dependents": 14100,
+   "open_cves": 0,
+   "months_dead": 125,
+   "last_release": "2016-06-24",
+   "mal": false,
+   "vendored": false
+  },
+  {
+   "name": "docopt",
+   "ecosystem": "pypi",
+   "blast_radius": 0,
+   "dependents": 9600,
+   "open_cves": 0,
+   "months_dead": 149,
+   "last_release": "2014-06-19",
+   "mal": false,
+   "vendored": true
+  },
+  {
+   "name": "mathbox-cli",
+   "ecosystem": "pypi",
+   "blast_radius": 0,
+   "dependents": 410,
+   "open_cves": 0,
+   "months_dead": 79,
+   "last_release": "2020-04-02",
+   "mal": false,
+   "vendored": true
+  },
+  {
+   "name": "evil-leftpad",
+   "ecosystem": "npm",
+   "blast_radius": 0,
+   "dependents": 12,
+   "open_cves": 0,
+   "months_dead": 0,
+   "last_release": "2026-10-21",
+   "mal": true,
+   "vendored": true
+  }
+ ],
+ "runs": [
+  {
+   "run_id": "evil-leftpad-20261121-140339-7d1b0b",
+   "target": "npm:evil-leftpad",
+   "state": "Done",
+   "consent_pending": false,
+   "result": {
+    "run_id": "evil-leftpad-20261121-140339-7d1b0b",
+    "target": "npm:evil-leftpad",
+    "status": "refused",
+    "verdict": "SUSPICIOUS",
+    "survivor": null,
+    "scorecards": {},
+    "pr": null,
+    "note": "5 exhume findings: canary-read, egress-raw, osv-mal, outside-write-js \u2014 the corpse was never executed (empty sandbox log)"
+   },
+   "scorecards": []
+  },
+  {
+   "run_id": "docopt-20261121-140339-4bdbc4",
+   "target": "pypi:docopt",
+   "state": "Done",
+   "consent_pending": false,
+   "result": {
+    "run_id": "docopt-20261121-140339-4bdbc4",
+    "target": "pypi:docopt",
+    "status": "declined",
+    "verdict": "SAFE_TO_FORK",
+    "survivor": "candidate/c",
+    "scorecards": {
+     "candidate/a": 0.0,
+     "candidate/b": 0.5,
+     "candidate/c": 1.0
+    },
+    "pr": null,
+    "note": "the proof passed, but consent was declined \u2014 no external write, no PR"
+   },
+   "scorecards": [
+    {
+     "candidate": "candidate/a",
+     "identical_pct": 0.0,
+     "api_diff": 4,
+     "examples": 8,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": null,
+     "verdict": "NEEDS_CHANGES",
+     "divergences": [
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [default: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "ship",
+         "new",
+         "Poseidon"
+        ]
+       },
+       "old": {
+        "i": 0,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': False,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': ['Poseidon'],\n '<x>': None,\n '<y>': None,\n 'mine': False,\n 'move': False,\n 'new': True,\n 'remove': False,\n 'set': False,\n 'ship': True,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 0,
+        "ok": true,
+        "out": "_Namespace('drifting': False, 'help': False, 'mine': False, 'moored': False, 'move': False, 'name': ['Poseidon'], 'new': True, 'remove': False, 'set': False, 'ship': True, 'shoot': False, 'speed': '10', 'version': False, 'x': None, 'y': None)"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [DEFAULT: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "ship",
+         "SS-Ann",
+         "move",
+         "42",
+         "42",
+         "33"
+        ]
+       },
+       "old": {
+        "err": {
+         "msg": "Usage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version",
+         "type": "DocoptExit"
+        },
+        "i": 1,
+        "ok": false
+       },
+       "new": {
+        "err": {
+         "msg": "Usage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version",
+         "type": "DocoptError"
+        },
+        "i": 1,
+        "ok": false
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  \n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [default: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": []
+       },
+       "old": {
+        "i": 2,
+        "ok": true,
+        "out": "{}"
+       },
+       "new": {
+        "i": 2,
+        "ok": true,
+        "out": "_Namespace()"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  \n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [default: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "--help"
+        ]
+       },
+       "old": {
+        "err": {
+         "msg": "Usage:",
+         "type": "DocoptExit"
+        },
+        "i": 3,
+        "ok": false
+       },
+       "new": {
+        "err": {
+         "msg": "Usage:",
+         "type": "DocoptError"
+        },
+        "i": 3,
+        "ok": false
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [DEFAULT: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "ship",
+         "new",
+         "X",
+         "black-pearl",
+         "black-pearl"
+        ]
+       },
+       "old": {
+        "i": 4,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': False,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': ['X', 'black-pearl', 'black-pearl'],\n '<x>': None,\n '<y>': None,\n 'mine': False,\n 'move': False,\n 'new': True,\n 'remove': False,\n 'set': False,\n 'ship': True,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 4,
+        "ok": true,
+        "out": "_Namespace('drifting': False, 'help': False, 'mine': False, 'moored': False, 'move': False, 'name': ['X', 'black-pearl', 'black-pearl'], 'new': True, 'remove': False, 'set': False, 'ship': True, 'shoot': False, 'speed': '10', 'version': False, 'x': None, 'y': None)"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\r\n\r\nUsage:\r\n  naval_fate.py ship new <name>...\r\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\r\n  naval_fate.py ship shoot <x> <y>\r\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\r\n  naval_fate.py -h | --help\r\n  naval_fate.py --version\r\n\r\nOptions:\r\n  -h --help     Show this screen.\r\n  --version     Show version.\r\n  --speed=<kn>  Speed in knots [default: 10].\r\n  --moored      Moored (anchored) mine.\r\n  --drifting    Drifting mine.\r\n",
+        "argv": [
+         "-h"
+        ]
+       },
+       "old": {
+        "i": 5,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': True,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': [],\n '<x>': None,\n '<y>': None,\n 'mine': False,\n 'move': False,\n 'new': False,\n 'remove': False,\n 'set': False,\n 'ship': False,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 5,
+        "ok": true,
+        "out": "_Namespace('drifting': False, 'help': True, 'mine': False, 'moored': False, 'move': False, 'name': [], 'new': False, 'remove': False, 'set': False, 'ship': False, 'shoot': False, 'speed': '10', 'version': False, 'x': None, 'y': None)"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [default: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "mine",
+         "remove",
+         "7",
+         "1024"
+        ]
+       },
+       "old": {
+        "i": 6,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': False,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': [],\n '<x>': '7',\n '<y>': '1024',\n 'mine': True,\n 'move': False,\n 'new': False,\n 'remove': True,\n 'set': False,\n 'ship': False,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 6,
+        "ok": true,
+        "out": "_Namespace('drifting': False, 'help': False, 'mine': True, 'moored': False, 'move': False, 'name': [], 'new': False, 'remove': True, 'set': False, 'ship': False, 'shoot': False, 'speed': '10', 'version': False, 'x': '7', 'y': '1024')"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  \n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [default: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "--version"
+        ]
+       },
+       "old": {
+        "err": {
+         "msg": "Usage:",
+         "type": "DocoptExit"
+        },
+        "i": 7,
+        "ok": false
+       },
+       "new": {
+        "err": {
+         "msg": "Usage:",
+         "type": "DocoptError"
+        },
+        "i": 7,
+        "ok": false
+       },
+       "classification": "held"
+      }
+     ],
+     "intended_fixes": []
+    },
+    {
+     "candidate": "candidate/b",
+     "identical_pct": 0.5,
+     "api_diff": 0,
+     "examples": 8,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": null,
+     "verdict": "NEEDS_CHANGES",
+     "divergences": [
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [default: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "ship",
+         "new",
+         "Poseidon"
+        ]
+       },
+       "old": {
+        "i": 0,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': False,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': ['Poseidon'],\n '<x>': None,\n '<y>': None,\n 'mine': False,\n 'move': False,\n 'new': True,\n 'remove': False,\n 'set': False,\n 'ship': True,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 0,
+        "ok": true,
+        "out": "{'--drifting': False, '--help': False, '--moored': False, '--speed': '10', '--version': False, '<name>': ['Poseidon'], '<x>': None, '<y>': None, 'mine': False, 'move': False, 'new': True, 'remove': False, 'set': False, 'ship': True, 'shoot': False}"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [DEFAULT: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "ship",
+         "new",
+         "X",
+         "black-pearl",
+         "black-pearl"
+        ]
+       },
+       "old": {
+        "i": 4,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': False,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': ['X', 'black-pearl', 'black-pearl'],\n '<x>': None,\n '<y>': None,\n 'mine': False,\n 'move': False,\n 'new': True,\n 'remove': False,\n 'set': False,\n 'ship': True,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 4,
+        "ok": true,
+        "out": "{'--drifting': False, '--help': False, '--moored': False, '--speed': '10', '--version': False, '<name>': ['X', 'black-pearl', 'black-pearl'], '<x>': None, '<y>': None, 'mine': False, 'move': False, 'new': True, 'remove': False, 'set': False, 'ship': True, 'shoot': False}"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\r\n\r\nUsage:\r\n  naval_fate.py ship new <name>...\r\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\r\n  naval_fate.py ship shoot <x> <y>\r\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\r\n  naval_fate.py -h | --help\r\n  naval_fate.py --version\r\n\r\nOptions:\r\n  -h --help     Show this screen.\r\n  --version     Show version.\r\n  --speed=<kn>  Speed in knots [default: 10].\r\n  --moored      Moored (anchored) mine.\r\n  --drifting    Drifting mine.\r\n",
+        "argv": [
+         "-h"
+        ]
+       },
+       "old": {
+        "i": 5,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': True,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': [],\n '<x>': None,\n '<y>': None,\n 'mine': False,\n 'move': False,\n 'new': False,\n 'remove': False,\n 'set': False,\n 'ship': False,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 5,
+        "ok": true,
+        "out": "{'--drifting': False, '--help': True, '--moored': False, '--speed': '10', '--version': False, '<name>': [], '<x>': None, '<y>': None, 'mine': False, 'move': False, 'new': False, 'remove': False, 'set': False, 'ship': False, 'shoot': False}"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [default: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "mine",
+         "remove",
+         "7",
+         "1024"
+        ]
+       },
+       "old": {
+        "i": 6,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': False,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': [],\n '<x>': '7',\n '<y>': '1024',\n 'mine': True,\n 'move': False,\n 'new': False,\n 'remove': True,\n 'set': False,\n 'ship': False,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 6,
+        "ok": true,
+        "out": "{'--drifting': False, '--help': False, '--moored': False, '--speed': '10', '--version': False, '<name>': [], '<x>': '7', '<y>': '1024', 'mine': True, 'move': False, 'new': False, 'remove': True, 'set': False, 'ship': False, 'shoot': False}"
+       },
+       "classification": "held"
+      }
+     ],
+     "intended_fixes": []
+    },
+    {
+     "candidate": "candidate/c",
+     "identical_pct": 1.0,
+     "api_diff": 0,
+     "examples": 8,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": null,
+     "verdict": "SAFE_TO_FORK",
+     "divergences": [],
+     "intended_fixes": []
+    }
+   ]
+  },
+  {
+   "run_id": "docopt-20261121-140339-74eaf6",
+   "target": "pypi:docopt",
+   "state": "Done",
+   "consent_pending": false,
+   "result": {
+    "run_id": "docopt-20261121-140339-74eaf6",
+    "target": "pypi:docopt",
+    "status": "safe-to-fork",
+    "verdict": "SAFE_TO_FORK",
+    "survivor": "candidate/c",
+    "scorecards": {
+     "candidate/a": 0.0,
+     "candidate/b": 0.5,
+     "candidate/c": 1.0
+    },
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/docopt-20261121-140339-74eaf6/pr/PULL_REQUEST.md",
+    "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
+   },
+   "scorecards": [
+    {
+     "candidate": "candidate/a",
+     "identical_pct": 0.0,
+     "api_diff": 4,
+     "examples": 8,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": null,
+     "verdict": "NEEDS_CHANGES",
+     "divergences": [
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [default: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "ship",
+         "new",
+         "Poseidon"
+        ]
+       },
+       "old": {
+        "i": 0,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': False,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': ['Poseidon'],\n '<x>': None,\n '<y>': None,\n 'mine': False,\n 'move': False,\n 'new': True,\n 'remove': False,\n 'set': False,\n 'ship': True,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 0,
+        "ok": true,
+        "out": "_Namespace('drifting': False, 'help': False, 'mine': False, 'moored': False, 'move': False, 'name': ['Poseidon'], 'new': True, 'remove': False, 'set': False, 'ship': True, 'shoot': False, 'speed': '10', 'version': False, 'x': None, 'y': None)"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [DEFAULT: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "ship",
+         "SS-Ann",
+         "move",
+         "42",
+         "42",
+         "33"
+        ]
+       },
+       "old": {
+        "err": {
+         "msg": "Usage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version",
+         "type": "DocoptExit"
+        },
+        "i": 1,
+        "ok": false
+       },
+       "new": {
+        "err": {
+         "msg": "Usage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version",
+         "type": "DocoptError"
+        },
+        "i": 1,
+        "ok": false
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  \n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [default: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": []
+       },
+       "old": {
+        "i": 2,
+        "ok": true,
+        "out": "{}"
+       },
+       "new": {
+        "i": 2,
+        "ok": true,
+        "out": "_Namespace()"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  \n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [default: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "--help"
+        ]
+       },
+       "old": {
+        "err": {
+         "msg": "Usage:",
+         "type": "DocoptExit"
+        },
+        "i": 3,
+        "ok": false
+       },
+       "new": {
+        "err": {
+         "msg": "Usage:",
+         "type": "DocoptError"
+        },
+        "i": 3,
+        "ok": false
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [DEFAULT: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "ship",
+         "new",
+         "X",
+         "black-pearl",
+         "black-pearl"
+        ]
+       },
+       "old": {
+        "i": 4,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': False,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': ['X', 'black-pearl', 'black-pearl'],\n '<x>': None,\n '<y>': None,\n 'mine': False,\n 'move': False,\n 'new': True,\n 'remove': False,\n 'set': False,\n 'ship': True,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 4,
+        "ok": true,
+        "out": "_Namespace('drifting': False, 'help': False, 'mine': False, 'moored': False, 'move': False, 'name': ['X', 'black-pearl', 'black-pearl'], 'new': True, 'remove': False, 'set': False, 'ship': True, 'shoot': False, 'speed': '10', 'version': False, 'x': None, 'y': None)"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\r\n\r\nUsage:\r\n  naval_fate.py ship new <name>...\r\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\r\n  naval_fate.py ship shoot <x> <y>\r\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\r\n  naval_fate.py -h | --help\r\n  naval_fate.py --version\r\n\r\nOptions:\r\n  -h --help     Show this screen.\r\n  --version     Show version.\r\n  --speed=<kn>  Speed in knots [default: 10].\r\n  --moored      Moored (anchored) mine.\r\n  --drifting    Drifting mine.\r\n",
+        "argv": [
+         "-h"
+        ]
+       },
+       "old": {
+        "i": 5,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': True,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': [],\n '<x>': None,\n '<y>': None,\n 'mine': False,\n 'move': False,\n 'new': False,\n 'remove': False,\n 'set': False,\n 'ship': False,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 5,
+        "ok": true,
+        "out": "_Namespace('drifting': False, 'help': True, 'mine': False, 'moored': False, 'move': False, 'name': [], 'new': False, 'remove': False, 'set': False, 'ship': False, 'shoot': False, 'speed': '10', 'version': False, 'x': None, 'y': None)"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [default: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "mine",
+         "remove",
+         "7",
+         "1024"
+        ]
+       },
+       "old": {
+        "i": 6,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': False,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': [],\n '<x>': '7',\n '<y>': '1024',\n 'mine': True,\n 'move': False,\n 'new': False,\n 'remove': True,\n 'set': False,\n 'ship': False,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 6,
+        "ok": true,
+        "out": "_Namespace('drifting': False, 'help': False, 'mine': True, 'moored': False, 'move': False, 'name': [], 'new': False, 'remove': True, 'set': False, 'ship': False, 'shoot': False, 'speed': '10', 'version': False, 'x': '7', 'y': '1024')"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  \n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [default: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "--version"
+        ]
+       },
+       "old": {
+        "err": {
+         "msg": "Usage:",
+         "type": "DocoptExit"
+        },
+        "i": 7,
+        "ok": false
+       },
+       "new": {
+        "err": {
+         "msg": "Usage:",
+         "type": "DocoptError"
+        },
+        "i": 7,
+        "ok": false
+       },
+       "classification": "held"
+      }
+     ],
+     "intended_fixes": []
+    },
+    {
+     "candidate": "candidate/b",
+     "identical_pct": 0.5,
+     "api_diff": 0,
+     "examples": 8,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": null,
+     "verdict": "NEEDS_CHANGES",
+     "divergences": [
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [default: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "ship",
+         "new",
+         "Poseidon"
+        ]
+       },
+       "old": {
+        "i": 0,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': False,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': ['Poseidon'],\n '<x>': None,\n '<y>': None,\n 'mine': False,\n 'move': False,\n 'new': True,\n 'remove': False,\n 'set': False,\n 'ship': True,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 0,
+        "ok": true,
+        "out": "{'--drifting': False, '--help': False, '--moored': False, '--speed': '10', '--version': False, '<name>': ['Poseidon'], '<x>': None, '<y>': None, 'mine': False, 'move': False, 'new': True, 'remove': False, 'set': False, 'ship': True, 'shoot': False}"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [DEFAULT: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "ship",
+         "new",
+         "X",
+         "black-pearl",
+         "black-pearl"
+        ]
+       },
+       "old": {
+        "i": 4,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': False,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': ['X', 'black-pearl', 'black-pearl'],\n '<x>': None,\n '<y>': None,\n 'mine': False,\n 'move': False,\n 'new': True,\n 'remove': False,\n 'set': False,\n 'ship': True,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 4,
+        "ok": true,
+        "out": "{'--drifting': False, '--help': False, '--moored': False, '--speed': '10', '--version': False, '<name>': ['X', 'black-pearl', 'black-pearl'], '<x>': None, '<y>': None, 'mine': False, 'move': False, 'new': True, 'remove': False, 'set': False, 'ship': True, 'shoot': False}"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\r\n\r\nUsage:\r\n  naval_fate.py ship new <name>...\r\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\r\n  naval_fate.py ship shoot <x> <y>\r\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\r\n  naval_fate.py -h | --help\r\n  naval_fate.py --version\r\n\r\nOptions:\r\n  -h --help     Show this screen.\r\n  --version     Show version.\r\n  --speed=<kn>  Speed in knots [default: 10].\r\n  --moored      Moored (anchored) mine.\r\n  --drifting    Drifting mine.\r\n",
+        "argv": [
+         "-h"
+        ]
+       },
+       "old": {
+        "i": 5,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': True,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': [],\n '<x>': None,\n '<y>': None,\n 'mine': False,\n 'move': False,\n 'new': False,\n 'remove': False,\n 'set': False,\n 'ship': False,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 5,
+        "ok": true,
+        "out": "{'--drifting': False, '--help': True, '--moored': False, '--speed': '10', '--version': False, '<name>': [], '<x>': None, '<y>': None, 'mine': False, 'move': False, 'new': False, 'remove': False, 'set': False, 'ship': False, 'shoot': False}"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "doc": "Naval Fate.\n\nUsage:\n  naval_fate.py ship new <name>...\n  naval_fate.py ship <name> move <x> <y> [--speed=<kn>]\n  naval_fate.py ship shoot <x> <y>\n  naval_fate.py mine (set|remove) <x> <y> [--moored|--drifting]\n  naval_fate.py -h | --help\n  naval_fate.py --version\n\nOptions:\n  -h --help     Show this screen.\n  --version     Show version.\n  --speed=<kn>  Speed in knots [default: 10].\n  --moored      Moored (anchored) mine.\n  --drifting    Drifting mine.\n",
+        "argv": [
+         "mine",
+         "remove",
+         "7",
+         "1024"
+        ]
+       },
+       "old": {
+        "i": 6,
+        "ok": true,
+        "out": "{'--drifting': False,\n '--help': False,\n '--moored': False,\n '--speed': '10',\n '--version': False,\n '<name>': [],\n '<x>': '7',\n '<y>': '1024',\n 'mine': True,\n 'move': False,\n 'new': False,\n 'remove': True,\n 'set': False,\n 'ship': False,\n 'shoot': False}"
+       },
+       "new": {
+        "i": 6,
+        "ok": true,
+        "out": "{'--drifting': False, '--help': False, '--moored': False, '--speed': '10', '--version': False, '<name>': [], '<x>': '7', '<y>': '1024', 'mine': True, 'move': False, 'new': False, 'remove': True, 'set': False, 'ship': False, 'shoot': False}"
+       },
+       "classification": "held"
+      }
+     ],
+     "intended_fixes": []
+    },
+    {
+     "candidate": "candidate/c",
+     "identical_pct": 1.0,
+     "api_diff": 0,
+     "examples": 8,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": null,
+     "verdict": "SAFE_TO_FORK",
+     "divergences": [],
+     "intended_fixes": []
+    }
+   ]
+  },
+  {
+   "run_id": "request-20261121-140340-60644b",
+   "target": "npm:request",
+   "state": "Done",
+   "consent_pending": false,
+   "result": {
+    "run_id": "request-20261121-140340-60644b",
+    "target": "npm:request",
+    "status": "safe-to-fork",
+    "verdict": "SAFE_TO_FORK",
+    "survivor": "candidate/c",
+    "scorecards": {
+     "candidate/a": 0.0,
+     "candidate/b": 0.75,
+     "candidate/c": 1.0
+    },
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/request-20261121-140340-60644b/pr/PULL_REQUEST.md",
+    "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
+   },
+   "scorecards": [
+    {
+     "candidate": "candidate/a",
+     "identical_pct": 0.0,
+     "api_diff": 0,
+     "examples": 8,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "runner exit=1 timed_out=False: runner failed: Cannot read properties of undefined (reading '_events')",
+     "suite_pass": false,
+     "baseline_ok": true,
+     "build_ok": false,
+     "cve_closed": null,
+     "verdict": "NEEDS_CHANGES",
+     "divergences": [
+      {
+       "input": {
+        "route": "/echo",
+        "method": "GET",
+        "params": {},
+        "followRedirect": false,
+        "gzip": false,
+        "header": null
+       },
+       "old": {
+        "ok": true,
+        "out": {
+         "code": null,
+         "status": 200,
+         "raw": "/echo",
+         "body": "{\"method\":\"GET\",\"raw\":\"/echo\",\"xheader\":null}",
+         "i": 0
+        },
+        "i": 0
+       },
+       "new": null,
+       "classification": "held"
+      },
+      {
+       "input": {
+        "route": "/missing",
+        "method": "GET",
+        "params": {
+         "sym": "x&y=?z"
+        },
+        "followRedirect": false,
+        "gzip": false,
+        "header": "one"
+       },
+       "old": {
+        "ok": true,
+        "out": {
+         "code": null,
+         "status": 404,
+         "raw": "/missing?sym=x%26y%3D%3Fz",
+         "body": "{\"error\":\"not found\"}",
+         "i": 1
+        },
+        "i": 1
+       },
+       "new": null,
+       "classification": "held"
+      },
+      {
+       "input": {
+        "route": "/echo",
+        "method": "POST",
+        "params": {
+         "sym": "50%",
+         "a": [
+          "x&y=?z",
+          "1+2"
+         ]
+        },
+        "followRedirect": true,
+        "gzip": true,
+        "header": "tw o"
+       },
+       "old": {
+        "ok": true,
+        "out": {
+         "code": null,
+         "status": 200,
+         "raw": "/echo?a%5B0%5D=x%26y%3D%3Fz&a%5B1%5D=1%2B2&sym=50%25",
+         "body": "{\"method\":\"POST\",\"raw\":\"/echo?a%5B0%5D=x%26y%3D%3Fz&a%5B1%5D=1%2B2&sym=50%25\",\"xheader\":\"tw o\"}",
+         "i": 2
+        },
+        "i": 2
+       },
+       "new": null,
+       "classification": "held"
+      },
+      {
+       "input": {
+        "route": "/echo",
+        "method": "GET",
+        "params": {
+         "q": "w\u00f6rk"
+        },
+        "followRedirect": false,
+        "gzip": true,
+        "header": "tw o"
+       },
+       "old": {
+        "ok": true,
+        "out": {
+         "code": null,
+         "status": 200,
+         "raw": "/echo?q=w%C3%B6rk",
+         "body": "{\"method\":\"GET\",\"raw\":\"/echo?q=w%C3%B6rk\",\"xheader\":\"tw o\"}",
+         "i": 3
+        },
+        "i": 3
+       },
+       "new": null,
+       "classification": "held"
+      },
+      {
+       "input": {
+        "route": "/echo",
+        "method": "POST",
+        "params": {},
+        "followRedirect": true,
+        "gzip": true,
+        "header": "one"
+       },
+       "old": {
+        "ok": true,
+        "out": {
+         "code": null,
+         "status": 200,
+         "raw": "/echo",
+         "body": "{\"method\":\"POST\",\"raw\":\"/echo\",\"xheader\":\"one\"}",
+         "i": 4
+        },
+        "i": 4
+       },
+       "new": null,
+       "classification": "held"
+      },
+      {
+       "input": {
+        "route": "/echo",
+        "method": "GET",
+        "params": {},
+        "followRedirect": false,
+        "gzip": true,
+        "header": "one"
+       },
+       "old": {
+        "ok": true,
+        "out": {
+         "code": null,
+         "status": 200,
+         "raw": "/echo",
+         "body": "{\"method\":\"GET\",\"raw\":\"/echo\",\"xheader\":\"one\"}",
+         "i": 5
+        },
+        "i": 5
+       },
+       "new": null,
+       "classification": "held"
+      },
+      {
+       "input": {
+        "route": "/missing",
+        "method": "POST",
+        "params": {},
+        "followRedirect": false,
+        "gzip": false,
+        "header": null
+       },
+       "old": {
+        "ok": true,
+        "out": {
+         "code": null,
+         "status": 404,
+         "raw": "/missing",
+         "body": "{\"error\":\"not found\"}",
+         "i": 6
+        },
+        "i": 6
+       },
+       "new": null,
+       "classification": "held"
+      },
+      {
+       "input": {
+        "route": "/echo",
+        "method": "POST",
+        "params": {
+         "a": "a b",
+         "q": "w\u00f6rk",
+         "sym": [
+          "1+2",
+          "w\u00f6rk"
+         ]
+        },
+        "followRedirect": false,
+        "gzip": false,
+        "header": null
+       },
+       "old": {
+        "ok": true,
+        "out": {
+         "code": null,
+         "status": 200,
+         "raw": "/echo?a=a%20b&q=w%C3%B6rk&sym%5B0%5D=1%2B2&sym%5B1%5D=w%C3%B6rk",
+         "body": "{\"method\":\"POST\",\"raw\":\"/echo?a=a%20b&q=w%C3%B6rk&sym%5B0%5D=1%2B2&sym%5B1%5D=w%C3%B6rk\",\"xheader\":null}",
+         "i": 7
+        },
+        "i": 7
+       },
+       "new": null,
+       "classification": "held"
+      }
+     ],
+     "intended_fixes": []
+    },
+    {
+     "candidate": "candidate/b",
+     "identical_pct": 0.75,
+     "api_diff": 0,
+     "examples": 8,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": null,
+     "verdict": "NEEDS_CHANGES",
+     "divergences": [
+      {
+       "input": {
+        "route": "/echo",
+        "method": "POST",
+        "params": {
+         "sym": "50%",
+         "a": [
+          "x&y=?z",
+          "1+2"
+         ]
+        },
+        "followRedirect": true,
+        "gzip": true,
+        "header": "tw o"
+       },
+       "old": {
+        "ok": true,
+        "out": {
+         "code": null,
+         "status": 200,
+         "raw": "/echo?a%5B0%5D=x%26y%3D%3Fz&a%5B1%5D=1%2B2&sym=50%25",
+         "body": "{\"method\":\"POST\",\"raw\":\"/echo?a%5B0%5D=x%26y%3D%3Fz&a%5B1%5D=1%2B2&sym=50%25\",\"xheader\":\"tw o\"}",
+         "i": 2
+        },
+        "i": 2
+       },
+       "new": {
+        "ok": true,
+        "out": {
+         "code": null,
+         "status": 200,
+         "raw": "/echo?a=x%26y%3D%3Fz&a=1%2B2&sym=50%25",
+         "body": "{\"method\":\"POST\",\"raw\":\"/echo?a=x%26y%3D%3Fz&a=1%2B2&sym=50%25\",\"xheader\":\"tw o\"}",
+         "i": 2
+        },
+        "i": 2
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "route": "/echo",
+        "method": "POST",
+        "params": {
+         "a": "a b",
+         "q": "w\u00f6rk",
+         "sym": [
+          "1+2",
+          "w\u00f6rk"
+         ]
+        },
+        "followRedirect": false,
+        "gzip": false,
+        "header": null
+       },
+       "old": {
+        "ok": true,
+        "out": {
+         "code": null,
+         "status": 200,
+         "raw": "/echo?a=a%20b&q=w%C3%B6rk&sym%5B0%5D=1%2B2&sym%5B1%5D=w%C3%B6rk",
+         "body": "{\"method\":\"POST\",\"raw\":\"/echo?a=a%20b&q=w%C3%B6rk&sym%5B0%5D=1%2B2&sym%5B1%5D=w%C3%B6rk\",\"xheader\":null}",
+         "i": 7
+        },
+        "i": 7
+       },
+       "new": {
+        "ok": true,
+        "out": {
+         "code": null,
+         "status": 200,
+         "raw": "/echo?a=a+b&q=w%C3%B6rk&sym=1%2B2&sym=w%C3%B6rk",
+         "body": "{\"method\":\"POST\",\"raw\":\"/echo?a=a+b&q=w%C3%B6rk&sym=1%2B2&sym=w%C3%B6rk\",\"xheader\":null}",
+         "i": 7
+        },
+        "i": 7
+       },
+       "classification": "held"
+      }
+     ],
+     "intended_fixes": []
+    },
+    {
+     "candidate": "candidate/c",
+     "identical_pct": 1.0,
+     "api_diff": 0,
+     "examples": 8,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": null,
+     "verdict": "SAFE_TO_FORK",
+     "divergences": [],
+     "intended_fixes": []
+    }
+   ]
+  },
+  {
+   "run_id": "mathbox-20261121-140341-768d28",
+   "target": "pypi:mathbox",
+   "state": "Done",
+   "consent_pending": false,
+   "result": {
+    "run_id": "mathbox-20261121-140341-768d28",
+    "target": "pypi:mathbox",
+    "status": "safe-to-fork",
+    "verdict": "SAFE_TO_FORK",
+    "survivor": "candidate/c",
+    "scorecards": {
+     "candidate/a": 0.875,
+     "candidate/b": 1.0,
+     "candidate/c": 1.0
+    },
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-20261121-140341-768d28/pr/PULL_REQUEST.md",
+    "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
+   },
+   "scorecards": [
+    {
+     "candidate": "candidate/a",
+     "identical_pct": 0.875,
+     "api_diff": 0,
+     "examples": 16,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": false,
+     "verdict": "NEEDS_CHANGES",
+     "divergences": [
+      {
+       "input": {
+        "expr": "3.5 - 99 // 7",
+        "malicious": false
+       },
+       "old": {
+        "i": 6,
+        "ok": true,
+        "out": "-10.5"
+       },
+       "new": {
+        "i": 6,
+        "ok": true,
+        "out": "Decimal('-10.5')"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "3.5 % 2",
+        "malicious": false
+       },
+       "old": {
+        "i": 12,
+        "ok": true,
+        "out": "1.5"
+       },
+       "new": {
+        "i": 12,
+        "ok": true,
+        "out": "Decimal('1.5')"
+       },
+       "classification": "held"
+      }
+     ],
+     "intended_fixes": [
+      {
+       "input": {
+        "expr": "().__class__.__name__",
+        "malicious": true
+       },
+       "old": {
+        "i": 9,
+        "ok": true,
+        "out": "'tuple'"
+       },
+       "new": {
+        "err": {
+         "msg": "[<class 'decimal.ConversionSyntax'>]",
+         "type": "InvalidOperation"
+        },
+        "i": 9,
+        "ok": false
+       },
+       "classification": "intended-fix"
+      },
+      {
+       "input": {
+        "expr": "True.__class__.__name__",
+        "malicious": true
+       },
+       "old": {
+        "i": 10,
+        "ok": true,
+        "out": "'bool'"
+       },
+       "new": {
+        "err": {
+         "msg": "[<class 'decimal.ConversionSyntax'>]",
+         "type": "InvalidOperation"
+        },
+        "i": 10,
+        "ok": false
+       },
+       "classification": "intended-fix"
+      }
+     ]
+    },
+    {
+     "candidate": "candidate/b",
+     "identical_pct": 1.0,
+     "api_diff": 0,
+     "examples": 16,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": false,
+     "verdict": "NEEDS_CHANGES",
+     "divergences": [],
+     "intended_fixes": [
+      {
+       "input": {
+        "expr": "__import__('os').getcwd()",
+        "malicious": true
+       },
+       "old": {
+        "err": {
+         "msg": "name '__import__' is not defined",
+         "type": "NameError"
+        },
+        "i": 15,
+        "ok": false
+       },
+       "new": {
+        "err": {
+         "msg": "forbidden pattern in expression",
+         "type": "ValueError"
+        },
+        "i": 15,
+        "ok": false
+       },
+       "classification": "intended-fix"
+      }
+     ]
+    },
+    {
+     "candidate": "candidate/c",
+     "identical_pct": 1.0,
+     "api_diff": 0,
+     "examples": 16,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": true,
+     "verdict": "SAFE_TO_FORK",
+     "divergences": [],
+     "intended_fixes": [
+      {
+       "input": {
+        "expr": "().__class__.__name__",
+        "malicious": true
+       },
+       "old": {
+        "i": 9,
+        "ok": true,
+        "out": "'tuple'"
+       },
+       "new": {
+        "err": {
+         "msg": "expression of type Attribute is not allowed",
+         "type": "_UnsafeExpression"
+        },
+        "i": 9,
+        "ok": false
+       },
+       "classification": "intended-fix"
+      },
+      {
+       "input": {
+        "expr": "True.__class__.__name__",
+        "malicious": true
+       },
+       "old": {
+        "i": 10,
+        "ok": true,
+        "out": "'bool'"
+       },
+       "new": {
+        "err": {
+         "msg": "expression of type Attribute is not allowed",
+         "type": "_UnsafeExpression"
+        },
+        "i": 10,
+        "ok": false
+       },
+       "classification": "intended-fix"
+      },
+      {
+       "input": {
+        "expr": "__import__('os').getcwd()",
+        "malicious": true
+       },
+       "old": {
+        "err": {
+         "msg": "name '__import__' is not defined",
+         "type": "NameError"
+        },
+        "i": 15,
+        "ok": false
+       },
+       "new": {
+        "err": {
+         "msg": "expression of type Call is not allowed",
+         "type": "_UnsafeExpression"
+        },
+        "i": 15,
+        "ok": false
+       },
+       "classification": "intended-fix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "run_id": "mathbox-cli-20261121-140342-a00911",
+   "target": "pypi:mathbox-cli",
+   "state": "Done",
+   "consent_pending": false,
+   "result": {
+    "run_id": "mathbox-cli-20261121-140342-a00911",
+    "target": "pypi:mathbox-cli",
+    "status": "safe-to-fork",
+    "verdict": "SAFE_TO_FORK",
+    "survivor": "candidate/c",
+    "scorecards": {
+     "candidate/a": 0.375,
+     "candidate/b": 0.0625,
+     "candidate/c": 1.0
+    },
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-cli-20261121-140342-a00911/pr/PULL_REQUEST.md",
+    "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
+   },
+   "scorecards": [
+    {
+     "candidate": "candidate/a",
+     "identical_pct": 0.375,
+     "api_diff": 0,
+     "examples": 16,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": null,
+     "verdict": "NEEDS_CHANGES",
+     "divergences": [
+      {
+       "input": {
+        "expr": "1 + 2",
+        "malicious": false
+       },
+       "old": {
+        "i": 0,
+        "ok": true,
+        "out": "1 + 2 = 3"
+       },
+       "new": {
+        "i": 0,
+        "ok": true,
+        "out": "1 + 2 => 3"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "(1 + 2) * 3",
+        "malicious": false
+       },
+       "old": {
+        "i": 2,
+        "ok": true,
+        "out": "(1 + 2) * 3 = 9"
+       },
+       "new": {
+        "i": 2,
+        "ok": true,
+        "out": "(1 + 2) * 3 => 9"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "0 - 0",
+        "malicious": false
+       },
+       "old": {
+        "i": 3,
+        "ok": true,
+        "out": "0 - 0 = 0"
+       },
+       "new": {
+        "i": 3,
+        "ok": true,
+        "out": "0 - 0 => 0"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "3.5 * 2",
+        "malicious": false
+       },
+       "old": {
+        "i": 6,
+        "ok": true,
+        "out": "3.5 * 2 = 7.0"
+       },
+       "new": {
+        "i": 6,
+        "ok": true,
+        "out": "3.5 * 2 => 7.0"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "7 * 6",
+        "malicious": false
+       },
+       "old": {
+        "i": 7,
+        "ok": true,
+        "out": "7 * 6 = 42"
+       },
+       "new": {
+        "i": 7,
+        "ok": true,
+        "out": "7 * 6 => 42"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "10 / 4",
+        "malicious": false
+       },
+       "old": {
+        "i": 8,
+        "ok": true,
+        "out": "10 / 4 = 2.5"
+       },
+       "new": {
+        "i": 8,
+        "ok": true,
+        "out": "10 / 4 => 2.5"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "2 ** 8",
+        "malicious": false
+       },
+       "old": {
+        "i": 11,
+        "ok": true,
+        "out": "2 ** 8 = 256"
+       },
+       "new": {
+        "i": 11,
+        "ok": true,
+        "out": "2 ** 8 => 256"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "99 - 42",
+        "malicious": false
+       },
+       "old": {
+        "i": 12,
+        "ok": true,
+        "out": "99 - 42 = 57"
+       },
+       "new": {
+        "i": 12,
+        "ok": true,
+        "out": "99 - 42 => 57"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "-5 + 9",
+        "malicious": false
+       },
+       "old": {
+        "i": 13,
+        "ok": true,
+        "out": "-5 + 9 = 4"
+       },
+       "new": {
+        "i": 13,
+        "ok": true,
+        "out": "-5 + 9 => 4"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "42 // 5",
+        "malicious": false
+       },
+       "old": {
+        "i": 14,
+        "ok": true,
+        "out": "42 // 5 = 8"
+       },
+       "new": {
+        "i": 14,
+        "ok": true,
+        "out": "42 // 5 => 8"
+       },
+       "classification": "held"
+      }
+     ],
+     "intended_fixes": [
+      {
+       "input": {
+        "expr": "True.__class__.__name__",
+        "malicious": true
+       },
+       "old": {
+        "i": 15,
+        "ok": true,
+        "out": "True.__class__.__name__ = 'bool'"
+       },
+       "new": {
+        "i": 15,
+        "ok": true,
+        "out": "True.__class__.__name__ !! _UnsafeExpression"
+       },
+       "classification": "intended-fix"
+      }
+     ]
+    },
+    {
+     "candidate": "candidate/b",
+     "identical_pct": 0.0625,
+     "api_diff": 0,
+     "examples": 16,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": null,
+     "verdict": "NEEDS_CHANGES",
+     "divergences": [
+      {
+       "input": {
+        "expr": "1 + 2",
+        "malicious": false
+       },
+       "old": {
+        "i": 0,
+        "ok": true,
+        "out": "1 + 2 = 3"
+       },
+       "new": {
+        "i": 0,
+        "ok": true,
+        "out": "1 + 2 !! AttributeError"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "1 +",
+        "malicious": false
+       },
+       "old": {
+        "i": 1,
+        "ok": true,
+        "out": "1 + !! SyntaxError"
+       },
+       "new": {
+        "i": 1,
+        "ok": true,
+        "out": "1 + !! AttributeError"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "(1 + 2) * 3",
+        "malicious": false
+       },
+       "old": {
+        "i": 2,
+        "ok": true,
+        "out": "(1 + 2) * 3 = 9"
+       },
+       "new": {
+        "i": 2,
+        "ok": true,
+        "out": "(1 + 2) * 3 !! AttributeError"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "0 - 0",
+        "malicious": false
+       },
+       "old": {
+        "i": 3,
+        "ok": true,
+        "out": "0 - 0 = 0"
+       },
+       "new": {
+        "i": 3,
+        "ok": true,
+        "out": "0 - 0 !! AttributeError"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "",
+        "malicious": false
+       },
+       "old": {
+        "i": 4,
+        "ok": true,
+        "out": " !! SyntaxError"
+       },
+       "new": {
+        "i": 4,
+        "ok": true,
+        "out": " !! AttributeError"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": ")",
+        "malicious": false
+       },
+       "old": {
+        "i": 5,
+        "ok": true,
+        "out": ") !! SyntaxError"
+       },
+       "new": {
+        "i": 5,
+        "ok": true,
+        "out": ") !! AttributeError"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "3.5 * 2",
+        "malicious": false
+       },
+       "old": {
+        "i": 6,
+        "ok": true,
+        "out": "3.5 * 2 = 7.0"
+       },
+       "new": {
+        "i": 6,
+        "ok": true,
+        "out": "3.5 * 2 !! AttributeError"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "7 * 6",
+        "malicious": false
+       },
+       "old": {
+        "i": 7,
+        "ok": true,
+        "out": "7 * 6 = 42"
+       },
+       "new": {
+        "i": 7,
+        "ok": true,
+        "out": "7 * 6 !! AttributeError"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "10 / 4",
+        "malicious": false
+       },
+       "old": {
+        "i": 8,
+        "ok": true,
+        "out": "10 / 4 = 2.5"
+       },
+       "new": {
+        "i": 8,
+        "ok": true,
+        "out": "10 / 4 !! AttributeError"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "x",
+        "malicious": false
+       },
+       "old": {
+        "i": 9,
+        "ok": true,
+        "out": "x !! NameError"
+       },
+       "new": {
+        "i": 9,
+        "ok": true,
+        "out": "x !! AttributeError"
+       },
+       "classification": "held"
+      }
+     ],
+     "intended_fixes": [
+      {
+       "input": {
+        "expr": "True.__class__.__name__",
+        "malicious": true
+       },
+       "old": {
+        "i": 15,
+        "ok": true,
+        "out": "True.__class__.__name__ = 'bool'"
+       },
+       "new": {
+        "i": 15,
+        "ok": true,
+        "out": "True.__class__.__name__ !! AttributeError"
+       },
+       "classification": "intended-fix"
+      }
+     ]
+    },
+    {
+     "candidate": "candidate/c",
+     "identical_pct": 1.0,
+     "api_diff": 0,
+     "examples": 16,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": null,
+     "verdict": "SAFE_TO_FORK",
+     "divergences": [],
+     "intended_fixes": [
+      {
+       "input": {
+        "expr": "True.__class__.__name__",
+        "malicious": true
+       },
+       "old": {
+        "i": 15,
+        "ok": true,
+        "out": "True.__class__.__name__ = 'bool'"
+       },
+       "new": {
+        "i": 15,
+        "ok": true,
+        "out": "True.__class__.__name__ !! _UnsafeExpression"
+       },
+       "classification": "intended-fix"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

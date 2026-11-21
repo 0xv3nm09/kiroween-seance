@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Séance — the Graveyard grid</title>
+<link rel="stylesheet" href="tokens.css?v=2">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <div class="row">
+        <span class="sigil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="1.5"><path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8zm0 8v6m-7-7h2m10 0h2" stroke-linecap="round"/></svg></span>
+        <h1>SÉANCE</h1>
+      </div>
+      <p>proof, not a promise</p>
+    </div>
+    <nav class="mono" style="display:flex;flex-direction:column;gap:3px;padding:14px 0;flex:1">
+      <a class="tab" style="border-left-color:transparent" href="index.html">home</a>
+      <a class="tab" style="border-left-color:transparent" href="console.html">live console</a>
+      <b style="color:var(--witch);padding:8px 12px">graveyard grid</b>
+      <a class="tab" style="border-left-color:transparent" href="explorer.html">proof explorer</a>
+      <a class="tab" style="border-left-color:transparent" href="use-cases.html">use cases</a>
+      <a class="tab" style="border-left-color:transparent" href="logs.html">proof &amp; logs</a>
+      <a class="tab" style="border-left-color:transparent" href="stack.html">stack</a>
+    </nav>
+    <div class="foot">
+      <span class="status-pill"><span class="dot"></span>ENGINE COMPLETE · 109 TESTS</span>
+      <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>MIT · Python 3.12 + Node 26</p>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="wrap content">
+      <div class="sitenav mono"><a href="index.html">home</a><span>·</span><a href="console.html">live console</a><span>·</span><b>graveyard grid</b><span>·</span><a href="explorer.html">proof explorer</a><span>·</span><a href="use-cases.html">use cases</a><span>·</span><a href="logs.html">proof &amp; logs</a><span>·</span><a href="stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
+
+      <div class="band">
+        <p class="over">the graveyard — inspection grid</p>
+        <h2>Every tombstone, ranked by blast radius</h2>
+        <p class="lead">Filter, sort, and open any corpse's full signal record — dependents, CVE ids, the <b>blast-radius math</b>, the deadness reason. Vendored corpses can go straight to a séance. Click any row: <b>⤢ trace</b> opens the evidence behind it.</p>
+      </div>
+
+      <div class="grid-tools">
+        <input id="q" placeholder="search package…" aria-label="search" style="min-width:170px">
+        <select id="f-eco" aria-label="ecosystem"><option value="">all ecosystems</option><option value="npm">npm</option><option value="pypi">pypi</option></select>
+        <select id="f-kind" aria-label="kind">
+          <option value="">all kinds</option>
+          <option value="vendored">vendored · séance ready</option>
+          <option value="catalog">catalog · fixture only</option>
+          <option value="mal">⚑ malicious</option>
+        </select>
+        <select id="sort" aria-label="sort">
+          <option value="blast">sort: blast radius ↓</option>
+          <option value="dependents">sort: dependents ↓</option>
+          <option value="dead">sort: months dead ↓</option>
+          <option value="name">sort: name</option>
+        </select>
+        <span class="spacer"></span>
+        <button class="btn ghost" id="csv">export CSV</button>
+        <span class="mono" id="count" style="font-size:.62rem;color:var(--faint)"></span>
+      </div>
+
+      <div class="scroll">
+        <table id="grid">
+          <thead><tr>
+            <th data-key="name">package</th><th data-key="ecosystem">eco</th>
+            <th data-key="dependents">dependents</th><th data-key="open_cves">CVEs</th>
+            <th data-key="months_dead">dead</th><th data-key="blast_radius">blast radius</th>
+            <th>status</th><th>⤢</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="haunt mono" style="margin-top:12px">⚑ blast radius = dependents × open CVEs × months dead. Graveyard figures are demo fixtures; séance results on the proof pages are real, measured, reproducible.</p>
+    </div>
+  </div>
+</div>
+<script src="drawer.js?v=2"></script>
+<script src="page.js?v=2"></script>
+<script>
+(function(){
+  "use strict";
+  var rows = [];
+
+  function kindOf(c) {
+    if (c.mal) return "mal";
+    return c.vendored ? "vendored" : "catalog";
+  }
+  function badge(c) {
+    var k = kindOf(c);
+    if (k === "mal") return '<span class="pill mal">⚑ MAL — refused on sight</span>';
+    if (k === "vendored") return '<span class="pill seance">● vendored · séance ready</span>';
+    return '<span class="pill watch">watching · fixture only</span>';
+  }
+  function fmt(n) {
+    if (n >= 1e6) return (n/1e6).toFixed(1) + "M";
+    if (n >= 1e3) return (n/1e3).toFixed(n >= 1e5 ? 0 : 1) + "k";
+    return String(n);
+  }
+
+  function render() {
+    var q = document.getElementById("q").value.trim().toLowerCase();
+    var eco = document.getElementById("f-eco").value;
+    var kind = document.getElementById("f-kind").value;
+    var sort = document.getElementById("sort").value;
+    var list = rows.filter(function (c) {
+      if (q && c.name.toLowerCase().indexOf(q) < 0) return false;
+      if (eco && c.ecosystem !== eco) return false;
+      if (kind && kindOf(c) !== kind) return false;
+      return true;
+    });
+    list.sort(function (a, b) {
+      if (sort === "name") return a.name < b.name ? -1 : 1;
+      return b[sort] - a[sort];
+    });
+    var tb = document.getElementById("rows");
+    tb.innerHTML = list.map(function (c) {
+      return '<tr class="traceable" data-name="' + c.name + '">' +
+        '<td class="mono">' + c.name + '<span class="trace-glyph">⤢</span></td>' +
+        '<td class="mono" style="font-size:.66rem">' + c.ecosystem + '</td>' +
+        '<td class="mono tnum">' + fmt(c.dependents) + '</td>' +
+        '<td class="mono tnum"' + (c.open_cves > 0 ? ' style="color:var(--ember)"' : '') + '>' + c.open_cves + '</td>' +
+        '<td class="mono tnum">' + c.months_dead + ' mo</td>' +
+        '<td class="mono tnum">' + fmt(c.blast_radius) + '</td>' +
+        '<td>' + badge(c) + '</td>' +
+        '<td class="mono" style="font-size:.6rem"><a href="console.html?pkg=' + encodeURIComponent(c.name) +
+          (c.vendored && !c.mal ? '" style="color:var(--cyan)">séance →' : '" style="color:var(--faint)">—') + '</a></td>' +
+        '</tr>';
+    }).join("");
+    document.getElementById("count").textContent = list.length + " / " + rows.length + " corpses";
+    [].slice.call(tb.querySelectorAll("tr")).forEach(function (tr) {
+      tr.addEventListener("click", function (ev) {
+        if (ev.target.tagName === "A") return;  // the séance link navigates
+        openTrace(tr.getAttribute("data-name"));
+      });
+    });
+  }
+
+  function csv() {
+    var head = "package,ecosystem,dependents,open_cves,cve_ids,months_dead,blast_radius,kind,deprecation_notice";
+    var body = rows.map(function (c) {
+      return [c.name, c.ecosystem, c.dependents, c.open_cves, '"' + (c.cve_ids || []).join(" ") + '"',
+              c.months_dead, c.blast_radius, kindOf(c), '"' + (c.summary || "").replace(/"/g, "'") + '"'].join(",");
+    }).join("\n");
+    var blob = new Blob([head + "\n" + body], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "seance-graveyard.csv";
+    a.click();
+  }
+
+  function openTrace(name) {
+    var c = rows.filter(function (r) { return r.name === name; })[0];
+    if (!c) return;
+    var kind = kindOf(c);
+    window.SeanceTrace.open({
+      title: name + " — signal record",
+      kicker: "graveyard · " + c.ecosystem,
+      evidenceId: "graveyard:" + c.ecosystem + ":" + name,
+      sections: [
+        { heading: "Blast radius — the math", body:
+          '<span class="mono" style="color:var(--witch)">' + fmt(c.dependents) + " dependents × " + c.open_cves +
+          " open CVEs × " + c.months_dead + " months dead = " + fmt(c.blast_radius) + "</span> — the ranking spine (FR-02). A dead package many projects import with a live CVE outranks a beloved toy nobody ships." },
+        { heading: "Signal record", json: {
+          last_release: c.last_release, dependents: c.dependents, open_cves: c.open_cves,
+          cve_ids: c.cve_ids, months_dead: c.months_dead,
+          deprecation_notice: c.deprecation_notice || null,
+          mal_advisories: c.mal_advisories || [],
+          deadness_reason: c.alive ? "alive — refused at intake (FR-01)"
+            : (c.deprecation_notice ? "dead: deprecation notice + " + c.months_dead + " months" : "dead: " + c.months_dead + " months")
+        } },
+        { heading: "Kind", body: kind === "mal"
+          ? "⚑ Malicious fixture — the exhume screen refuses it before any execution (E-08: the execution log stays empty)."
+          : kind === "vendored"
+            ? "Vendored with a harness — real code, real proofs. <a href='console.html?pkg=" + encodeURIComponent(name) + "' style='color:var(--cyan)'>Open its séance →</a>"
+            : "Catalog entry — real dead-ness metadata driving the ranking; no harness yet (roadmap)." }
+      ],
+      raw: c
+    });
+  }
+
+  ["q", "f-eco", "f-kind", "sort"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", render);
+  });
+  document.getElementById("csv").addEventListener("click", csv);
+
+  function load(rowsData) {
+    rows = rowsData.map(function (r) {
+      return Object.assign({}, r, { summary: r.summary || "" });
+    });
+    render();
+  }
+
+  fetch("/api/catalog").then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(load)
+    .catch(function () {
+      fetch("seed.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (seed) { load(seed.catalog); })
+        .catch(function () { document.getElementById("count").textContent = "no catalog available"; });
+    });
+
+  // deep-link: #trace=<id> handled by drawer registry after a manual open;
+  // also prefill support for console.html?pkg= is on the console page.
+})();
+</script>
+</body>
+</html>
