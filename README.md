@@ -4,7 +4,7 @@
 
 > *A resurrection engine for dead software: it brings the beloved dead back, proves it didn't change them, and refuses the ones that are booby-trapped.*
 
-Kiroween 2026 · Category: **Resurrection** · Status: **engine complete — all fourteen requirements tested (105 tests, E-01…E-09)**
+Kiroween 2026 · Category: **Resurrection** · Status: **engine complete — all fourteen requirements tested (114 tests, E-01…E-09)**
 
 ---
 
