@@ -50,7 +50,8 @@ class WatchReport:
             "swept_at": self.swept_at,
             "findings": [
                 {"name": f.name, "ecosystem": f.ecosystem, "state": f.state,
-                 "staged_run": f.staged_run, "blast_radius": f.blast_radius}
+                 "staged_run": f.staged_run, "blast_radius": f.blast_radius,
+                 "note": f.note}
                 for f in self.findings
             ],
         }

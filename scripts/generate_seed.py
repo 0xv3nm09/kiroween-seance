@@ -22,6 +22,7 @@ from seance.crew.workflow import ReviveWorkflow  # noqa: E402
 from seance.models import Ecosystem  # noqa: E402
 from seance.sandbox.dummy import DummySandbox  # noqa: E402
 from seance.signals.fixtures import FixtureProvider  # noqa: E402
+from seance.watch import StandingWatch  # noqa: E402
 
 N_EXAMPLES = 8
 OUT = REPO / "console" / "seed.json"
@@ -108,10 +109,22 @@ def main() -> int:
         _run("request", Ecosystem.NPM, consent=True),         # runtime jump on Node 26
         *_graph(),                                            # UC-4: bottom-up stack (child, then parent)
     ]
+    # the standing watch, swept for real (FR-12): state file in a temp dir so
+    # every regeneration observes the same first-sweep semantics
+    watch_dir = REPO / "scripts" / ".seed-runs" / "watch"
+    watch = StandingWatch(
+        FixtureProvider(),
+        state_path=watch_dir / "watch-state.json",
+        stage_root=watch_dir / "staged",
+    )
+    sweep = watch.sweep().as_dict()
+    sweep["watchlist"] = json.loads((REPO / "fixtures" / "watchlist.json").read_text())["watch"]
+
     seed = {
         "generated": "captured from real headless runs — regenerate with scripts/generate_seed.py",
         "catalog": catalog,
         "runs": runs,
+        "watch": sweep,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(seed, indent=1))

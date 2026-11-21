@@ -21,6 +21,9 @@
       <a class="tab" style="border-left-color:transparent" href="console.html">live console</a>
       <a class="tab" style="border-left-color:transparent" href="graveyard.html">graveyard grid</a>
       <a class="tab" style="border-left-color:transparent" href="explorer.html">proof explorer</a>
+      <a class="tab" style="border-left-color:transparent" href="mausoleum.html">mausoleum</a>
+      <a class="tab" style="border-left-color:transparent" href="security.html">security board</a>
+      <a class="tab" style="border-left-color:transparent" href="fleet.html">fleet watch</a>
 
       <a class="tab" style="border-left-color:transparent" href="use-cases.html">use cases</a>
       <b style="color:var(--witch);padding:8px 12px">proof &amp; logs</b>
@@ -33,7 +36,7 @@
   </aside>
   <div class="main">
     <div class="wrap content">
-      <div class="sitenav mono"><a href="index.html">home</a><span>·</span><a href="console.html">live console</a><span>·</span><a href="graveyard.html">graveyard grid</a><span>·</span><a href="explorer.html">proof explorer</a><span>·</span><a href="use-cases.html">use cases</a><span>·</span><b>proof &amp; logs</b><span>·</span><a href="stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
+      <div class="sitenav mono"><a href="index.html">home</a><span>·</span><a href="console.html">live console</a><span>·</span><a href="graveyard.html">graveyard grid</a><span>·</span><a href="explorer.html">proof explorer</a><span>·</span><a href="mausoleum.html">mausoleum</a><span>·</span><a href="security.html">security board</a><span>·</span><a href="fleet.html">fleet watch</a><span>·</span><a href="use-cases.html">use cases</a><span>·</span><b>proof &amp; logs</b><span>·</span><a href="stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
 
       <div class="band">
         <p class="over">proof &amp; logs</p>
@@ -294,6 +297,30 @@
   var data = JSON.parse(document.getElementById("run-data").textContent);
   var root = document.getElementById("runs");
   function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function buildAudit(name, r) {
+    var L = [];
+    L.push("# Compliance audit export — " + name + " (" + r.run_id + ")");
+    L.push("");
+    L.push("Generated from the run's hash-chained ledger (sha256, tamper-evident). Source: Séance runtime.");
+    L.push("");
+    L.push("## Outcome");
+    L.push("- survivor: " + (r.survivor || "none") + " · ledger verified: " + r.ledger_verified);
+    Object.keys(r.scorecards).forEach(function (c) {
+      var s = r.scorecards[c];
+      L.push("- " + c + ": " + Math.round(s.identical_pct * 1000) / 10 + "% identical over " + s.examples +
+        " inputs · api_diff " + s.api_diff + " · containment " + s.containment);
+    });
+    L.push("");
+    L.push("## Decision trail (ledger tail)");
+    r.tail.forEach(function (e) {
+      L.push("- seq " + e.seq + " · " + e.ts + " · " + e.kind + " · actor: " + e.actor);
+    });
+    L.push("");
+    L.push("## Chain of custody");
+    L.push("Every entry hashes its payload and chains to the previous hash (genesis 0x64). " +
+      "Verification at export time: " + (r.ledger_verified ? "PASS" : "FAILED — DO NOT TRUST") + ".");
+    return L.join("\n");
+  }
   Object.keys(data).filter(function(k){return k!=="captured";}).forEach(function(name){
     var r = data[name];
     var cands = Object.keys(r.scorecards).map(function(c){
@@ -316,8 +343,12 @@
       '<span class="tag">' + r.entries + ' entries</span></h3>' +
       '<p class="sub-note">survivor: <span class="mono" style="color:var(--witch)">' + esc2(r.survivor || "—") + '</span></p>' +
       '<div class="cands">' + cands + '</div>' +
-      '<div class="feed" style="height:auto;max-height:220px;margin-top:12px">' + tail.replace(/\n/g,"<br>") + '</div>';
+      '<div class="feed" style="height:auto;max-height:220px;margin-top:12px">' + tail.replace(/\n/g,"<br>") + '</div>' +
+      '<p style="margin:10px 0 0"><button class="btn ghost" data-audit="' + esc2(name) + '">⤓ UC-14 audit export (.md)</button></p>';
     root.appendChild(el);
+  });
+  [].slice.call(document.querySelectorAll("[data-audit]")).forEach(function (btn) {
+    btn.addEventListener("click", function () { downloadAudit(btn.getAttribute("data-audit")); });
   });
 })();
 </script>

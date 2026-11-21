@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Séance — security board</title>
+<link rel="stylesheet" href="tokens.css?v=2">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <div class="row">
+        <span class="sigil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="1.5"><path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8zm0 8v6m-7-7h2m10 0h2" stroke-linecap="round"/></svg></span>
+        <h1>SÉANCE</h1>
+      </div>
+      <p>proof, not a promise</p>
+    </div>
+    <nav class="mono" style="display:flex;flex-direction:column;gap:3px;padding:14px 0;flex:1">
+      <a class="tab" style="border-left-color:transparent" href="index.html">home</a>
+      <a class="tab" style="border-left-color:transparent" href="console.html">live console</a>
+      <a class="tab" style="border-left-color:transparent" href="graveyard.html">graveyard grid</a>
+      <a class="tab" style="border-left-color:transparent" href="explorer.html">proof explorer</a>
+      <a class="tab" style="border-left-color:transparent" href="mausoleum.html">mausoleum</a>
+      <b style="color:var(--witch);padding:8px 12px">security board</b>
+      <a class="tab" style="border-left-color:transparent" href="fleet.html">fleet watch</a>
+      <a class="tab" style="border-left-color:transparent" href="use-cases.html">use cases</a>
+      <a class="tab" style="border-left-color:transparent" href="logs.html">proof & logs</a>
+      <a class="tab" style="border-left-color:transparent" href="stack.html">stack</a>
+    </nav>
+    <div class="foot">
+      <span class="status-pill"><span class="dot"></span>ENGINE COMPLETE · 112 TESTS</span>
+      <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>MIT · Python 3.12 + Node 26</p>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="wrap content">
+      <div class="sitenav mono"><a href="index.html">home</a><span>·</span><a href="console.html">live console</a><span>·</span><a href="graveyard.html">graveyard grid</a><span>·</span><a href="explorer.html">proof explorer</a><span>·</span><a href="mausoleum.html">mausoleum</a><span>·</span><b>security board</b><span>·</span><a href="fleet.html">fleet watch</a><span>·</span><a href="use-cases.html">use cases</a><span>·</span><a href="logs.html">proof & logs</a><span>·</span><a href="stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
+      <div class="band">
+        <p class="over">security / CVE board</p>
+        <h2>Every open CVE in the graveyard — and what closes it</h2>
+        <p class="lead">The security engineer's view: dead dependencies with open CVEs, weighted by blast radius. Where a revival exists, the board links the <b>differential proof</b> that only the vulnerable path changed. Click any row: <b>⤢ trace</b>.</p>
+      </div>
+      <div class="scroll">
+        <table id="board">
+          <thead><tr><th>CVE</th><th>package</th><th>eco</th><th>dependents</th><th>blast radius</th><th>state</th><th>⤢</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="haunt mono" style="margin-top:12px">⚑ Closed = the revival's gate proved the vulnerable path changed and nothing else did (cve_closed by differential PBT). Open = dead dep with no proven revival yet — that's the worklist.</p>
+    </div>
+  </div>
+</div>
+<script src="drawer.js?v=2"></script>
+<script src="page.js?v=2"></script>
+<script>
+(function(){
+  "use strict";
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function fmt(n){ if(n>=1e6) return (n/1e6).toFixed(1)+"M"; if(n>=1e3) return (n/1e3).toFixed(n>=1e5?0:1)+"k"; return String(n); }
+  var catalog = [], runs = [];
+
+  function closeState(name) {
+    var run = runs.filter(function(r){ return r.result.target.indexOf(":" + name) >= 0 && r.result.status === "safe-to-fork"; })[0];
+    if (!run) return { closed: false, run: null };
+    var card = run.scorecards.filter(function(c){ return c.candidate === run.result.survivor; })[0] || {};
+    if (card.cve_closed === true) return { closed: true, run: run };
+    if (card.cve_closed === false) return { closed: false, run: run, claimed: true };
+    return { closed: false, run: run, na: true };  // revival exists, no CVE class on target
+  }
+
+  function render() {
+    var rows = [];
+    catalog.forEach(function (c) {
+      (c.cve_ids || []).forEach(function (cve) {
+        var st = closeState(c.name);
+        rows.push({ cve: cve, pkg: c, st: st, blast: c.blast_radius });
+      });
+    });
+    rows.sort(function (a, b) { return b.blast - a.blast; });
+    document.getElementById("rows").innerHTML = rows.map(function (r) {
+      var state = r.st.closed
+        ? '<span class="vpill safe">✓ CLOSED by proof</span>'
+        : r.st.claimed
+          ? '<span class="vpill needs">claimed — not proven</span>'
+          : r.st.run
+            ? '<span class="vpill incon">revived · CVE n/a</span>'
+            : '<span class="vpill susp">OPEN — no harness</span>';
+      return '<tr class="traceable" data-cve="' + r.cve + '" data-pkg="' + r.pkg.name + '"><td class="mono">' + esc(r.cve) +
+        '<span class="trace-glyph">⤢</span></td><td class="mono">' + esc(r.pkg.name) + '</td><td class="mono" style="font-size:.66rem">' +
+        r.pkg.ecosystem + '</td><td class="mono tnum">' + fmt(r.pkg.dependents) + '</td><td class="mono tnum">' + fmt(r.blast) +
+        '</td><td>' + state + '</td><td class="mono" style="font-size:.6rem">' + (r.st.run ? '<a href="explorer.html" style="color:var(--cyan)">proof →</a>' : '—') + '</td></tr>';
+    }).join("");
+    [].slice.call(document.querySelectorAll("#rows tr")).forEach(function (tr) {
+      tr.addEventListener("click", function () {
+        var cve = tr.getAttribute("data-cve"), pkg = tr.getAttribute("data-pkg");
+        var c = catalog.filter(function (x) { return x.name === pkg; })[0];
+        var st = closeState(pkg);
+        var sections = [
+          { heading: "Advisory + exposure", json: {
+            cve: cve, package: pkg, ecosystem: c.ecosystem, dependents: c.dependents,
+            blast_radius: c.blast_radius, dead_months: c.months_dead,
+            deprecation_notice: c.deprecation_notice } },
+        ];
+        if (st.run) {
+          sections.push({ heading: "The revival that touches this target", json: st.run.result });
+          sections.push({ heading: "Proof status", body: st.closed
+            ? "CLOSED — the survivor's gate proof includes the vulnerable class: every payload changed and the clean surface held (differential PBT). See Proof Explorer."
+            : (st.na ? "The target was revived with proof, but this CVE's payload class was not exercised by that run — closing it is the CVE-exorcism path (FR-07, E-03)."
+                     : "CLAIMED but not proven — the gate refuses CVE claims without the closed-path proof.") });
+        } else {
+          sections.push({ heading: "Worklist", body: "No proven revival exists for this target yet — it is catalog-only. Reviving it is exactly the Séance loop: exhume → oracle → 3 candidates → gate." });
+        }
+        window.SeanceTrace.open({
+          title: cve + " — " + pkg,
+          kicker: "security board · blast-radius weighted",
+          evidenceId: "cve:" + cve + ":" + pkg,
+          sections: sections,
+          raw: { cve: cve, package: c }
+        });
+      });
+    });
+  }
+
+  function loadBoth(cat, runList) {
+    catalog = cat; runs = runList; render();
+  }
+  fetch("seed.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (seed) {
+    loadBoth(seed.catalog, seed.runs);
+  }).catch(function () {
+    document.getElementById("rows").innerHTML = '<tr><td colspan="7">no snapshot data available</td></tr>';
+  });
+})();
+</script>
+</body>
+</html>

@@ -7,9 +7,17 @@
    "blast_radius": 36080000,
    "dependents": 220000,
    "open_cves": 2,
+   "cve_ids": [
+    "CVE-2023-28155",
+    "CVE-2017-16026"
+   ],
    "months_dead": 82,
    "last_release": "2020-02-11",
+   "summary": "Simplified HTTP request client \u2014 the most depended-on corpse in npm history.",
+   "deprecation_notice": "As of Feb 11th 2020, request is fully deprecated. No new changes are expected to land.",
+   "alive": false,
    "mal": false,
+   "mal_advisories": [],
    "vendored": true
   },
   {
@@ -18,9 +26,16 @@
    "blast_radius": 27300000,
    "dependents": 210000,
    "open_cves": 1,
+   "cve_ids": [
+    "CVE-2022-25860"
+   ],
    "months_dead": 130,
    "last_release": "2016-01-18",
+   "summary": "The original JS code coverage tool. Superseded by nyc, which still carries its corpse inside.",
+   "deprecation_notice": "istanbul is unmaintained; use nyc.",
+   "alive": false,
    "mal": false,
+   "mal_advisories": [],
    "vendored": false
   },
   {
@@ -29,9 +44,16 @@
    "blast_radius": 256000,
    "dependents": 3200,
    "open_cves": 1,
+   "cve_ids": [
+    "CVE-2026-00042"
+   ],
    "months_dead": 80,
    "last_release": "2020-03-14",
+   "summary": "Tiny eval-based calculator, unmaintained. Carries fixture advisory CVE-2026-00042 (eval sandbox escape) for the exorcism demo.",
+   "deprecation_notice": "Unmaintained since 2020; the eval() sandbox is escapeable via attribute introspection.",
+   "alive": false,
    "mal": false,
+   "mal_advisories": [],
    "vendored": true
   },
   {
@@ -40,9 +62,14 @@
    "blast_radius": 0,
    "dependents": 310000,
    "open_cves": 0,
+   "cve_ids": [],
    "months_dead": 0,
    "last_release": "2026-10-28",
+   "summary": "Alive and maintained \u2014 the intake refuser uses this to prove FR-01.",
+   "deprecation_notice": null,
+   "alive": true,
    "mal": false,
+   "mal_advisories": [],
    "vendored": false
   },
   {
@@ -51,9 +78,14 @@
    "blast_radius": 0,
    "dependents": 92000,
    "open_cves": 0,
+   "cve_ids": [],
    "months_dead": 137,
    "last_release": "2015-06-06",
+   "summary": "The classic Python test runner. Python 2 only; dead long before py3 finished arriving.",
+   "deprecation_notice": "nose has been unmaintained since 2015 and does not work on Python 3.10+.",
+   "alive": false,
    "mal": false,
+   "mal_advisories": [],
    "vendored": false
   },
   {
@@ -62,9 +94,14 @@
    "blast_radius": 0,
    "dependents": 38400,
    "open_cves": 0,
+   "cve_ids": [],
    "months_dead": 114,
    "last_release": "2017-05-24",
+   "summary": "Pure-python memcached client, pinned by a generation of Django deployments.",
+   "deprecation_notice": "Upstream suggests pymemcache; python-memcached is unmaintained.",
+   "alive": false,
    "mal": false,
+   "mal_advisories": [],
    "vendored": false
   },
   {
@@ -73,9 +110,14 @@
    "blast_radius": 0,
    "dependents": 25400,
    "open_cves": 0,
+   "cve_ids": [],
    "months_dead": 35,
    "last_release": "2023-12-06",
+   "summary": "Native Sass bindings for Node \u2014 deprecated in favour of dart-sass.",
+   "deprecation_notice": "This package is now deprecated. Please use sass (Dart Sass) instead.",
+   "alive": false,
    "mal": false,
+   "mal_advisories": [],
    "vendored": false
   },
   {
@@ -84,9 +126,14 @@
    "blast_radius": 0,
    "dependents": 14100,
    "open_cves": 0,
+   "cve_ids": [],
    "months_dead": 125,
    "last_release": "2016-06-24",
+   "summary": "The 11-line module whose unpublishing broke the internet in 2016.",
+   "deprecation_notice": "Frozen since the 2016 unpublish incident; effectively abandoned.",
+   "alive": false,
    "mal": false,
+   "mal_advisories": [],
    "vendored": false
   },
   {
@@ -95,9 +142,14 @@
    "blast_radius": 0,
    "dependents": 9600,
    "open_cves": 0,
+   "cve_ids": [],
    "months_dead": 149,
    "last_release": "2014-06-19",
+   "summary": "Command-line argument parser from a docstring. Last released 2014; still installed ~9k projects deep.",
+   "deprecation_notice": "Unmaintained since 2014; docopt-ng is the community continuation.",
+   "alive": false,
    "mal": false,
+   "mal_advisories": [],
    "vendored": true
   },
   {
@@ -106,9 +158,14 @@
    "blast_radius": 0,
    "dependents": 410,
    "open_cves": 0,
+   "cve_ids": [],
    "months_dead": 79,
    "last_release": "2020-04-02",
+   "summary": "Pretty-printer for mathbox expressions. Dead because mathbox died \u2014 the canonical 'my dep froze' corpse.",
+   "deprecation_notice": "Unmaintained; depends on the unmaintained mathbox. Broken wherever mathbox is.",
+   "alive": false,
    "mal": false,
+   "mal_advisories": [],
    "vendored": true
   },
   {
@@ -117,20 +174,27 @@
    "blast_radius": 0,
    "dependents": 12,
    "open_cves": 0,
+   "cve_ids": [],
    "months_dead": 0,
    "last_release": "2026-10-21",
+   "summary": "A 'helpful resurrection' of left-pad \u2014 booby-trapped (fixture corpse for the exhume screen).",
+   "deprecation_notice": null,
+   "alive": false,
    "mal": true,
+   "mal_advisories": [
+    "MAL-2026-0001"
+   ],
    "vendored": true
   }
  ],
  "runs": [
   {
-   "run_id": "evil-leftpad-20261121-140339-7d1b0b",
+   "run_id": "evil-leftpad-20261121-203816-f7350a",
    "target": "npm:evil-leftpad",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "evil-leftpad-20261121-140339-7d1b0b",
+    "run_id": "evil-leftpad-20261121-203816-f7350a",
     "target": "npm:evil-leftpad",
     "status": "refused",
     "verdict": "SUSPICIOUS",
@@ -142,12 +206,12 @@
    "scorecards": []
   },
   {
-   "run_id": "docopt-20261121-140339-4bdbc4",
+   "run_id": "docopt-20261121-203816-4c7e95",
    "target": "pypi:docopt",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "docopt-20261121-140339-4bdbc4",
+    "run_id": "docopt-20261121-203816-4c7e95",
     "target": "pypi:docopt",
     "status": "declined",
     "verdict": "SAFE_TO_FORK",
@@ -478,12 +542,12 @@
    ]
   },
   {
-   "run_id": "docopt-20261121-140339-74eaf6",
+   "run_id": "docopt-20261121-203816-6cd9e2",
    "target": "pypi:docopt",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "docopt-20261121-140339-74eaf6",
+    "run_id": "docopt-20261121-203816-6cd9e2",
     "target": "pypi:docopt",
     "status": "safe-to-fork",
     "verdict": "SAFE_TO_FORK",
@@ -493,7 +557,7 @@
      "candidate/b": 0.5,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/docopt-20261121-140339-74eaf6/pr/PULL_REQUEST.md",
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/docopt-20261121-203816-6cd9e2/pr/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -814,12 +878,12 @@
    ]
   },
   {
-   "run_id": "request-20261121-140340-60644b",
+   "run_id": "request-20261121-203816-d9ef69",
    "target": "npm:request",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "request-20261121-140340-60644b",
+    "run_id": "request-20261121-203816-d9ef69",
     "target": "npm:request",
     "status": "safe-to-fork",
     "verdict": "SAFE_TO_FORK",
@@ -829,7 +893,7 @@
      "candidate/b": 0.75,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/request-20261121-140340-60644b/pr/PULL_REQUEST.md",
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/request-20261121-203816-d9ef69/pr/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -1163,12 +1227,12 @@
    ]
   },
   {
-   "run_id": "mathbox-20261121-140341-768d28",
+   "run_id": "mathbox-20261121-203820-f92f89",
    "target": "pypi:mathbox",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "mathbox-20261121-140341-768d28",
+    "run_id": "mathbox-20261121-203820-f92f89",
     "target": "pypi:mathbox",
     "status": "safe-to-fork",
     "verdict": "SAFE_TO_FORK",
@@ -1178,7 +1242,7 @@
      "candidate/b": 1.0,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-20261121-140341-768d28/pr/PULL_REQUEST.md",
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-20261121-203820-f92f89/pr/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -1394,12 +1458,12 @@
    ]
   },
   {
-   "run_id": "mathbox-cli-20261121-140342-a00911",
+   "run_id": "mathbox-cli-20261121-203820-93d82c",
    "target": "pypi:mathbox-cli",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "mathbox-cli-20261121-140342-a00911",
+    "run_id": "mathbox-cli-20261121-203820-93d82c",
     "target": "pypi:mathbox-cli",
     "status": "safe-to-fork",
     "verdict": "SAFE_TO_FORK",
@@ -1409,7 +1473,7 @@
      "candidate/b": 0.0625,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-cli-20261121-140342-a00911/pr/PULL_REQUEST.md",
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-cli-20261121-203820-93d82c/pr/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -1856,5 +1920,72 @@
     }
    ]
   }
- ]
+ ],
+ "watch": {
+  "swept_at": "2026-11-21T20:38:20+00:00",
+  "findings": [
+   {
+    "name": "fastify",
+    "ecosystem": "npm",
+    "state": "alive",
+    "staged_run": null,
+    "blast_radius": 0,
+    "note": "alive \u2014 nothing to do"
+   },
+   {
+    "name": "node-sass",
+    "ecosystem": "npm",
+    "state": "still-dead",
+    "staged_run": null,
+    "blast_radius": 0,
+    "note": "already dead at the last sweep"
+   },
+   {
+    "name": "nose",
+    "ecosystem": "pypi",
+    "state": "still-dead",
+    "staged_run": null,
+    "blast_radius": 0,
+    "note": "already dead at the last sweep"
+   },
+   {
+    "name": "docopt",
+    "ecosystem": "pypi",
+    "state": "still-dead",
+    "staged_run": null,
+    "blast_radius": 0,
+    "note": "already dead at the last sweep"
+   },
+   {
+    "name": "mathbox-cli",
+    "ecosystem": "pypi",
+    "state": "still-dead",
+    "staged_run": null,
+    "blast_radius": 0,
+    "note": "already dead at the last sweep"
+   }
+  ],
+  "watchlist": [
+   {
+    "name": "fastify",
+    "ecosystem": "npm"
+   },
+   {
+    "name": "node-sass",
+    "ecosystem": "npm"
+   },
+   {
+    "name": "nose",
+    "ecosystem": "pypi"
+   },
+   {
+    "name": "docopt",
+    "ecosystem": "pypi"
+   },
+   {
+    "name": "mathbox-cli",
+    "ecosystem": "pypi"
+   }
+  ]
+ }
 }

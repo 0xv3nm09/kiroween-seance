@@ -15,7 +15,7 @@ from seance.api import create_app
 
 CONSOLE = Path(__file__).resolve().parents[1] / "console"
 PAGES = ["index.html", "console.html", "use-cases.html", "logs.html", "stack.html",
-         "graveyard.html", "explorer.html"]
+         "graveyard.html", "explorer.html", "mausoleum.html", "security.html", "fleet.html"]
 
 
 def test_all_five_pages_exist_and_share_the_stylesheet():
@@ -143,3 +143,24 @@ def test_seed_carries_the_graph_stack():
     parent = [r for r in json.loads((CONSOLE / "seed.json").read_text())["runs"]
               if r["result"]["target"] == "pypi:mathbox-cli"][0]
     assert parent["result"]["status"] == "safe-to-fork"
+
+
+def test_window_two_pages_and_seed_depth():
+    for page, anchor in (("mausoleum.html", 'id="wall"'),
+                         ("security.html", 'id="board"'),
+                         ("fleet.html", 'id="board"')):
+        text = (CONSOLE / page).read_text()
+        assert anchor in text and "drawer.js?v=2" in text
+    seed = json.loads((CONSOLE / "seed.json").read_text())
+    # watch sweep embedded (real FR-12 output) — the fleet view's data
+    states = [f["state"] for f in seed["watch"]["findings"]]
+    assert "alive" in states and "still-dead" in states
+    # catalog rows rich enough for the security board
+    request_row = [c for c in seed["catalog"] if c["name"] == "request"][0]
+    assert "CVE-2023-28155" in request_row["cve_ids"]
+    assert request_row["summary"]
+
+
+def test_uc14_audit_export_wired():
+    text = (CONSOLE / "logs.html").read_text()
+    assert "buildAudit" in text and "data-audit" in text

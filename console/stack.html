@@ -21,6 +21,9 @@
       <a class="tab" style="border-left-color:transparent" href="console.html">live console</a>
       <a class="tab" style="border-left-color:transparent" href="graveyard.html">graveyard grid</a>
       <a class="tab" style="border-left-color:transparent" href="explorer.html">proof explorer</a>
+      <a class="tab" style="border-left-color:transparent" href="mausoleum.html">mausoleum</a>
+      <a class="tab" style="border-left-color:transparent" href="security.html">security board</a>
+      <a class="tab" style="border-left-color:transparent" href="fleet.html">fleet watch</a>
 
       <a class="tab" style="border-left-color:transparent" href="use-cases.html">use cases</a>
       <a class="tab" style="border-left-color:transparent" href="logs.html">proof &amp; logs</a>
@@ -33,7 +36,7 @@
   </aside>
   <div class="main">
     <div class="wrap content">
-      <div class="sitenav mono"><a href="index.html">home</a><span>·</span><a href="console.html">live console</a><span>·</span><a href="graveyard.html">graveyard grid</a><span>·</span><a href="explorer.html">proof explorer</a><span>·</span><a href="use-cases.html">use cases</a><span>·</span><a href="logs.html">proof &amp; logs</a><span>·</span><b>stack</b><span id="api-badge" class="api-badge">…</span></div>
+      <div class="sitenav mono"><a href="index.html">home</a><span>·</span><a href="console.html">live console</a><span>·</span><a href="graveyard.html">graveyard grid</a><span>·</span><a href="explorer.html">proof explorer</a><span>·</span><a href="mausoleum.html">mausoleum</a><span>·</span><a href="security.html">security board</a><span>·</span><a href="fleet.html">fleet watch</a><span>·</span><a href="use-cases.html">use cases</a><span>·</span><a href="logs.html">proof &amp; logs</a><span>·</span><b>stack</b><span id="api-badge" class="api-badge">…</span></div>
 
       <div class="band">
         <p class="over">stack &amp; architecture</p>
@@ -80,6 +83,21 @@
         </div>
       </div>
 
+      <div class="card" style="margin-top:16px">
+        <h3 class="sub">Roadmap — shown, not yet built <span class="tag">the honest slide</span></h3>
+        <div class="scroll">
+          <table class="frmap">
+            <thead><tr><th>Surface</th><th>What it adds</th><th>Why SHOWN</th></tr></thead>
+            <tbody>
+              <tr><td>UC-10 · deep / transitive stacks</td><td>bottom-up revival on stacks deeper than the proven 2-node demo</td><td>the engine already does it (FR-09); deeper corpses need vendoring, not new machinery</td></tr>
+              <tr><td>UC-15 · the Mausoleum as a public registry</td><td>every proven revival published with its proof badge — a network-effect record</td><td>seeded with real runs <a class="mono" style="color:var(--cyan)" href="mausoleum.html">here</a>; the network is the roadmap</td></tr>
+              <tr><td>Live model-backed seats</td><td>the Surgeon becomes LLM-backed behind the same Seat protocol</td><td>demo mode is scripted by design (zero credits, reproducible); the protocol is the seam</td></tr>
+              <tr><td>gVisor / VM sandboxing</td><td>kernel-level isolation on the production backend</td><td>DockerSandbox is built (network-none, caps); VM validation is ops, not engine</td></tr>
+              <tr><td>Live OSV / registry signals</td><td>real-time dead-ness + CVE lookups</td><td>OsvClient exists behind SignalProvider; fixtures cover the offline contract</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
       <div class="card" style="margin-top:16px">
         <h3 class="sub">Requirements → executable proof <span class="tag">all fourteen</span></h3>
         <div class="scroll">

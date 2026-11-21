@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Séance — fleet watch</title>
+<link rel="stylesheet" href="tokens.css?v=2">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <div class="row">
+        <span class="sigil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="1.5"><path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8zm0 8v6m-7-7h2m10 0h2" stroke-linecap="round"/></svg></span>
+        <h1>SÉANCE</h1>
+      </div>
+      <p>proof, not a promise</p>
+    </div>
+    <nav class="mono" style="display:flex;flex-direction:column;gap:3px;padding:14px 0;flex:1">
+      <a class="tab" style="border-left-color:transparent" href="index.html">home</a>
+      <a class="tab" style="border-left-color:transparent" href="console.html">live console</a>
+      <a class="tab" style="border-left-color:transparent" href="graveyard.html">graveyard grid</a>
+      <a class="tab" style="border-left-color:transparent" href="explorer.html">proof explorer</a>
+      <a class="tab" style="border-left-color:transparent" href="mausoleum.html">mausoleum</a>
+      <a class="tab" style="border-left-color:transparent" href="security.html">security board</a>
+      <b style="color:var(--witch);padding:8px 12px">fleet watch</b>
+      <a class="tab" style="border-left-color:transparent" href="use-cases.html">use cases</a>
+      <a class="tab" style="border-left-color:transparent" href="logs.html">proof & logs</a>
+      <a class="tab" style="border-left-color:transparent" href="stack.html">stack</a>
+    </nav>
+    <div class="foot">
+      <span class="status-pill"><span class="dot"></span>ENGINE COMPLETE · 112 TESTS</span>
+      <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>MIT · Python 3.12 + Node 26</p>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="wrap content">
+      <div class="sitenav mono"><a href="index.html">home</a><span>·</span><a href="console.html">live console</a><span>·</span><a href="graveyard.html">graveyard grid</a><span>·</span><a href="explorer.html">proof explorer</a><span>·</span><a href="mausoleum.html">mausoleum</a><span>·</span><a href="security.html">security board</a><span>·</span><b>fleet watch</b><span>·</span><a href="use-cases.html">use cases</a><span>·</span><a href="logs.html">proof & logs</a><span>·</span><a href="stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
+      <div class="band">
+        <p class="over">fleet / watchlist</p>
+        <h2>The lockfile view — resurrection as prevention</h2>
+        <p class="lead">The standing watch sweeps your dependency list (in production: your lockfiles) and catches the <b>alive→dead transition</b> — staging the revival before the next CVE lands. This sweep was performed by the real watch (FR-12, T-12).</p>
+      </div>
+      <div class="grid-tools">
+        <span class="mono" id="swept" style="font-size:.62rem;color:var(--faint)"></span>
+        <span class="spacer"></span>
+        <button class="btn ghost" id="csv">export CSV</button>
+      </div>
+      <div class="scroll">
+        <table id="board">
+          <thead><tr><th>package</th><th>eco</th><th>state</th><th>blast radius</th><th>staged run</th><th>note</th><th>⤢</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="haunt mono" style="margin-top:12px">⚑ newly-dead = the transition the watch exists for: alive at the last sweep, dead now. still-dead rows are the already-known corpses; alive rows are the control.</p>
+    </div>
+  </div>
+</div>
+<script src="drawer.js?v=2"></script>
+<script src="page.js?v=2"></script>
+<script>
+(function(){
+  "use strict";
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function fmt(n){ if(n>=1e6) return (n/1e6).toFixed(1)+"M"; if(n>=1e3) return (n/1e3).toFixed(n>=1e5?0:1)+"k"; return String(n); }
+  var sweep = null;
+
+  function statePill(s) {
+    if (s === "newly-dead") return '<span class="vpill susp">⚑ newly-dead — staged</span>';
+    if (s === "alive") return '<span class="vpill safe">✓ alive</span>';
+    return '<span class="vpill incon">· still-dead</span>';
+  }
+
+  function render() {
+    document.getElementById("swept").textContent = "swept " + sweep.swept_at + " · staged runs wait in runs/";
+    document.getElementById("rows").innerHTML = sweep.findings.map(function (f, i) {
+      return '<tr class="traceable" data-i="' + i + '"><td class="mono">' + esc(f.name) + '<span class="trace-glyph">⤢</span></td>' +
+        '<td class="mono" style="font-size:.66rem">' + esc(f.ecosystem) + '</td><td>' + statePill(f.state) + '</td>' +
+        '<td class="mono tnum">' + fmt(f.blast_radius) + '</td>' +
+        '<td class="mono" style="font-size:.62rem">' + esc(f.staged_run || "—") + '</td>' +
+        '<td style="font-size:.76rem;color:var(--muted)">' + esc(f.note) + '</td><td></td></tr>';
+    }).join("");
+    [].slice.call(document.querySelectorAll("#rows tr")).forEach(function (tr) {
+      tr.addEventListener("click", function () {
+        var f = sweep.findings[+tr.getAttribute("data-i")];
+        window.SeanceTrace.open({
+          title: f.name + " — watch record",
+          kicker: "fleet · standing watch (FR-12)",
+          evidenceId: "fleet:" + f.ecosystem + ":" + f.name,
+          sections: [
+            { heading: "Watch finding", json: f },
+            { heading: "Staging", body: f.staged_run
+              ? "A staged run ticket was written: <span class='mono'>" + esc(f.staged_run) + "</span> — the crew picks it up to run the full séance."
+              : f.state === "alive"
+                ? "Alive — nothing to do. The watch keeps watching."
+                : "Already dead at a previous sweep — staging happens only on the alive→dead transition (T-12 proves the negative)." }
+          ],
+          raw: f
+        });
+      });
+    });
+  }
+
+  document.getElementById("csv").addEventListener("click", function () {
+    var head = "package,ecosystem,state,blast_radius,staged_run,note";
+    var body = sweep.findings.map(function (f) {
+      return [f.name, f.ecosystem, f.state, f.blast_radius, f.staged_run || "", '"' + f.note.replace(/"/g, "'") + '"'].join(",");
+    }).join("\n");
+    var blob = new Blob([head + "\n" + body], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "seance-fleet-watch.csv";
+    a.click();
+  });
+
+  fetch("seed.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (seed) {
+    sweep = seed.watch;
+    render();
+  }).catch(function () {
+    document.getElementById("rows").innerHTML = '<tr><td colspan="7">no snapshot data available</td></tr>';
+  });
+})();
+</script>
+</body>
+</html>

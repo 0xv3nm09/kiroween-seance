@@ -87,9 +87,14 @@ class FixtureProvider:
                     "blast_radius": signals.blast_radius,
                     "dependents": signals.dependents,
                     "open_cves": signals.open_cves,
+                    "cve_ids": list(data.get("cve_ids", [])),
                     "months_dead": signals.months_dead,
                     "last_release": signals.last_release,
+                    "summary": data.get("summary", ""),
+                    "deprecation_notice": data.get("deprecation_notice"),
+                    "alive": signals.alive,
                     "mal": bool(signals.mal_advisories),
+                    "mal_advisories": list(data.get("mal_advisories", [])),
                     "vendored": (Path(__file__).resolve().parents[3] / "fixtures" / "packages" / data["name"]).exists(),
                 }
             )

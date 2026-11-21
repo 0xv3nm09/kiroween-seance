@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Séance — the Mausoleum</title>
+<link rel="stylesheet" href="tokens.css?v=2">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <div class="row">
+        <span class="sigil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="1.5"><path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8zm0 8v6m-7-7h2m10 0h2" stroke-linecap="round"/></svg></span>
+        <h1>SÉANCE</h1>
+      </div>
+      <p>proof, not a promise</p>
+    </div>
+    <nav class="mono" style="display:flex;flex-direction:column;gap:3px;padding:14px 0;flex:1">
+      <a class="tab" style="border-left-color:transparent" href="index.html">home</a>
+      <a class="tab" style="border-left-color:transparent" href="console.html">live console</a>
+      <a class="tab" style="border-left-color:transparent" href="graveyard.html">graveyard grid</a>
+      <a class="tab" style="border-left-color:transparent" href="explorer.html">proof explorer</a>
+      <b style="color:var(--witch);padding:8px 12px">mausoleum</b>
+      <a class="tab" style="border-left-color:transparent" href="security.html">security board</a>
+      <a class="tab" style="border-left-color:transparent" href="fleet.html">fleet watch</a>
+      <a class="tab" style="border-left-color:transparent" href="use-cases.html">use cases</a>
+      <a class="tab" style="border-left-color:transparent" href="logs.html">proof & logs</a>
+      <a class="tab" style="border-left-color:transparent" href="stack.html">stack</a>
+    </nav>
+    <div class="foot">
+      <span class="status-pill"><span class="dot"></span>ENGINE COMPLETE · 112 TESTS</span>
+      <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>MIT · Python 3.12 + Node 26</p>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="wrap content">
+      <div class="sitenav mono"><a href="index.html">home</a><span>·</span><a href="console.html">live console</a><span>·</span><a href="graveyard.html">graveyard grid</a><span>·</span><a href="explorer.html">proof explorer</a><span>·</span><b>mausoleum</b><span>·</span><a href="security.html">security board</a><span>·</span><a href="fleet.html">fleet watch</a><span>·</span><a href="use-cases.html">use cases</a><span>·</span><a href="logs.html">proof & logs</a><span>·</span><a href="stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
+      <div class="band">
+        <p class="over">the mausoleum</p>
+        <h2>The wall of proven revivals</h2>
+        <p class="lead">Every card is a real revival with its receipt: the survivor, the identical-%, what closed. Click a card for its full evidence — scorecards, containment, the hash-chained ledger. (UC-15 vision: a public registry the ecosystem builds on — seeded here with real runs.)</p>
+      </div>
+      <div class="ucs" id="wall"></div>
+    </div>
+  </div>
+</div>
+<script src="drawer.js?v=2"></script>
+<script src="page.js?v=2"></script>
+<script>
+(function(){
+  "use strict";
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function grade(p){ return p >= 0.999 ? "A+" : p >= 0.99 ? "A" : p >= 0.98 ? "A−" : p >= 0.9 ? "B" : "C"; }
+  function load(seed){
+    var wall = document.getElementById("wall");
+    var proven = seed.runs.filter(function(r){ return r.result.status === "safe-to-fork" && r.result.survivor; });
+    wall.innerHTML = proven.map(function(run){
+      var c = run.scorecards.filter(function(x){ return x.candidate === run.result.survivor; })[0] || {};
+      var cves = c.cve_closed === true ? "CVE closed by proof" : (c.cve_closed === false ? "CVE open" : "no CVE class");
+      return '<article class="uc" data-run="' + run.run_id + '" style="cursor:pointer">' +
+        '<div class="hd"><span class="ix">' + esc(run.result.target) + '</span><h3>' + esc(run.result.survivor) + '</h3></div>' +
+        '<p>grade <span class="mono" style="color:var(--witch)">' + grade(c.identical_pct) + '</span> · ' +
+        Math.round(c.identical_pct*1000)/10 + '% identical over ' + c.examples + ' inputs · api_diff ' + c.api_diff + ' · ' + cves + '</p>' +
+        '<p class="moat"><b>receipt:</b> containment ' + esc(c.containment) + ' · ledger sha256-chained · <span class="trace-glyph">⤢ trace</span></p></article>';
+    }).join("");
+    [].slice.call(wall.querySelectorAll(".uc")).forEach(function(card){
+      card.addEventListener("click", function(){
+        var run = seed.runs.filter(function(r){ return r.run_id === card.getAttribute("data-run"); })[0];
+        window.SeanceTrace.open({
+          title: "evidence — " + run.result.target,
+          kicker: "mausoleum · proven revival",
+          evidenceId: "mausoleum:" + run.run_id,
+          sections: [
+            { heading: "Run result", json: run.result },
+            { heading: "Scorecards (measured)", json: run.scorecards }
+          ],
+          raw: run
+        });
+      });
+    });
+  }
+  fetch("/api/catalog").then(function(r){ return r.ok ? r.json() : Promise.reject(0); })
+    .then(function(){ return fetch("seed.json?t=" + Date.now()); }).then(function(r){ return r.json(); }).then(load)
+    .catch(function(){ fetch("seed.json?t=" + Date.now()).then(function(r){ return r.json(); }).then(load); });
+})();
+</script>
+</body>
+</html>

@@ -249,7 +249,7 @@ def create_app(runs_root: Path | None = None) -> FastAPI:
         return (CONSOLE_DIR / "index.html").read_text()
 
     _PAGES = {"console.html", "use-cases.html", "logs.html", "stack.html",
-              "graveyard.html", "explorer.html"}
+              "graveyard.html", "explorer.html", "mausoleum.html", "security.html", "fleet.html"}
     _ASSETS = {"tokens.css", "app.js", "page.js", "drawer.js", "seed.json"}
 
     @app.get("/{name}")
