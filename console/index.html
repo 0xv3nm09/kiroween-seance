@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Séance — proof-carrying resurrection for dead open-source libraries</title>
-<link rel="stylesheet" href="tokens.css?v=8">
+<link rel="stylesheet" href="tokens.css?v=9">
 </head>
 <body>
 <div class="shell">
@@ -45,16 +45,60 @@
         <p class="lead">Famous libraries die; millions of projects keep importing them. A crew of three agent seats mines the <b>old version</b> for behaviour, builds three candidate revivals in isolated sandboxes, replays a deterministic property-based corpus against every candidate — and a pure rule table picks the survivor: <span class="mono" style="font-size:.8rem;color:var(--witch)">suite=PASS ∧ identical ≥ 0.98 ∧ api_diff = 0</span>. No human picks the winner. No model picks the winner. The gate does.</p>
       </div>
 
+      <div class="tagchips" aria-label="achieved capabilities">
+        <span class="tagchip">✔ 14/14 requirements proven</span>
+        <span class="tagchip">✔ 114/114 tests green</span>
+        <span class="tagchip">✔ 44/44 runtime checks</span>
+        <span class="tagchip">✔ 2 ecosystems — PyPI + npm</span>
+        <span class="tagchip">✔ fully offline · zero credits</span>
+        <span class="tagchip">✔ 0 vulns in our dependencies (OSV-scanned)</span>
+        <span class="tagchip">✔ deterministic replay — same corpus every run</span>
+        <span class="tagchip">✔ tamper-evident provenance (sha256)</span>
+      </div>
+
       <div class="proofstrip">
-        <div class="p"><p class="k">Proven targets</p><p class="v">4</p><p class="s neu">real vendored corpses</p></div>
+        <div class="p"><p class="k">Proven targets</p><p class="v">6</p><p class="s neu">real séances captured — incl. a 2-node stack</p></div>
         <div class="p"><p class="k">Deterministic corpus</p><p class="v">48+</p><p class="s neu">identical on every machine</p></div>
-        <div class="p"><p class="k">Eval scenarios</p><p class="v">E-01…E-09</p><p class="s neu">all green · 114 tests</p></div>
+        <div class="p"><p class="k">Eval scenarios</p><p class="v">E-01…E-09</p><p class="s neu">all green · 114 tests · 44/44 runtime checks</p></div>
+      </div>
+
+      <div class="card" style="margin:18px 0 0">
+        <h3 class="sub">What was achieved — measured, not claimed <span class="tag">every number from a real run</span></h3>
+        <table style="min-width:0;margin-top:10px">
+          <thead><tr><th>achievement</th><th>measured result</th><th>the value</th></tr></thead>
+          <tbody>
+            <tr><td><b>docopt resurrected</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">dead 149 mo · 9.6k dependents</span></td>
+                <td class="mono" style="font-size:.72rem">survivor 100.0% identical · 0 API diff · ledger verified</td>
+                <td style="color:var(--muted)">a 2014 corpse runs clean on Python 3.12 — <b style="color:var(--fg)">with proof, not a promise</b></td></tr>
+            <tr><td><b>sneaky regression caught</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">docopt · 1-char repr "fix"</span></td>
+                <td class="mono" style="font-size:.72rem">killed at 68.8% identical — below the 0.98 gate</td>
+                <td style="color:var(--muted)"><b style="color:var(--fg)">sneaky regressions cannot ship</b> — PBT sees output, review sees "still parses"</td></tr>
+            <tr><td><b>runtime jump proven</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">request@2.88.2 · 220k dependents · Node 26</span></td>
+                <td class="mono" style="font-size:.72rem">era shim retired (4 call sites) · survivor 100.0% identical</td>
+                <td style="color:var(--muted)">the most-depended-on corpse in npm runs modern — <b style="color:var(--fg)">verified, not hoped</b></td></tr>
+            <tr><td><b>URLSearchParams regression caught</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">request · "platform primitive" swap</span></td>
+                <td class="mono" style="font-size:.72rem">killed at 50.0% — array params flatten a[0]=x → a=x</td>
+                <td style="color:var(--muted)">"harmless modernization" is exactly what breaks real servers</td></tr>
+            <tr><td><b>CVE exorcised with proof</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">mathbox · eval sandbox escape</span></td>
+                <td class="mono" style="font-size:.72rem">vulnerable path closed · clean surface byte-identical · 0 API diff</td>
+                <td style="color:var(--muted)"><b style="color:var(--fg)">CVE closure is proven, not asserted</b> — a 100%-identical patch is refused if the payload still works</td></tr>
+            <tr><td><b>booby-trapped corpse refused</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">evil-leftpad · MAL advisory</span></td>
+                <td class="mono" style="font-size:.72rem">5 findings · refused pre-execution · sandbox log EMPTY</td>
+                <td style="color:var(--muted)"><b style="color:var(--fg)">supply-chain traps die on the slab</b> — never on your machine</td></tr>
+            <tr><td><b>whole stack revived bottom-up</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">mathbox-stack · 2 nodes</span></td>
+                <td class="mono" style="font-size:.72rem">child proven before parent · CVE fix inherited into the parent PR</td>
+                <td style="color:var(--muted)">tools dead because their <b style="color:var(--fg)">deps died come back together</b></td></tr>
+            <tr><td><b>watch stages revivals</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">alive→dead transition detected</span></td>
+                <td class="mono" style="font-size:.72rem">transition-only staging · outage-tolerant · tickets on disk</td>
+                <td style="color:var(--muted)"><b style="color:var(--fg)">prevention, not reaction</b> — staged before the next CVE lands</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="home-grid">
         <div>
           <div class="card">
-            <h3 class="sub">Three beats you can reproduce <span class="tag">commands included</span></h3>
+            <h3 class="sub">Reproduce the achievements yourself <span class="tag">commands included</span></h3>
             <div class="beat"><p class="t">BEAT 1 · THE COLD OPEN — some corpses are booby-trapped</p>
               <p><span class="mono" style="font-size:.72rem;color:var(--cyan)">uv run seance revive evil-leftpad</span><br>
               The exhume screen refuses the corpse on MAL advisory + canary + egress findings — <b style="color:var(--fg)">before any execution</b>. The run's sandbox execution log stays empty.</p></div>
@@ -83,6 +127,14 @@ uv run seance serve <span class="c"># → live console</span></div>
         </div>
       </div>
 
+      <div class="card" style="margin:18px 0 0;border-color:var(--witch-dim);background:linear-gradient(135deg,var(--witch-bg),transparent 70%)">
+        <h3 class="sub" style="color:var(--witch)">The value, in one line each</h3>
+        <p style="margin:6px 0 0;font-size:.9rem"><b>Risk</b> — the gate is a pure rule table: a candidate that changed behaviour <i>cannot</i> pass, whatever the model or a human claims.</p>
+        <p style="margin:6px 0 0;font-size:.9rem"><b>Security</b> — corpses are screened before execution and CVE closure is proven by differential testing; refusal is cheap, trust is earned.</p>
+        <p style="margin:6px 0 0;font-size:.9rem"><b>Audit</b> — every decision sits on a tamper-evident chain that ships inside the evidence PR; compliance reads it, not a chat log.</p>
+        <p style="margin:6px 0 0;font-size:.9rem"><b>Scale</b> — one engine, every surface: single libs, stacks, fleets of lockfiles, both major ecosystems.</p>
+      </div>
+
       <div class="uc-head" style="margin-top:26px">
         <h2 class="vault"><span class="n">03</span> Who this is for <span style="font-size:.6em;color:var(--faint);font-family:'JetBrains Mono',monospace;font-weight:400">— one engine, six windows on the dead-dependency lifecycle</span></h2>
       </div>
@@ -98,6 +150,6 @@ uv run seance serve <span class="c"># → live console</span></div>
     </div>
   </div>
 </div>
-<script src="page.js?v=8"></script>
+<script src="page.js?v=9"></script>
 </body>
 </html>

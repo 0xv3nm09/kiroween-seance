@@ -361,3 +361,12 @@ tbody tr.traceable:hover{background:rgba(91,140,255,.06)}
 .rail nav a.tab{transition:color .15s, background .15s, border-color .15s}
 .rail nav a.tab:hover{border-left-color:var(--azure-dim);color:var(--fg);
   background:linear-gradient(90deg,var(--azure-bg),transparent 82%)}
+
+/* ── achievement tag chips (what was achieved, at a glance) ── */
+.tagchips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.tagchip{font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.04em;
+  color:var(--witch);border:1px solid var(--witch-dim);border-radius:999px;
+  padding:5px 12px;background:var(--witch-bg)}
+.tagchip:nth-child(4n+2){color:var(--azure);border-color:var(--azure-dim);background:var(--azure-bg)}
+.tagchip:nth-child(4n+3){color:var(--gold);border-color:#4a3f22;background:rgba(232,196,104,.08)}
+#grid tbody td b{color:var(--fg)}
