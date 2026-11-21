@@ -324,3 +324,27 @@ table.frmap td:first-child{white-space:nowrap}
 tbody tr.traceable{cursor:pointer}
 tbody tr.traceable:hover{background:rgba(91,140,255,.06)}
 .trace-glyph{font-family:"JetBrains Mono",monospace;font-size:.56rem;color:var(--azure);margin-left:6px}
+
+/* ── link system: one consistent treatment, no stray UA underlines ── */
+.rail nav a.tab{text-decoration:none}          /* rail anchors are buttons, not documents */
+.sitenav a{text-decoration:none;position:relative}
+.sitenav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;
+  background:var(--azure);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.sitenav a:hover::after{transform:scaleX(1)}
+.sitenav a:focus-visible{outline:2px solid var(--azure);outline-offset:3px;border-radius:4px}
+.sitenav b{color:var(--witch)}
+
+/* content links (leads, cards, notes): azure, quiet, dotted underline on hover only.
+   Scoped to prose containers — nav links and grid controls opt out. */
+.lead a,.sub-note a,.uc p a,.trace-section p a,.moat a,.beat p a,.haunt a,
+.proofstrip .p a,.consent p a,.stat .s a{color:var(--azure);text-decoration:none;
+  border-bottom:1px dotted rgba(91,140,255,.45);transition:color .15s, border-color .15s}
+.lead a:hover,.sub-note a:hover,.uc p a:hover,.trace-section p a:hover,.moat a:hover,
+.beat p a:hover,.haunt a:hover,.proofstrip .p a:hover,.consent p a:hover,.stat .s a:hover{
+  color:var(--cyan);border-bottom-color:var(--cyan)}
+.lead a:focus-visible,.sub-note a:focus-visible,.uc p a:focus-visible{outline:2px solid var(--azure);outline-offset:2px;border-radius:3px}
+
+/* rail polish: hover glow + active state reads as a pressed tab */
+.rail nav a.tab{transition:color .15s, background .15s, border-color .15s}
+.rail nav a.tab:hover{border-left-color:var(--azure-dim);color:var(--fg);
+  background:linear-gradient(90deg,var(--azure-bg),transparent 82%)}
