@@ -1,0 +1,7 @@
+{
+  "candidate": "candidate/c",
+  "branch": "candidate/c-modernize-freeze-api",
+  "strategy": "modernize+freeze-api",
+  "claim": "Revival proper: fixes the four invalid escape sequences (SyntaxWarning on py3.12+, SyntaxError under future -W=error pythons), adds pyproject.toml, freezes public API and observable behaviour byte-for-byte.",
+  "intended_fixes": []
+}

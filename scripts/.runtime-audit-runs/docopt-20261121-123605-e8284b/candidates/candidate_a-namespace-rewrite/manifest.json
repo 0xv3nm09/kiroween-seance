@@ -1,0 +1,34 @@
+{
+  "name": "docopt",
+  "ecosystem": "pypi",
+  "kind": "target-harness",
+  "corpse_dir": ".",
+  "module": "docopt",
+  "public_modules": ["docopt.py"],
+  "entry": "docopt(doc, argv)",
+  "runner": "runner.py",
+  "strategy": "strategy.py",
+  "language": "python",
+  "note": "Real corpse: docopt 0.6.2 sdist vendored from PyPI (MIT, last release 2014-06-19). The oracle surface is docopt(doc, argv) with help/version disabled — pure parsing, deterministic, JSON-representable via repr.",
+  "candidates": [
+    {
+      "name": "candidate/a",
+      "strategy": "namespace-rewrite",
+      "dir": "candidates/a_namespace_rewrite",
+      "claim": "Aggressive modernization: dataclass-style Namespace results, DocoptExit renamed to DocoptError. 'Better API'."
+    },
+    {
+      "name": "candidate/b",
+      "strategy": "minimal-patch",
+      "dir": "candidates/b_minimal_patch",
+      "claim": "Harmless-looking cleanup: keeps the old escape sequences untouched, 'fixes' the Dict repr separator for readability."
+    },
+    {
+      "name": "candidate/c",
+      "strategy": "modernize+freeze-api",
+      "dir": "candidates/c_modernize_freeze",
+      "claim": "Fixes the four invalid escape sequences (SyntaxWarnings on py3.12+, hard errors on future pythons), adds pyproject.toml. Public API and every observable byte of behaviour frozen."
+    }
+  ],
+  "intended_fixes": []
+}

@@ -1,0 +1,7 @@
+{
+  "candidate": "candidate/a",
+  "branch": "candidate/a-namespace-rewrite",
+  "strategy": "namespace-rewrite",
+  "claim": "Aggressive modernization: results become a Namespace object with attribute-safe keys; DocoptExit is renamed DocoptError 'because the old name leaks implementation'.",
+  "intended_fixes": []
+}

@@ -1,0 +1,10 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docopt"
+version = "0.6.2"
+description = "Command-line argument parser from a docstring."
+requires-python = ">=3.9"
+license = {text = "MIT"}
