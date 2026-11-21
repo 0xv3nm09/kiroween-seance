@@ -20,7 +20,7 @@ PAGES = ["index.html", "console.html", "use-cases.html", "logs.html", "stack.htm
 def test_all_five_pages_exist_and_share_the_stylesheet():
     for page in PAGES:
         text = (CONSOLE / page).read_text()
-        assert 'static/tokens.css' in text, f"{page} must link the shared stylesheet (relative)"
+        assert 'tokens.css' in text, f"{page} must link the shared stylesheet (bare relative)"
         assert "kiroween 2026" in text.lower() or "séance" in text.lower()
     assert (CONSOLE / "tokens.css").exists()
     assert (CONSOLE / "app.js").exists()
@@ -44,7 +44,7 @@ def test_links_are_relative_for_subfolder_hosting():
 
 def test_live_console_carries_health_check_and_refusal_surface():
     text = (CONSOLE / "console.html").read_text()
-    assert 'src="static/page.js"' in text  # the health-check badge driver
+    assert 'src="page.js"' in text  # the health-check badge driver
     assert "mapnode" in text  # clickable dependency map
     assert "FR-09 is built" in text  # no stale roadmap claim
 
@@ -53,7 +53,7 @@ def test_live_console_page_keeps_its_wiring():
     text = (CONSOLE / "console.html").read_text()
     for anchor in ("b-revive", "b-approve", "b-decline", "feed", "consent"):
         assert f'id="{anchor}"' in text
-    assert 'static/app.js' in text
+    assert 'src="app.js"' in text
 
 
 def test_logs_embedded_snapshots_are_real_and_verified():
@@ -80,7 +80,7 @@ def test_pages_served_by_the_api(tmp_path):
     client = TestClient(create_app(runs_root=tmp_path / "runs"))
     for page in ("", "console.html", "use-cases.html", "logs.html", "stack.html"):
         assert client.get(f"/{page}").status_code == 200
-    assert client.get("/tokens.css").status_code == 404  # assets live under /static
+    assert client.get("/tokens.css").status_code == 200  # bare relative: Pages-safe
 
 
 def test_engine_live_badge_endpoint_backs_the_pages(tmp_path):
@@ -89,3 +89,28 @@ def test_engine_live_badge_endpoint_backs_the_pages(tmp_path):
     client = TestClient(create_app(runs_root=tmp_path / "runs"))
     rows = client.get("/api/catalog").json()
     assert isinstance(rows, list) and rows
+
+
+def test_seed_snapshot_exists_and_is_real():
+    """The static fallback (GitHub Pages / cold-start judges): the Console's
+    seed.json must exist, parse, and carry REAL captured runs — the cold-open
+    refusal, a declined consent, and two revivals — so the interactive page
+    tells the whole story with the engine absent."""
+    seed = json.loads((CONSOLE / "data" / "seed.json").read_text())
+    assert len(seed["catalog"]) == 11
+    statuses = [r["result"]["status"] for r in seed["runs"]]
+    assert "refused" in statuses and "declined" in statuses
+    assert statuses.count("safe-to-fork") == 2
+    for run in seed["runs"]:
+        assert set(run) >= {"run_id", "target", "result", "scorecards"}
+        if run["result"]["status"] == "refused":
+            assert "never executed" in run["result"]["note"]
+            assert run["result"]["verdict"] == "SUSPICIOUS"
+        if run["result"]["survivor"]:
+            assert run["result"]["survivor"] == "candidate/c"
+
+
+def test_console_html_has_static_banner():
+    text = (CONSOLE / "console.html").read_text()
+    assert 'id="offline-banner"' in text
+    assert 'src="page.js"' in text  # drives the badge + banner

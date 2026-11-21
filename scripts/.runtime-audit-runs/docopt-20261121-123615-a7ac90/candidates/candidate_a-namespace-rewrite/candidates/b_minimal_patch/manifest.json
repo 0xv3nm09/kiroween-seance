@@ -1,7 +1,0 @@
-{
-  "candidate": "candidate/b",
-  "branch": "candidate/b-minimal-patch",
-  "strategy": "minimal-patch",
-  "claim": "Minimal change: adds pyproject.toml and 'fixes' the Dict repr separator for readability. Touches nothing else, 'so nothing can break'.",
-  "intended_fixes": []
-}

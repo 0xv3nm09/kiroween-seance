@@ -46,8 +46,10 @@ def test_page_routes_serve_and_404_cleanly(client):
         assert client.get(f"/{page}").status_code == 200
     assert client.get("/not-a-page.html").status_code == 404
     assert client.get("/api/nope").status_code == 404
-    assert client.get("/static/tokens.css").status_code == 200
-    assert client.get("/static/page.js").status_code == 200
+    assert client.get("/static/tokens.css").status_code == 200  # compat mount
+    assert client.get("/tokens.css").status_code == 200  # bare relative for Pages
+    assert client.get("/page.js").status_code == 200
+    assert client.get("/app.js").status_code == 200
 
 
 def test_cold_open_over_http_without_ecosystem(client):

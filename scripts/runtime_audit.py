@@ -31,7 +31,7 @@ CONSOLE = REPO / "console"
 PAGES = ["index.html", "console.html", "use-cases.html", "logs.html", "stack.html"]
 
 sys.path.insert(0, str(REPO / "src"))
-from seance.api import CONSENT, create_app  # noqa: E402
+from seance.api import create_app  # noqa: E402
 
 REPORT: list[str] = []
 RESULTS: list[tuple[str, bool]] = []
@@ -89,9 +89,9 @@ def main() -> int:
         ok = r.status_code == 200 and anchors in text
         call(f"GET {route}", ok, f"{r.status_code}, anchor `{anchors}` present")
         # every local asset the page references must serve 200
-        assets = sorted(set(re.findall(r'(?:src|href)="((?:static/)?[^"/:]+?\.(?:css|js))"', text)))
+        assets = sorted(set(re.findall(r'(?:src|href)="([^"/:]+?\.(?:css|js))"', text)))
         for asset in assets:
-            ar = client.get(f"/static/{asset.split('/')[-1]}" if asset.startswith("static/") else f"/{asset}")
+            ar = client.get(f"/{asset}")
             call(f"  asset {asset}", ar.status_code == 200, f"{ar.status_code}")
         # no root-absolute page/asset links (subfolder hosting)
         absolute = [m for m in re.findall(r'(?:href|src)="(/[^"]*)"', text)
@@ -211,7 +211,7 @@ def main() -> int:
     # ------------------------------------------------------------ report end
     failed = [name for name, ok in RESULTS if not ok]
     passed = len(RESULTS) - len(failed)
-    REPORT.append(f"\n## Verdict\n")
+    REPORT.append("\n## Verdict\n")
     REPORT.append(
         f"**{passed}/{len(RESULTS)} checks passed**"
         + (f" — failures: {failed}" if failed else " — no runtime errors, no silent failures, "
@@ -273,6 +273,6 @@ def _node_check(path: Path) -> int:
 if __name__ == "__main__":
     with redirect_stdout(io.StringIO()), redirect_stderr(server_stderr):
         rc = main()
-    if tracebacks := [l for l in server_stderr.getvalue().splitlines() if "Traceback" in l]:
+    if tracebacks := [ln for ln in server_stderr.getvalue().splitlines() if "Traceback" in ln]:
         print("SERVER STDERR TRACEBACKS:", tracebacks)
     sys.exit(rc)

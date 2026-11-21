@@ -109,7 +109,7 @@ Built: intake & refusal (FR-01/02), exhumation screen (FR-14), oracle capture (F
 (FR-07), runtime-jump revival on a JS target (FR-08), bottom-up graph revival
 (FR-09), consent + provenance (FR-10/11), standing watch (FR-12), offline demo mode
 (FR-13), Console (S-01…S-07). All fourteen requirements have executable proof;
-105 tests cover the E-01…E-09 eval scenarios, the API layer, the sandbox contract, and the CLI surface.
+107 tests cover the E-01…E-09 eval scenarios, the API layer, the sandbox contract, the CLI surface, and the runtime audit.
 Remaining: live model-backed seats behind the existing `Seat` protocol (demo mode
 is scripted by design — zero model credits).
 

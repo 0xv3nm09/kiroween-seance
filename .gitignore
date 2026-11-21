@@ -18,6 +18,8 @@ Thumbs.db
 
 # local artifacts (never ship)
 /.seance-src.tgz
+scripts/.runtime-audit-runs/
+scripts/.seed-runs/
 
 # local-only material (never public): strategy docs, reviews, reminders
 /local/

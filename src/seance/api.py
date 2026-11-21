@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -248,12 +248,18 @@ def create_app(runs_root: Path | None = None) -> FastAPI:
     def index() -> HTMLResponse:
         return (CONSOLE_DIR / "index.html").read_text()
 
-    @app.get("/{page}", response_class=HTMLResponse)
-    def page(page: str) -> HTMLResponse:
-        allowed = {"console.html", "use-cases.html", "logs.html", "stack.html"}
-        if page not in allowed or not (CONSOLE_DIR / page).exists():
-            raise HTTPException(404, "no such page")
-        return (CONSOLE_DIR / page).read_text()
+    _PAGES = {"console.html", "use-cases.html", "logs.html", "stack.html"}
+    _ASSETS = {"tokens.css", "app.js", "page.js"}
+
+    @app.get("/{name}")
+    def root_file(name: str) -> FileResponse:
+        # pages + the three console assets, at bare relative names so the same
+        # pages serve from FastAPI root, GitHub Pages root, or any subfolder
+        if name in _PAGES:
+            return FileResponse(CONSOLE_DIR / name, media_type="text/html")
+        if name in _ASSETS:
+            return FileResponse(CONSOLE_DIR / name)
+        raise HTTPException(404, "no such page")
 
     app.mount("/static", StaticFiles(directory=CONSOLE_DIR), name="static")
     app.mount(

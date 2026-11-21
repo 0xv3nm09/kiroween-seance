@@ -5,6 +5,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var currentRun = null;
   var runs = [];
+  var staticMode = false;  // no live engine → seeded snapshots (real captured runs)
 
   /* ---------- tabs (arrow-key nav per design system) ---------- */
   var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
@@ -109,6 +110,10 @@
   });
 
   function startRun(name, eco, examples) {
+    if (staticMode) {
+      feedLine("console", "this page is a static snapshot — start a live séance locally: uv run seance serve", "error-line");
+      return;
+    }
     feedLine("control-plane", "opening a séance for " + eco + ":" + name + " …", "state");
     fetch("/api/revive", {
       method: "POST",
@@ -154,7 +159,7 @@
   $("b-approve").addEventListener("click", function () { answerConsent(true); });
   $("b-decline").addEventListener("click", function () { answerConsent(false); });
   function answerConsent(approved) {
-    if (!currentRun) return;
+    if (!currentRun || staticMode) return;
     fetch("/api/runs/" + currentRun + "/consent", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -173,6 +178,7 @@
 
   /* ---------- SSE ---------- */
   function listen() {
+    if (staticMode) return;  // no engine → no stream; snapshots are on the page
     var es = new EventSource("/api/events");
     es.onmessage = function (e) {
       var ev = JSON.parse(e.data);
@@ -196,6 +202,11 @@
   /* ---------- runs + autopsy ---------- */
   function pollOnce() {
     if (!currentRun) return;
+    if (staticMode) {
+      var snap = runs.filter(function (r) { return r.run_id === currentRun; })[0];
+      if (snap) renderAutopsy(snap);
+      return;
+    }
     fetch("/api/runs/" + currentRun).then(function (r) { return r.json(); })
       .catch(function () { feedLine("console", "lost contact with the engine — results unavailable", "error-line"); })
       .then(function (snap) {
@@ -205,28 +216,93 @@
       });
   }
   function refreshRuns() {
+    if (staticMode) { renderRunsFrom(runs); return; }  // seeded snapshots, no engine
     fetch("/api/runs").then(function (r) { return r.json(); }).then(function (list) {
-      runs = list;
+      renderRunsFrom(list);
       renderStats(window.__catalog || [], runs);
-      $("runlist").innerHTML = runs.length
-        ? runs.map(function (r) {
-            var status = r.result ? r.result.status : r.state;
-            return '<button class="runchip" data-run="' + r.run_id + '" aria-pressed="' +
-              (r.run_id === currentRun) + '">' + r.run_id + " · " + status + "</button>";
-          }).join("")
-        : '<span class="mono" style="font-size:.7rem;color:var(--faint)">no séances yet</span>';
-      [].slice.call(document.querySelectorAll(".runchip")).forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          currentRun = chip.getAttribute("data-run");
-          pollOnce();
-          refreshRuns();
-        });
+    }).catch(function () { renderRunsFrom(runs); });
+  }
+  function renderRunsFrom(list) {
+    if (!Array.isArray(list)) return;
+    runs = list;
+    $("runlist").innerHTML = list.length
+      ? list.map(function (r) {
+          var status = r.result ? r.result.status : r.state;
+          return '<button class="runchip" data-run="' + r.run_id + '" aria-pressed="' +
+            (r.run_id === currentRun) + '">' + r.run_id + " · " + status + "</button>";
+        }).join("")
+      : '<span class="mono" style="font-size:.7rem;color:var(--faint)">no séances yet</span>';
+    [].slice.call(document.querySelectorAll(".runchip")).forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        currentRun = chip.getAttribute("data-run");
+        pollOnce();
+        if (!staticMode) refreshRuns();
       });
-      var snap = runs.filter(function (r) { return r.run_id === currentRun; })[0];
-      if (snap) renderAutopsy(snap);
     });
+    var snap = list.filter(function (r) { return r.run_id === currentRun; })[0];
+    if (snap) renderAutopsy(snap);
   }
 
+  /* ---------- consent (FR-10) ---------- */
+  $("b-approve").addEventListener("click", function () { answerConsent(true); });
+  $("b-decline").addEventListener("click", function () { answerConsent(false); });
+  function answerConsent(approved) {
+    if (!currentRun || staticMode) return;
+    fetch("/api/runs/" + currentRun + "/consent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ approved: approved }),
+    });
+    $("consent").classList.remove("on");
+  }
+  function showConsent(snapshot) {
+    var sc = snapshot.result && snapshot.result.scorecards
+      ? snapshot.result : null;
+    $("consent").classList.add("on");
+    $("consent-msg").textContent =
+      "Survivor found. Approving opens the evidence PR on the fork; declining ships nothing. " +
+      "The verdict is already computed by the gate — your consent is about the external write (FR-10).";
+  }
+
+  /* ---------- SSE ---------- */
+  function listen() {
+    if (staticMode) return;  // no engine → no stream; snapshots are on the page
+    var es = new EventSource("/api/events");
+    es.onmessage = function (e) {
+      var ev = JSON.parse(e.data);
+      if (currentRun && ev.run_id !== currentRun) return;
+      feedLine(ev.seat, ev.message, ev.kind === "crew.state" ? "state" : "");
+      if (ev.kind === "gate.survivor" || (ev.kind === "crew.state" && ev.data && ev.data.state === "Consent")) {
+        pollOnce();
+      }
+      if (ev.kind === "crew.state" && ev.data &&
+          (ev.data.state === "Done" || ev.data.state === "Shelve")) {
+        pollOnce(); refreshRuns();
+      }
+      if (ev.kind === "crew.state" && ev.data &&
+          (ev.data.state === "Refuse" || ev.data.state === "Reject" || ev.data.state === "Unavailable")) {
+        pollOnce(); refreshRuns();
+      }
+    };
+    es.onerror = function () { /* EventSource auto-reconnects */ };
+  }
+
+  /* ---------- runs + autopsy ---------- */
+  function pollOnce() {
+    if (!currentRun) return;
+    if (staticMode) {
+      var snap = runs.filter(function (r) { return r.run_id === currentRun; })[0];
+      if (snap) renderAutopsy(snap);
+      return;
+    }
+    fetch("/api/runs/" + currentRun).then(function (r) { return r.json(); })
+      .catch(function () { feedLine("console", "lost contact with the engine — results unavailable", "error-line"); })
+      .then(function (snap) {
+        if (!snap) return;
+        if (snap.consent_pending) showConsent(snap);
+        renderAutopsy(snap);
+      });
+  }
   function renderAutopsy(snap) {
     if (!snap || !snap.result) { return; }
     var result = snap.result;
@@ -307,12 +383,32 @@
   });
 
   /* ---------- boot ---------- */
-  fetch("/api/catalog").then(function (r) { return r.json(); }).then(function (catalog) {
+  function bootLive(catalog) {
     window.__catalog = catalog;
     renderStats(catalog, []);
     renderGraves(catalog);
     refreshRuns();
-  });
-  listen();
-  setInterval(refreshRuns, 4000);
+    listen();
+    setInterval(refreshRuns, 4000);
+  }
+  function bootStatic() {
+    staticMode = true;
+    fetch("data/seed.json").then(function (r) { return r.json(); }).then(function (seed) {
+      window.__catalog = seed.catalog;
+      runs = seed.runs;
+      renderStats(seed.catalog, seed.runs);
+      renderGraves(seed.catalog);
+      var current = seed.runs[seed.runs.length - 1];  // the runtime-jump revival
+      currentRun = current.run_id;
+      feedLine("console", "static snapshot — captured real runs below; open a live séance with: uv run seance serve", "");
+      renderAutopsy(current);
+      refreshRuns();
+    }).catch(function (err) {
+      feedLine("console", "no engine and no seed data: " + err.message, "error-line");
+    });
+  }
+  fetch("/api/catalog").then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(bootLive).catch(bootStatic);
 })();

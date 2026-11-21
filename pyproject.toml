@@ -44,7 +44,7 @@ target-version = "py312"
 src = ["src", "tests"]
 # fixtures/ holds vendored corpses (byte-authentic sdists) + their harnesses —
 # never lint or "fix" third-party dead code; its deprecations are the evidence.
-extend-exclude = ["fixtures"]
+extend-exclude = ["fixtures", "scripts/.runtime-audit-runs", "scripts/.seed-runs"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B"]

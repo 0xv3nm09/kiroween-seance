@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Séance — Live Console</title>
-<link rel="stylesheet" href="static/tokens.css">
+<link rel="stylesheet" href="tokens.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 </head>
@@ -75,6 +75,7 @@
         <section role="tabpanel" id="p-seance" aria-labelledby="t-seance" hidden>
           <p class="lead" style="margin-bottom:16px">A Kiro Crew of three seats runs the ritual. Each candidate is built and tested in its <b>own isolated sandbox</b> — and only a candidate that passes the proof survives. No human picks the winner. No model picks the winner. The gate does.</p>
           <div class="card">
+            <div class="offline-banner" id="offline-banner">Static snapshot — captured real runs are shown below and on <a href="logs.html" style="color:var(--cyan)">proof &amp; logs</a>. To run a live séance: <span class="mono">uv run seance serve</span>, then reload.</div>
             <div class="formrow">
               <input id="f-name" placeholder="package (e.g. docopt)" aria-label="package name" style="min-width:180px">
               <select id="f-eco" aria-label="ecosystem"><option value="">auto · graveyard</option><option value="pypi">pypi</option><option value="npm">npm</option></select>
@@ -166,7 +167,7 @@
   <span><b>LEDGER</b> sha256-chained</span>
 </div>
 
-<script src="static/page.js"></script>
-<script src="static/app.js"></script>
+<script src="page.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
