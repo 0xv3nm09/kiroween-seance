@@ -45,7 +45,7 @@ def test_links_are_relative_for_subfolder_hosting():
 
 def test_live_console_carries_health_check_and_refusal_surface():
     text = (CONSOLE / "console.html").read_text()
-    assert 'src="page.js?v=4"' in text  # the health-check badge driver
+    assert 'src="page.js?v=8"' in text  # the health-check badge driver
     assert "mapnode" in text  # clickable dependency map
     assert "FR-09 is built" in text  # no stale roadmap claim
 
@@ -54,7 +54,7 @@ def test_live_console_page_keeps_its_wiring():
     text = (CONSOLE / "console.html").read_text()
     for anchor in ("b-revive", "b-approve", "b-decline", "feed", "consent"):
         assert f'id="{anchor}"' in text
-    assert 'src="app.js?v=4"' in text
+    assert 'src="app.js?v=8"' in text
 
 
 def test_logs_embedded_snapshots_are_real_and_verified():
@@ -114,14 +114,14 @@ def test_seed_snapshot_exists_and_is_real():
 def test_console_html_has_static_banner():
     text = (CONSOLE / "console.html").read_text()
     assert 'id="offline-banner"' in text
-    assert 'src="page.js?v=4"' in text  # drives the badge + banner
+    assert 'src="page.js?v=8"' in text  # drives the badge + banner
 
 
 def test_trace_drawer_component_present():
     text = (CONSOLE / "drawer.js").read_text()
     assert "SeanceTrace" in text and "trace=" in text  # deep-linking
     for page in ("graveyard.html", "explorer.html", "use-cases.html"):
-        assert "drawer.js?v=4" in (CONSOLE / page).read_text()
+        assert "drawer.js?v=8" in (CONSOLE / page).read_text()
 
 
 def test_seed_has_proof_explorer_depth():
@@ -150,7 +150,7 @@ def test_window_two_pages_and_seed_depth():
                          ("security.html", 'id="board"'),
                          ("fleet.html", 'id="board"')):
         text = (CONSOLE / page).read_text()
-        assert anchor in text and "drawer.js?v=4" in text
+        assert anchor in text and "drawer.js?v=8" in text
     seed = json.loads((CONSOLE / "seed.json").read_text())
     # watch sweep embedded (real FR-12 output) — the fleet view's data
     states = [f["state"] for f in seed["watch"]["findings"]]
