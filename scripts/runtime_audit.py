@@ -81,7 +81,7 @@ def main() -> int:
         r = client.get(route)
         text = r.text
         anchors = {
-            "index.html": "Three beats you can reproduce",
+            "index.html": "Verified Achievements",
             "console.html": 'id="b-revive"',
             "use-cases.html": "UC-8",
             "logs.html": 'id="run-data"',

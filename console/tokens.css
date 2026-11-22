@@ -370,3 +370,251 @@ tbody tr.traceable:hover{background:rgba(91,140,255,.06)}
 .tagchip:nth-child(4n+2){color:var(--azure);border-color:var(--azure-dim);background:var(--azure-bg)}
 .tagchip:nth-child(4n+3){color:var(--gold);border-color:#4a3f22;background:rgba(232,196,104,.08)}
 #grid tbody td b{color:var(--fg)}
+
+/* ── grouped sidebar (the only site nav on desktop) ── */
+.rail nav.navcat-grouped{gap:2px;padding:12px 0}
+.navcat{font-family:"JetBrains Mono",monospace;font-size:.55rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--faint);margin:12px 0 6px;padding:0 12px}
+.rail nav a.tab{padding:11px 14px;border-left:3px solid transparent;border-radius:0 8px 8px 0}
+.rail nav a.tab.active{border-left:3px solid var(--witch);color:var(--witch);
+  background:linear-gradient(90deg,var(--witch-bg),transparent 85%);font-weight:600}
+.rail nav a.tab.active:focus-visible{outline:2px solid var(--azure);outline-offset:-2px}
+
+/* achievements table readability */
+table.achv td{font-size:.84rem;padding:11px 13px;color:#c4cdd6}
+table.achv td b{color:var(--fg)}
+table.achv td .mono{font-size:.72rem;color:var(--fg)}
+table.achv tbody tr:hover{background:rgba(91,140,255,.05)}
+
+/* pill tags align right of the title line, off the text */
+h3.sub .tag{margin-left:auto}
+h3.sub .tag + .tag{margin-left:6px}
+@media(max-width:760px){h3.sub .tag{margin-left:0}}
+
+/* persona cards: concise bullet lists */
+.plist{margin:0;padding-left:16px;font-size:.84rem;color:var(--muted)}
+.plist li{margin:3px 0}
+
+/* ── landing redesign guide additions (master template) ── */
+/* ── Modernized Navigation & Section Additions ── */
+.rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px 0;
+  flex: 1;
+}
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-group-title {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--faint);
+  padding: 4px 10px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Cinzel", serif;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding: 8px 10px;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  position: relative;
+}
+.nav-indicator {
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+.nav-item:hover {
+  color: var(--fg);
+  background: var(--azure-bg);
+}
+.nav-item:hover .nav-indicator {
+  background: var(--azure-dim);
+}
+.nav-item.active {
+  color: var(--witch);
+  background: var(--witch-bg);
+  font-weight: 600;
+}
+.nav-item.active .nav-indicator {
+  background: var(--witch);
+  box-shadow: 0 0 8px var(--witch);
+}
+
+/* ── Top Context Header (replaces raw sitenav link strip) ── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  margin: 14px 0 18px;
+  background: rgba(13, 18, 27, 0.7);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+}
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+.crumb-root { color: var(--faint); }
+.crumb-sep { color: var(--line-2); }
+.crumb-current { color: var(--witch); font-weight: 500; }
+
+/* ── Gate Formula Callout ── */
+.gate-callout {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 18px 0 6px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, rgba(110, 231, 160, 0.06), transparent 80%);
+  border: 1px solid var(--witch-dim);
+  border-radius: 8px;
+}
+.gate-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--witch);
+}
+.gate-rule {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.88rem;
+  color: var(--fg);
+  letter-spacing: 0.04em;
+}
+.gate-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+/* ── Section Structure & Numbering ── */
+.section-card {
+  margin-top: 22px !important;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.title-with-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--witch);
+  background: var(--witch-bg);
+  border: 1px solid var(--witch-dim);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.item-meta {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  color: var(--faint);
+  margin-top: 2px;
+}
+.accent-text { color: var(--witch); font-size: 0.74rem; }
+.warn-text { color: var(--ember); font-size: 0.74rem; }
+.danger-text { color: var(--blood); font-size: 0.74rem; }
+.desc-text { color: var(--muted); font-size: 0.82rem; }
+
+/* ── Principles Grid ── */
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+.principle-item {
+  background: rgba(10, 14, 22, 0.4);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+.principle-item strong {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 0.95rem;
+  color: var(--witch);
+  margin-bottom: 4px;
+}
+.principle-item p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ── Steps / Beats ── */
+.beat-title {
+  font-family: "Cinzel", serif;
+  font-size: 0.9rem;
+  color: var(--fg);
+  margin: 0 0 4px;
+}
+.code-inline {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: var(--cyan);
+  background: rgba(95, 208, 224, 0.08);
+  border: 1px solid rgba(95, 208, 224, 0.2);
+  border-radius: 4px;
+  padding: 4px 8px;
+  display: inline-block;
+  margin: 4px 0;
+}
+.beat-desc {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.footer-note {
+  text-align: center;
+  padding: 24px 0 12px;
+  font-size: 0.64rem;
+  color: var(--faint);
+}
+
+
+/* section header heading size (guide template h2.sub inside section-header) */
+.section-header h2.sub{font-size:1.2rem;margin:0}
+
+/* ── console surface tabs (moved from the rail into the page) ── */
+.console-tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:8px 0 16px}
+.console-tabs .tab{font-family:"Cinzel",serif;font-size:.9rem;letter-spacing:.03em;background:none;border:0;
+  color:var(--muted);padding:11px 15px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.console-tabs .tab:hover{color:var(--fg)}
+.console-tabs .tab[aria-selected="true"]{color:var(--witch);border-bottom-color:var(--witch)}
+.console-tabs .tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}
+.console-tabs .tab .mono{font-size:.64rem;color:var(--faint);margin-left:7px}

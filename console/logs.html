@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Séance — proof &amp; logs</title>
-<link rel="stylesheet" href="tokens.css?v=9">
+<link rel="stylesheet" href="tokens.css?v=10">
 </head>
 <body>
 <div class="shell">
@@ -16,27 +16,76 @@
       </div>
       <p>proof, not a promise</p>
     </div>
-    <nav class="mono" style="display:flex;flex-direction:column;gap:3px;padding:14px 0;flex:1">
-      <a class="tab" style="border-left-color:transparent" href="index.html">home</a>
-      <a class="tab" style="border-left-color:transparent" href="console.html">live console</a>
-      <a class="tab" style="border-left-color:transparent" href="graveyard.html">graveyard grid</a>
-      <a class="tab" style="border-left-color:transparent" href="explorer.html">proof explorer</a>
-      <a class="tab" style="border-left-color:transparent" href="mausoleum.html">mausoleum</a>
-      <a class="tab" style="border-left-color:transparent" href="security.html">security board</a>
-      <a class="tab" style="border-left-color:transparent" href="fleet.html">fleet watch</a>
-
-      <a class="tab" style="border-left-color:transparent" href="use-cases.html">use cases</a>
-      <b style="color:var(--witch);padding:8px 12px">proof &amp; logs</b>
-      <a class="tab" style="border-left-color:transparent" href="stack.html">stack</a>
+        <nav class="rail-nav">
+      <div class="nav-group">
+        <span class="nav-group-title">Core</span>
+        <a class="nav-item" href="index.html">
+          <span class="nav-indicator"></span>
+          <span>Home</span>
+        </a>
+        <a class="nav-item" href="console.html">
+          <span class="nav-indicator"></span>
+          <span>Live Console</span>
+        </a>
+        <a class="nav-item" href="explorer.html">
+          <span class="nav-indicator"></span>
+          <span>Proof Explorer</span>
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-title">Fleet & Defense</span>
+        <a class="nav-item" href="graveyard.html">
+          <span class="nav-indicator"></span>
+          <span>Graveyard Grid</span>
+        </a>
+        <a class="nav-item" href="security.html">
+          <span class="nav-indicator"></span>
+          <span>Security Board</span>
+        </a>
+        <a class="nav-item" href="fleet.html">
+          <span class="nav-indicator"></span>
+          <span>Fleet Watch</span>
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-title">Evidence & Spec</span>
+        <a class="nav-item" href="mausoleum.html">
+          <span class="nav-indicator"></span>
+          <span>Mausoleum</span>
+        </a>
+        <a class="nav-item active" href="logs.html" aria-current="page">
+          <span class="nav-indicator"></span>
+          <span>Proof & Logs</span>
+        </a>
+        <a class="nav-item" href="use-cases.html">
+          <span class="nav-indicator"></span>
+          <span>Use Cases</span>
+        </a>
+        <a class="nav-item" href="stack.html">
+          <span class="nav-indicator"></span>
+          <span>Stack</span>
+        </a>
+      </div>
     </nav>
     <div class="foot">
+      <span id="api-badge" class="api-badge">…</span>
       <span class="status-pill"><span class="dot"></span>ENGINE COMPLETE · 114 TESTS</span>
       <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>MIT · Python 3.12 + Node 26</p>
     </div>
   </aside>
   <div class="main">
     <div class="wrap content">
-      <div class="sitenav mono"><a href="index.html">home</a><span>·</span><a href="console.html">live console</a><span>·</span><a href="graveyard.html">graveyard grid</a><span>·</span><a href="explorer.html">proof explorer</a><span>·</span><a href="mausoleum.html">mausoleum</a><span>·</span><a href="security.html">security board</a><span>·</span><a href="fleet.html">fleet watch</a><span>·</span><a href="use-cases.html">use cases</a><span>·</span><b>proof &amp; logs</b><span>·</span><a href="stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
+
+      <header class="top-bar">
+        <div class="breadcrumbs">
+          <span class="crumb-root">Séance</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Proof & Logs</span>
+        </div>
+        <div class="top-actions">
+          <span id="api-badge" class="api-badge">checking engine…</span>
+        </div>
+      </header>
 
       <div class="band">
         <p class="over">proof &amp; logs</p>
@@ -290,7 +339,7 @@
   ]
  }
 }</script>
-<script src="page.js?v=9"></script>
+<script src="page.js?v=10"></script>
 <script>
 (function(){
   "use strict";

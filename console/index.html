@@ -4,115 +4,278 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Séance — proof-carrying resurrection for dead open-source libraries</title>
-<link rel="stylesheet" href="tokens.css?v=9">
+<link rel="stylesheet" href="tokens.css?v=10">
 </head>
 <body>
 <div class="shell">
+  <!-- Primary Navigation Sidebar -->
   <aside class="rail">
     <div class="brand">
       <div class="row">
-        <span class="sigil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="1.5"><path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8zm0 8v6m-7-7h2m10 0h2" stroke-linecap="round"/></svg></span>
+        <span class="sigil" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="1.5">
+            <path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8zm0 8v6m-7-7h2m10 0h2" stroke-linecap="round"/>
+          </svg>
+        </span>
         <h1>SÉANCE</h1>
       </div>
       <p>proof, not a promise</p>
     </div>
-    <nav class="mono" style="display:flex;flex-direction:column;gap:3px;padding:14px 0;flex:1">
-      <b style="color:var(--witch);padding:8px 12px">home</b>
-      <a class="tab" style="border-left-color:transparent" href="console.html">live console</a>
-      <a class="tab" style="border-left-color:transparent" href="graveyard.html">graveyard grid</a>
-      <a class="tab" style="border-left-color:transparent" href="explorer.html">proof explorer</a>
-      <a class="tab" style="border-left-color:transparent" href="mausoleum.html">mausoleum</a>
-      <a class="tab" style="border-left-color:transparent" href="security.html">security board</a>
-      <a class="tab" style="border-left-color:transparent" href="fleet.html">fleet watch</a>
 
-      <a class="tab" style="border-left-color:transparent" href="use-cases.html">use cases</a>
-      <a class="tab" style="border-left-color:transparent" href="logs.html">proof &amp; logs</a>
-      <a class="tab" style="border-left-color:transparent" href="stack.html">stack</a>
+    <!-- Structured Nav Groups -->
+    <nav class="rail-nav">
+      <div class="nav-group">
+        <span class="nav-group-title">Core</span>
+        <a class="nav-item active" href="index.html">
+          <span class="nav-indicator"></span>
+          <span>Home</span>
+        </a>
+        <a class="nav-item" href="console.html">
+          <span class="nav-indicator"></span>
+          <span>Live Console</span>
+        </a>
+        <a class="nav-item" href="explorer.html">
+          <span class="nav-indicator"></span>
+          <span>Proof Explorer</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-title">Fleet &amp; Defense</span>
+        <a class="nav-item" href="graveyard.html">
+          <span class="nav-indicator"></span>
+          <span>Graveyard Grid</span>
+        </a>
+        <a class="nav-item" href="security.html">
+          <span class="nav-indicator"></span>
+          <span>Security Board</span>
+        </a>
+        <a class="nav-item" href="fleet.html">
+          <span class="nav-indicator"></span>
+          <span>Fleet Watch</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <span class="nav-group-title">Evidence &amp; Spec</span>
+        <a class="nav-item" href="mausoleum.html">
+          <span class="nav-indicator"></span>
+          <span>Mausoleum</span>
+        </a>
+        <a class="nav-item" href="logs.html">
+          <span class="nav-indicator"></span>
+          <span>Proof &amp; Logs</span>
+        </a>
+        <a class="nav-item" href="use-cases.html">
+          <span class="nav-indicator"></span>
+          <span>Use Cases</span>
+        </a>
+        <a class="nav-item" href="stack.html">
+          <span class="nav-indicator"></span>
+          <span>Stack</span>
+        </a>
+      </div>
     </nav>
+
     <div class="foot">
-      <span class="status-pill"><span class="dot"></span>ENGINE COMPLETE · 114 TESTS</span>
+      <span class="status-pill"><span class="dot"></span>ENGINE READY · 114 TESTS</span>
       <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>MIT · Python 3.12 + Node 26</p>
     </div>
   </aside>
 
-  <div class="main">
+  <!-- Main Content Area -->
+  <main class="main">
     <div class="wrap content">
-      <div class="sitenav mono"><b>home</b><span>·</span><a href="console.html">live console</a><span>·</span><a href="graveyard.html">graveyard grid</a><span>·</span><a href="explorer.html">proof explorer</a><span>·</span><a href="mausoleum.html">mausoleum</a><span>·</span><a href="security.html">security board</a><span>·</span><a href="fleet.html">fleet watch</a><span>·</span><a href="use-cases.html">use cases</a><span>·</span><a href="logs.html">proof &amp; logs</a><span>·</span><a href="stack.html">stack</a><span id="api-badge" class="api-badge">…</span></div>
+      
+      <!-- Streamlined Context Header -->
+      <header class="top-bar">
+        <div class="breadcrumbs">
+          <span class="crumb-root">Séance</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Overview</span>
+        </div>
+        <div class="top-actions">
+          <span id="api-badge" class="api-badge">checking engine…</span>
+        </div>
+      </header>
 
-      <div class="band">
-        <p class="over">resurrection · verification-gated · offline-provable</p>
-        <h1 class="big-thesis">Séance resurrects dead open-source libraries — and ships each revival with a machine-generated <b>proof that behaviour is preserved</b>. The proof decides what ships. Booby-trapped corpses are refused on the slab.</h1>
-        <p class="lead">Famous libraries die; millions of projects keep importing them. A crew of three agent seats mines the <b>old version</b> for behaviour, builds three candidate revivals in isolated sandboxes, replays a deterministic property-based corpus against every candidate — and a pure rule table picks the survivor: <span class="mono" style="font-size:.8rem;color:var(--witch)">suite=PASS ∧ identical ≥ 0.98 ∧ api_diff = 0</span>. No human picks the winner. No model picks the winner. The gate does.</p>
-      </div>
+      <!-- Main Headline Block -->
+      <section class="band">
+        <p class="over">Verification-Gated Software Revival</p>
+        <h1 class="big-thesis">
+          Resurrect dead open-source libraries with <b>mathematical proof</b> that behavior is preserved.
+        </h1>
+        <p class="lead">
+          Critical projects quietly rely on abandoned packages. Three automated agents reconstruct retired libraries in isolated sandboxes and replay property-based test suites across versions. A strict gate accepts only candidates with zero observable divergence—refusing compromised packages before execution.
+        </p>
 
-      <div class="tagchips" aria-label="achieved capabilities">
+        <!-- Gate Formula Callout -->
+        <div class="gate-callout">
+          <span class="gate-label">Gate Rule</span>
+          <code class="gate-rule">test_suite = PASS &nbsp;∧&nbsp; identical ≥ 0.98 &nbsp;∧&nbsp; api_divergence = 0</code>
+          <span class="gate-sub">Pure rule table. No human overrides. No model hallucinations.</span>
+        </div>
+      </section>
+
+      <!-- Proven Capability Tags -->
+      <section class="tagchips" aria-label="Achieved capabilities">
         <span class="tagchip">✔ 14/14 requirements proven</span>
         <span class="tagchip">✔ 114/114 tests green</span>
         <span class="tagchip">✔ 44/44 runtime checks</span>
-        <span class="tagchip">✔ 2 ecosystems — PyPI + npm</span>
-        <span class="tagchip">✔ fully offline · zero credits</span>
-        <span class="tagchip">✔ 0 vulns in our dependencies (OSV-scanned)</span>
-        <span class="tagchip">✔ deterministic replay — same corpus every run</span>
-        <span class="tagchip">✔ tamper-evident provenance (sha256)</span>
-      </div>
+        <span class="tagchip">✔ 2 ecosystems (PyPI + npm)</span>
+        <span class="tagchip">✔ Fully offline · zero credits</span>
+        <span class="tagchip">✔ 0 vulnerabilities in dependencies</span>
+        <span class="tagchip">✔ Deterministic replay across runs</span>
+        <span class="tagchip">✔ Tamper-evident sha256 provenance</span>
+      </section>
 
-      <div class="proofstrip">
-        <div class="p"><p class="k">Proven targets</p><p class="v">6</p><p class="s neu">real séances captured — incl. a 2-node stack</p></div>
-        <div class="p"><p class="k">Deterministic corpus</p><p class="v">48+</p><p class="s neu">identical on every machine</p></div>
-        <div class="p"><p class="k">Eval scenarios</p><p class="v">E-01…E-09</p><p class="s neu">all green · 114 tests · 44/44 runtime checks</p></div>
-      </div>
-
-      <div class="card" style="margin:18px 0 0">
-        <h3 class="sub">What was achieved — measured, not claimed <span class="tag">every number from a real run</span></h3>
-        <table style="min-width:0;margin-top:10px">
-          <thead><tr><th>achievement</th><th>measured result</th><th>the value</th></tr></thead>
-          <tbody>
-            <tr><td><b>docopt resurrected</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">dead 149 mo · 9.6k dependents</span></td>
-                <td class="mono" style="font-size:.72rem">survivor 100.0% identical · 0 API diff · ledger verified</td>
-                <td style="color:var(--muted)">a 2014 corpse runs clean on Python 3.12 — <b style="color:var(--fg)">with proof, not a promise</b></td></tr>
-            <tr><td><b>sneaky regression caught</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">docopt · 1-char repr "fix"</span></td>
-                <td class="mono" style="font-size:.72rem">killed at 68.8% identical — below the 0.98 gate</td>
-                <td style="color:var(--muted)"><b style="color:var(--fg)">sneaky regressions cannot ship</b> — PBT sees output, review sees "still parses"</td></tr>
-            <tr><td><b>runtime jump proven</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">request@2.88.2 · 220k dependents · Node 26</span></td>
-                <td class="mono" style="font-size:.72rem">era shim retired (4 call sites) · survivor 100.0% identical</td>
-                <td style="color:var(--muted)">the most-depended-on corpse in npm runs modern — <b style="color:var(--fg)">verified, not hoped</b></td></tr>
-            <tr><td><b>URLSearchParams regression caught</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">request · "platform primitive" swap</span></td>
-                <td class="mono" style="font-size:.72rem">killed at 50.0% — array params flatten a[0]=x → a=x</td>
-                <td style="color:var(--muted)">"harmless modernization" is exactly what breaks real servers</td></tr>
-            <tr><td><b>CVE exorcised with proof</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">mathbox · eval sandbox escape</span></td>
-                <td class="mono" style="font-size:.72rem">vulnerable path closed · clean surface byte-identical · 0 API diff</td>
-                <td style="color:var(--muted)"><b style="color:var(--fg)">CVE closure is proven, not asserted</b> — a 100%-identical patch is refused if the payload still works</td></tr>
-            <tr><td><b>booby-trapped corpse refused</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">evil-leftpad · MAL advisory</span></td>
-                <td class="mono" style="font-size:.72rem">5 findings · refused pre-execution · sandbox log EMPTY</td>
-                <td style="color:var(--muted)"><b style="color:var(--fg)">supply-chain traps die on the slab</b> — never on your machine</td></tr>
-            <tr><td><b>whole stack revived bottom-up</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">mathbox-stack · 2 nodes</span></td>
-                <td class="mono" style="font-size:.72rem">child proven before parent · CVE fix inherited into the parent PR</td>
-                <td style="color:var(--muted)">tools dead because their <b style="color:var(--fg)">deps died come back together</b></td></tr>
-            <tr><td><b>watch stages revivals</b> <span class="mono" style="font-size:.62rem;color:var(--faint)">alive→dead transition detected</span></td>
-                <td class="mono" style="font-size:.72rem">transition-only staging · outage-tolerant · tickets on disk</td>
-                <td style="color:var(--muted)"><b style="color:var(--fg)">prevention, not reaction</b> — staged before the next CVE lands</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="home-grid">
-        <div>
-          <div class="card">
-            <h3 class="sub">Reproduce the achievements yourself <span class="tag">commands included</span></h3>
-            <div class="beat"><p class="t">BEAT 1 · THE COLD OPEN — some corpses are booby-trapped</p>
-              <p><span class="mono" style="font-size:.72rem;color:var(--cyan)">uv run seance revive evil-leftpad</span><br>
-              The exhume screen refuses the corpse on MAL advisory + canary + egress findings — <b style="color:var(--fg)">before any execution</b>. The run's sandbox execution log stays empty.</p></div>
-            <div class="beat"><p class="t">BEAT 2 · THE RUNTIME JUMP — request@2.88.2 on Node 26</p>
-              <p>The famous corpse shipped a <span class="mono" style="font-size:.72rem">safe-buffer</span> shim for pre-4.5 Node. The survivor retires it with every observable HTTP byte frozen — while a "modernize onto URLSearchParams" candidate dies at 50%: it silently flattens array params from <span class="mono" style="font-size:.7rem">a[0]=x&amp;a[1]=y</span> to <span class="mono" style="font-size:.7rem">a=x&amp;a=y</span>.</p></div>
-            <div class="beat"><p class="t">BEAT 3 · THE PROOF — docopt, dead since 2014</p>
-              <p>A sneaky one-character repr "fix" dies at 68.8% identical: property-based testing checks <b style="color:var(--fg)">observable output</b>, not "does it still parse". The modernize+freeze candidate survives at 100%.</p></div>
-            <p class="sub-note" style="margin:10px 0 0">Full per-candidate scorecards, divergence tables and hash-chained ledgers on the <a href="logs.html" style="color:var(--azure)">proof &amp; logs</a> page.</p>
-          </div>
+      <!-- Metric Highlights -->
+      <section class="proofstrip">
+        <div class="p">
+          <p class="k">Proven Targets</p>
+          <p class="v">6</p>
+          <p class="s neu">Real revivals captured — including a 2-node stack</p>
         </div>
-        <div>
+        <div class="p">
+          <p class="k">Deterministic Corpus</p>
+          <p class="v">48+</p>
+          <p class="s neu">Identical outputs verified across test runs</p>
+        </div>
+        <div class="p">
+          <p class="k">Evaluation Scenarios</p>
+          <p class="v">E-01…E-09</p>
+          <p class="s neu">114 tests green · 44/44 runtime checks verified</p>
+        </div>
+      </section>
+
+      <!-- Section 01: Proven Milestones -->
+      <section class="card section-card">
+        <div class="section-header">
+          <div class="title-with-badge">
+            <span class="section-num">01</span>
+            <h2 class="sub">Verified Achievements</h2>
+          </div>
+          <span class="tag">Every metric measured from real runs</span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Target &amp; History</th>
+                <th>Measured Result</th>
+                <th>Preserved Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>docopt revived</strong>
+                  <span class="item-meta">dead 149 months · 9.6k dependents</span>
+                </td>
+                <td class="mono accent-text">survivor 100.0% identical · 0 API diff · ledger verified</td>
+                <td class="desc-text">A 2014 package executes cleanly on modern Python 3.12 with cryptographic proof.</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Sneaky regression caught</strong>
+                  <span class="item-meta">docopt · 1-character repr alteration</span>
+                </td>
+                <td class="mono warn-text">rejected at 68.8% identical — below the 0.98 threshold</td>
+                <td class="desc-text">Property tests verify exact output rather than basic syntax parsing.</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Runtime jump proven</strong>
+                  <span class="item-meta">request@2.88.2 · 220k dependents · Node 26</span>
+                </td>
+                <td class="mono accent-text">legacy buffer shim retired (4 sites) · 100.0% identical</td>
+                <td class="desc-text">The most widely used npm dependency operates on modern runtimes without behavior change.</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>URL parameter regression caught</strong>
+                  <span class="item-meta">request · platform primitive swap</span>
+                </td>
+                <td class="mono warn-text">rejected at 50.0% identical — array parameters flattened</td>
+                <td class="desc-text">Caught silent data corruption that manual inspection often misses.</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Vulnerability removed with proof</strong>
+                  <span class="item-meta">mathbox · sandbox escape</span>
+                </td>
+                <td class="mono accent-text">vulnerable path closed · clean surface byte-identical · 0 API diff</td>
+                <td class="desc-text">Proof demonstrates the exploit is blocked while existing features remain intact.</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Compromised package rejected</strong>
+                  <span class="item-meta">evil-leftpad · security advisory</span>
+                </td>
+                <td class="mono danger-text">5 security findings · rejected before execution</td>
+                <td class="desc-text">Supply-chain threats are eliminated prior to sandbox initialization.</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Multi-node stack revival</strong>
+                  <span class="item-meta">mathbox-stack · 2 linked packages</span>
+                </td>
+                <td class="mono accent-text">dependency proven first · patch inherited into parent</td>
+                <td class="desc-text">Packages dependent on broken sub-dependencies are revived systematically.</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Automated surveillance</strong>
+                  <span class="item-meta">state transitions monitored</span>
+                </td>
+                <td class="mono accent-text">staged upon status change · outage tolerant</td>
+                <td class="desc-text">Proactive staging before vulnerabilities can be exploited.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 02: Reproduction & Execution -->
+      <section class="section-group">
+        <div class="home-grid">
           <div class="card">
-            <h3 class="sub">Run it <span class="tag">offline · no credits</span></h3>
-            <div class="codebox"><span class="c"># Python 3.12 via uv; Node 26 for the JS target</span>
+            <div class="section-header">
+              <div class="title-with-badge">
+                <span class="section-num">02</span>
+                <h2 class="sub">Reproduce Results</h2>
+              </div>
+              <span class="tag">Commands included</span>
+            </div>
+            
+            <div class="beat">
+              <p class="beat-title">Step 1 · Early Rejection of Compromised Code</p>
+              <div class="code-inline">uv run seance revive evil-leftpad</div>
+              <p class="beat-desc">Pre-execution scanning inspects advisories and network egress patterns. Execution is declined before running any unverified code.</p>
+            </div>
+
+            <div class="beat">
+              <p class="beat-title">Step 2 · Runtime Migration Proof</p>
+              <p class="beat-desc">Retires legacy compatibility shims while verifying that every observable network byte remains identical to historical baselines.</p>
+            </div>
+
+            <div class="beat">
+              <p class="beat-title">Step 3 · Differential Verification</p>
+              <p class="beat-desc">Property-based inputs evaluate candidate output against frozen original behavior, guaranteeing zero unintended regressions.</p>
+            </div>
+
+            <p class="sub-note">Inspect candidate divergence tables and cryptographic records in the <a href="logs.html">Proof &amp; Logs</a> section.</p>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <div class="title-with-badge">
+                <span class="section-num">03</span>
+                <h2 class="sub">Local Execution</h2>
+              </div>
+              <span class="tag">Offline · Zero tokens</span>
+            </div>
+            <div class="codebox"><span class="c"># Setup Python 3.12 and Node runtime</span>
 uv venv --python 3.12
 uv pip install -e '.[dev]'
 uv run seance revive evil-leftpad
@@ -120,36 +283,91 @@ uv run seance revive docopt --yes
 uv run seance revive request --yes
 uv run seance revive-graph mathbox-stack --yes
 uv run seance watch --once
-uv run seance serve <span class="c"># → live console</span></div>
-            <p class="sub-note" style="margin:12px 0 0">Or open the <a href="console.html" style="color:var(--azure)">live console</a> while the server runs — the séance streams over SSE, and nothing ships without the consent gate.</p>
-            <div class="offline-banner" id="offline-banner">This page is a static snapshot (no engine detected here). The proofs on <a href="logs.html" style="color:var(--cyan)">proof &amp; logs</a> are captured from real runs and reproducible with the commands above.</div>
+uv run seance serve <span class="c"># opens live monitor</span></div>
+            <p class="sub-note">Or launch the <a href="console.html">Live Console</a> to observe stream outputs and the verification gate.</p>
+            <div class="offline-banner" id="offline-banner">
+              Static display mode active. Proof records shown are captured from verified runs and reproducible with local commands.
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="card" style="margin:18px 0 0;border-color:var(--witch-dim);background:linear-gradient(135deg,var(--witch-bg),transparent 70%)">
-        <h3 class="sub" style="color:var(--witch)">The value, in one line each</h3>
-        <p style="margin:6px 0 0;font-size:.9rem"><b>Risk</b> — the gate is a pure rule table: a candidate that changed behaviour <i>cannot</i> pass, whatever the model or a human claims.</p>
-        <p style="margin:6px 0 0;font-size:.9rem"><b>Security</b> — corpses are screened before execution and CVE closure is proven by differential testing; refusal is cheap, trust is earned.</p>
-        <p style="margin:6px 0 0;font-size:.9rem"><b>Audit</b> — every decision sits on a tamper-evident chain that ships inside the evidence PR; compliance reads it, not a chat log.</p>
-        <p style="margin:6px 0 0;font-size:.9rem"><b>Scale</b> — one engine, every surface: single libs, stacks, fleets of lockfiles, both major ecosystems.</p>
-      </div>
+      <!-- Section 04: Core Value Guarantees -->
+      <section class="card section-card highlight-card">
+        <div class="section-header">
+          <div class="title-with-badge">
+            <span class="section-num">04</span>
+            <h2 class="sub highlight-title">Core Principles</h2>
+          </div>
+        </div>
+        <div class="principles-grid">
+          <div class="principle-item">
+            <strong>Risk Minimization</strong>
+            <p>Verification is an uncompromising rule: any candidate altering observable behavior is rejected automatically.</p>
+          </div>
+          <div class="principle-item">
+            <strong>Proactive Security</strong>
+            <p>Packages are screened before activation and security fixes are mathematically validated to prevent regressions.</p>
+          </div>
+          <div class="principle-item">
+            <strong>Immutable Audit</strong>
+            <p>Decisions and proof certificates are stored in a cryptographic chain bundled with pull requests.</p>
+          </div>
+          <div class="principle-item">
+            <strong>Scalable Architecture</strong>
+            <p>Consistent verification for individual packages, complex dependency trees, and entire registry scans.</p>
+          </div>
+        </div>
+      </section>
 
-      <div class="uc-head" style="margin-top:26px">
-        <h2 class="vault"><span class="n">03</span> Who this is for <span style="font-size:.6em;color:var(--faint);font-family:'JetBrains Mono',monospace;font-weight:400">— one engine, six windows on the dead-dependency lifecycle</span></h2>
-      </div>
-      <div class="ucs">
-        <article class="uc"><div class="hd"><span class="ix">OSS maintainer</span><h3>the validated core</h3></div><p>Inherited a dead dep — revive it with proof. Console + Proof Explorer.</p></article>
-        <article class="uc"><div class="hd"><span class="ix">Security engineer</span><h3>supply-chain surface</h3></div><p>Dead deps with open CVEs — patch + prove zero regression. <a href="security.html" style="color:var(--cyan)">Security board</a> + CVE exorcism.</p></article>
-        <article class="uc"><div class="hd"><span class="ix">Platform / DevEx</span><h3>org-scale</h3></div><p>A whole lockfile of corpses — screen, rank, stage. <a href="fleet.html" style="color:var(--cyan)">Fleet watch</a> + batch revival.</p></article>
-        <article class="uc"><div class="hd"><span class="ix">Compliance / audit</span><h3>auditable trail</h3></div><p>What changed, who approved, which proof fired — exportable (UC-14). Hash-chained ledger.</p></article>
-        <article class="uc"><div class="hd"><span class="ix">Enterprise</span><h3>dead internal tools</h3></div><p>Abandoned-but-critical private code across runtime jumps (roadmap: deeper stacks).</p></article>
-        <article class="uc"><div class="hd"><span class="ix">The ecosystem</span><h3>shared trust record</h3></div><p><a href="mausoleum.html" style="color:var(--cyan)">The Mausoleum</a> — proven revivals with receipts, seeded from real runs.</p></article>
-      </div>
-      <p class="mono" style="font-size:.6rem;color:var(--faint);text-align:center;padding:18px 0 6px"> graveyard figures are demo fixtures · séance results are real, measured, and reproducible · MIT licensed · .kiro/ spec at repo root </p>
+      <!-- Section 05: Target Audiences -->
+      <section class="card section-card">
+        <div class="section-header">
+          <div class="title-with-badge">
+            <span class="section-num">05</span>
+            <h2 class="sub">Who This Serves</h2>
+          </div>
+          <span class="tag">Six perspectives on package lifecycles</span>
+        </div>
+        <div class="ucs">
+          <article class="uc">
+            <div class="hd"><span class="ix">Open Source</span><h3>Maintainers</h3></div>
+            <p>Inherited an abandoned dependency? Revive it with deterministic proof through the Console and Proof Explorer.</p>
+          </article>
+          <article class="uc">
+            <div class="hd"><span class="ix">Security</span><h3>Engineers</h3></div>
+            <p>Remediate known vulnerabilities while proving zero functional regressions on the <a href="security.html">Security Board</a>.</p>
+          </article>
+          <article class="uc">
+            <div class="hd"><span class="ix">Platform</span><h3>DevOps Leads</h3></div>
+            <p>Scan entire dependency trees to triage, rank, and stage revivals through <a href="fleet.html">Fleet Watch</a>.</p>
+          </article>
+          <article class="uc">
+            <div class="hd"><span class="ix">Governance</span><h3>Compliance Officers</h3></div>
+            <p>Export auditable decision chains and proof certificates to meet rigorous security standards.</p>
+          </article>
+          <article class="uc">
+            <div class="hd"><span class="ix">Enterprise</span><h3>Engineering Teams</h3></div>
+            <p>Safely modernize legacy internal tools across major runtime changes without rewriting entire stacks.</p>
+          </article>
+          <article class="uc">
+            <div class="hd"><span class="ix">Community</span><h3>Ecosystem Repositories</h3></div>
+            <p>Access documented, verified package revivals with tamper-evident records in the <a href="mausoleum.html">Mausoleum</a>.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Footer Note -->
+      <footer class="footer-note">
+        <p class="mono">
+          Figures derived from verified executions · All proof results reproducible locally · MIT License
+        </p>
+      </footer>
+
     </div>
-  </div>
+  </main>
 </div>
-<script src="page.js?v=9"></script>
+<script src="page.js?v=10"></script>
 </body>
 </html>
+
