@@ -40,7 +40,7 @@ EVIDENCE_DIR = REPO / "evidence"
 
 def _ledger_len(run_dir: Path) -> int:
     f = run_dir / "ledger.jsonl"
-    return len([l for l in f.read_text().splitlines() if l]) if f.exists() else 0
+    return len([ln for ln in f.read_text().splitlines() if ln]) if f.exists() else 0
 
 
 def _ledger_verified(run_dir: Path) -> bool:
