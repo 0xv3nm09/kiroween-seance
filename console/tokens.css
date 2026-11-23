@@ -212,7 +212,7 @@
     border:1px solid var(--line);border-radius:10px;padding:12px 14px;height:300px;overflow-y:auto}
   .feed .seat{color:var(--violet)} .feed .state{color:var(--witch)} .feed .t{color:var(--faint)}
   .feed .error-line{color:var(--blood)}
-  .mapnode:hover circle,.mapnode:hover text{filter:brightness(1.2)}
+  .mapnode:hover rect,.mapnode:hover circle,.mapnode:hover text{filter:brightness(1.2)}
 
   /* consent (the human gate) */
   .consent{border:1px solid #4a3f22;background:rgba(232,196,104,.07);border-radius:12px;padding:14px 16px;margin:0 0 16px;display:none}
@@ -221,14 +221,16 @@
   .consent p{margin:0 0 10px;font-size:.83rem;color:var(--fg)}
 
   /* graveyard map */
-  .mapbox{border:1px solid var(--line);border-radius:12px;background:rgba(7,10,15,.7);padding:8px;overflow-x:auto}
-  svg .edge{stroke:var(--line-2);stroke-width:1.5}
+  .mapbox{border:1px solid var(--line);border-radius:14px;background:rgba(7,10,15,.8);padding:12px;overflow-x:auto}
+  .map-svg{display:block;width:100%;max-width:800px;margin:0 auto;height:auto}
+  .mapnode{cursor:pointer;transition:transform .18s ease, filter .18s ease}
+  .mapnode:hover rect{filter:brightness(1.15)}
+  .mapnode:hover text{filter:brightness(1.1)}
+  .mapnode:hover{transform:translateY(-2px)}
+  .mapnode:focus-visible{outline:none}
+  .mapnode:focus-visible rect{stroke-width:2px;stroke:var(--azure)}
+  svg .edge{stroke-linecap:round}
   svg .edge.live{stroke:var(--witch-dim)}
-  svg text{font-family:"JetBrains Mono",monospace;font-size:11px;fill:var(--fg)}
-  svg text.sub{fill:var(--faint);font-size:9px}
-  .legend{display:flex;gap:16px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:.62rem;color:var(--muted);margin-top:10px}
-  .legend span{display:inline-flex;align-items:center;gap:6px}
-  .swatch{width:11px;height:11px;border-radius:3px;display:inline-block}
 
   /* use case vault */
   .uc-head{margin:38px 0 4px}
