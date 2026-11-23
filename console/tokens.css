@@ -835,12 +835,16 @@ h3.sub .tag + .tag{margin-left:6px}
 .hero-band {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 18px;
-  padding: 10px 0 20px;
+  padding: 18px 0 28px;
+  margin: 0 auto;
 }
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   font-family: "JetBrains Mono", monospace;
   font-size: 0.65rem;
@@ -849,9 +853,10 @@ h3.sub .tag + .tag{margin-left:6px}
   color: var(--azure);
   background: rgba(91, 140, 255, 0.08);
   border: 1px solid rgba(91, 140, 255, 0.22);
-  padding: 4px 12px;
+  padding: 4px 14px;
   border-radius: 999px;
   width: fit-content;
+  margin: 0 auto;
 }
 .hero-eyebrow .pulse-beacon {
   width: 6px;
@@ -865,11 +870,12 @@ h3.sub .tag + .tag{margin-left:6px}
   font-family: "Cinzel", Georgia, serif;
   font-size: 2.35rem;
   line-height: 1.25;
-  margin: 0;
+  margin: 0 auto;
   font-weight: 700;
   color: #f8fafc;
   letter-spacing: 0.01em;
-  max-width: 32ch;
+  max-width: 36ch;
+  text-align: center;
   text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
 }
 .hero-title .glow-accent {
@@ -882,14 +888,16 @@ h3.sub .tag + .tag{margin-left:6px}
   line-height: 1.65;
   color: #9cb0c6;
   max-width: 68ch;
-  margin: 0;
+  margin: 0 auto;
+  text-align: center;
 }
 .hero-actions {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 .cta-btn {
   display: inline-flex;
