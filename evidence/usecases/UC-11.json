@@ -1,0 +1,19 @@
+{
+ "id": "UC-11",
+ "runId": "docopt-20261123-101829-176f1b",
+ "title": "Security-triage revive",
+ "outcome": "ok",
+ "headline": "Blast-radius-ranked target revived \u2014 triage to proof in one command",
+ "runs": [
+  {
+   "target": "pypi:docopt",
+   "status": "safe-to-fork",
+   "verdict": "SAFE_TO_FORK",
+   "survivor": "candidate/c",
+   "duration_s": 0.71,
+   "examples": 16,
+   "ledger_verified": true,
+   "sandbox_executions": 7
+  }
+ ]
+}

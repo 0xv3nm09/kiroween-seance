@@ -1,0 +1,19 @@
+{
+ "id": "UC-12",
+ "runId": "watch-20261123-101830",
+ "title": "Standing watch",
+ "outcome": "ok",
+ "headline": "swept 5 watched deps \u2014 0 newly-dead staged",
+ "runs": [
+  {
+   "target": "watchlist-sweep",
+   "status": "ok",
+   "verdict": null,
+   "survivor": null,
+   "duration_s": 0.001,
+   "examples": 0,
+   "ledger_verified": true,
+   "sandbox_executions": 0
+  }
+ ]
+}

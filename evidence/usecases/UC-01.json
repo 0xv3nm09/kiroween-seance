@@ -1,0 +1,19 @@
+{
+ "id": "UC-01",
+ "runId": "docopt-20261123-101824-3231c8",
+ "title": "Proof-carrying revival",
+ "outcome": "ok",
+ "headline": "docopt revived at 100.0% identical \u2014 the proof decides what ships",
+ "runs": [
+  {
+   "target": "pypi:docopt",
+   "status": "safe-to-fork",
+   "verdict": "SAFE_TO_FORK",
+   "survivor": "candidate/c",
+   "duration_s": 0.41,
+   "examples": 16,
+   "ledger_verified": true,
+   "sandbox_executions": 7
+  }
+ ]
+}

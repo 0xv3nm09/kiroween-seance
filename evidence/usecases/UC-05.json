@@ -1,0 +1,19 @@
+{
+ "id": "UC-05",
+ "runId": "docopt-20261123-101825-b7fb6e",
+ "title": "Consent gate \u2014 declined",
+ "outcome": "ok",
+ "headline": "Proof passed, consent declined \u2014 nothing shipped, decline on the ledger",
+ "runs": [
+  {
+   "target": "pypi:docopt",
+   "status": "declined",
+   "verdict": "SAFE_TO_FORK",
+   "survivor": "candidate/c",
+   "duration_s": 0.4,
+   "examples": 16,
+   "ledger_verified": true,
+   "sandbox_executions": 7
+  }
+ ]
+}

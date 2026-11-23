@@ -1,0 +1,19 @@
+{
+ "id": "UC-02",
+ "runId": "mathbox-20261123-101825-2dde4e",
+ "title": "CVE exorcism",
+ "outcome": "ok",
+ "headline": "Vulnerable path closed with proof; a 100%-identical non-fix is refused",
+ "runs": [
+  {
+   "target": "pypi:mathbox",
+   "status": "safe-to-fork",
+   "verdict": "SAFE_TO_FORK",
+   "survivor": "candidate/c",
+   "duration_s": 0.43,
+   "examples": 16,
+   "ledger_verified": true,
+   "sandbox_executions": 7
+  }
+ ]
+}
