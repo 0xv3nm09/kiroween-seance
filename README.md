@@ -88,6 +88,140 @@ against the child's survivor, and the child's CVE fix flows through to the paren
 as inherited intended fixes. `seance watch` sweeps a watchlist for newly-dead
 dependencies and stages their revival before the next CVE lands (FR-12).
 
+## How it works — technical diagrams
+
+### Zone architecture (flow)
+
+Four zones with hard trust boundaries. Zone 3 — the control plane — contains
+**no model and no network**: the gate is a pure function over measured results.
+
+```mermaid
+flowchart LR
+  classDef z1 fill:#16222e,stroke:#3a5a7a,color:#e8e4d9
+  classDef z2 fill:#16261d,stroke:#2f6b4c,color:#e8e4d9
+  classDef z3 fill:#241d2e,stroke:#5a4a6a,color:#e8e4d9
+  classDef z4 fill:#26211a,stroke:#6a5a3a,color:#e8e4d9
+
+  subgraph Z1["ZONE 1 · Operator — owns intent + consent"]
+    U["Operator (CLI / Console)"]
+  end
+  subgraph Z2["ZONE 2 · Crew seats — language, never the verdict"]
+    ARC["Archaeologist<br/>oracle capture"]
+    SUR["Surgeon<br/>3 candidates"]
+    COR["Coroner<br/>scorecards"]
+  end
+  subgraph Z3["ZONE 3 · Control plane — DETERMINISTIC (no LLM, no net)"]
+    SBX["Sandboxes<br/>canaries · limits · receipts"]
+    GATE{{"gate.verdict()"<br/>pure rule table}}
+    PROV[("Provenance ledger<br/>sha256 chain")]
+  end
+  subgraph Z4["ZONE 4 · External — read-mostly"]
+    OSV["OSV / registries"]
+  end
+
+  U -->|"target name"| ARC
+  ARC -->|"versions, tarballs"| OSV
+  ARC -->|"oracle + baseline"| SUR
+  SUR -->|"3 candidate branches"| SBX
+  SBX -->|"behaviour reports"| COR
+  COR -->|"scorecards"| GATE
+  GATE -->|"survivor only"| PROV
+  GATE -.->|"needs approval"| U
+  U -->|"approval token"| PROV
+
+  class U z1
+  class ARC,SUR,COR z2
+  class SBX,GATE,PROV z3
+  class OSV z4
+```
+
+### Request lifecycle (sequence)
+
+```mermaid
+sequenceDiagram
+  actor Op as Operator
+  participant ARC as Archaeologist
+  participant SUR as Surgeon
+  participant SBX as Sandbox
+  participant COR as Coroner
+  participant G as gate.verdict (pure)
+  participant PR as Evidence PR
+  Op->>ARC: revive request (FR-01)
+  ARC->>ARC: confirm dead + exhume screen (FR-14)
+  ARC->>ARC: capture behaviour oracle (FR-03)
+  ARC->>SUR: oracle handoff
+  SUR->>SBX: 3 candidate branches (FR-04)
+  SBX->>COR: corpus replay reports (FR-05)
+  COR->>G: scorecards
+  G-->>Op: survivor candidate/c · SAFE_TO_FORK (FR-06)
+  Op-->>G: approval token (FR-10)
+  G->>PR: evidence bundle — scorecard + divergences + receipt + ledger (FR-11)
+```
+
+### Malware autopsy — the refusal path (sequence)
+
+```mermaid
+sequenceDiagram
+  actor Op as Operator
+  participant ARC as Archaeologist
+  participant EX as exhume (code)
+  participant OSV as OSV
+  Op->>ARC: revive evil-leftpad
+  ARC->>EX: screen before ANY execution (FR-14)
+  EX->>OSV: MAL advisory lookup
+  OSV-->>EX: MAL-2026-0001 attached
+  EX->>EX: injection + canary + egress static scan
+  EX-->>Op: REFUSED · SUSPICIOUS → human
+  Note over EX,Op: the execution log stays EMPTY — the corpse never ran
+```
+
+### Crew state machine
+
+```mermaid
+stateDiagram-v2
+  [*] --> Intake
+  Intake --> Reject: alive / maintained
+  Intake --> Exhume: confirmed dead
+  Exhume --> Refuse: malicious (FR-14)
+  Exhume --> Excavate: clean
+  Excavate --> Operate: oracle ready (FR-03)
+  Operate --> Prove: 3 candidates (FR-04)
+  Prove --> Gate: scorecards (FR-05)
+  Gate --> Operate: all fail → retry (budget 2)
+  Gate --> Consent: survivor (FR-06)
+  Gate --> Shelve: no survivor / inconclusive
+  Consent --> Publish: approved (FR-10)
+  Consent --> Shelve: declined — nothing ships
+  Publish --> [*]: evidence PR (FR-11)
+  Refuse --> [*]
+  Reject --> [*]
+  Shelve --> [*]
+```
+
+### Bottom-up stack revival (flow)
+
+```mermaid
+flowchart TB
+  M["mathbox 0.4.1<br/>dead · CVE-2026-00042"] -->|"revive → prove"| MP["PROVEN survivor<br/>candidate/c · 100% identical"]
+  CLI["mathbox-cli 0.2.0<br/>dead because mathbox died"] -->|"oracle stays on OLD stack"| OLD["old mathbox (corpse)"]
+  CLI -->|"candidates run on"| MP
+  MP -->|"inherited CVE fix"| PPR["parent evidence PR<br/>intended-fixes from the child"]
+```
+
+### Standing watch (flow)
+
+```mermaid
+flowchart LR
+  WL["watchlist<br/>(lockfile in production)"] --> SW["StandingWatch.sweep"]
+  SW -->|"alive"| A["✓ nothing to do"]
+  SW -->|"still-dead (known)"| SD["· carried in state"]
+  SW -->|"alive→dead TRANSITION"| ND["⚑ stage revival<br/>run ticket + notification"]
+  ND --> ST["staged-*.json<br/>→ the crew picks it up"]
+```
+
+*These diagrams mirror the code: `crew/machine.py` owns the state table,
+`crew/graph.py` the topo order, `watch.py` the sweep, `gate.py` the verdict.*
+
 ## Layout
 
 - `src/seance/` — the engine. Zone 3 (pure: models, gate, oracle, sandbox, signals,
@@ -114,5 +248,8 @@ Remaining: live model-backed seats behind the existing `Seat` protocol (demo mod
 is scripted by design — zero model credits).
 
 MIT licensed. `.kiro/specs/` is the spec — EARS requirements, design decisions, task state.
+`SYSTEM_CARD.md` is the judge-facing system card; `benchmarks/` + `evidence/` hold the
+recorded-run records (generated from live runs); `competition/` holds the hackathon reference
+records and per-track bonus-prize checklists.
 `competition/` holds the hackathon reference records (rules, judging criteria, prizes,
 and the submission-requirement compliance matrix) captured from the official site.
