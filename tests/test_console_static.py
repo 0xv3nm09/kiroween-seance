@@ -176,6 +176,7 @@ def test_navigation_unified():
         assert 'class="rail-nav"' in text, f"{page}: new sidebar structure missing"
         assert 'nav-group-title' in text, f"{page}: nav groups missing"
         assert 'nav-indicator' in text, f"{page}: active indicators missing"
+        assert text.count('class="nav-icon"') == 10, f"{page}: all 10 nav items need micro-icons"
         assert 'class="top-bar"' in text, f"{page}: breadcrumb top-bar missing"
         assert 'class="sitenav' not in text, f"{page}: old link strip must be gone"
     index = (CONSOLE / "index.html").read_text()
