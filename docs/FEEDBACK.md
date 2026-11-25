@@ -88,6 +88,37 @@ the base rule it needed to override, so the cascade reversed it.
 
 **Fix:** move the override after the base rule. Order in a stylesheet is logic.
 
+### A container that built but could not run
+**Severity: high.** The Dockerfile built successfully and the container exited
+on boot: the engine derived its data paths from `__file__`, which inside an
+installed package points into read-only `site-packages`. Several sites guessed
+the project root with different fixed offsets.
+
+**Fix:** one path resolver (`src/seance/paths.py`) — `SEANCE_ROOT` override,
+else the nearest ancestor with `pyproject.toml`, else a loud error naming the
+problem. Run artifacts resolve separately (`SEANCE_RUNS_DIR`), so a container
+can keep its app tree read-only and write runs to a volume.
+
+### A Node binary for the wrong architecture
+**Severity: high.** The Dockerfile installed Node by selecting the tarball from
+the `TARGETARCH` build argument. This Docker setup uses the legacy builder,
+where that argument is **empty** — the fallback silently installed x86-64 Node
+into an arm64 image. The build "succeeded" because nothing in it ever ran
+`node`.
+
+**Fix:** detect the architecture with `uname -m` (works on any builder and
+under emulation), and make the build run two real séances inside the image —
+the malicious-corpse refusal and a full `request` revival through Node — so a
+broken image cannot be built. The first version of that smoke test immediately
+caught a third issue: `node` needed `libatomic.so.1`, absent from the slim base.
+
+### Found while verifying: a disk that lied
+**Severity: environmental.** The Docker VM's disk read 100% full, but
+`docker system df` claimed only ~137 MB of volumes. The gap: a volume from
+another project held 22 GB of *preallocated but empty* blocks — `du` counted
+the allocation, the backup tool saw 46 KB of real content. Diagnosing by
+apparent size alone would have pointed the wrong way.
+
 ## What worked
 
 - **Writing the gate first, as a pure function.** Every later change had a

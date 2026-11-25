@@ -1,255 +1,189 @@
-# Séance 🕯️
+# Séance — proof-carrying resurrection for dead open-source libraries
 
-**A Kiro Crew that resurrects dead open-source libraries — with machine-generated proof that behaviour is preserved.**
+**A Kiro Crew that resurrects dead open-source libraries — and ships each
+revival with machine-generated proof that behaviour is preserved.** The proof,
+not a human and not the model, decides what ships. Booby-trapped corpses are
+refused on the slab.
 
-> *A resurrection engine for dead software: it brings the beloved dead back, proves it didn't change them, and refuses the ones that are booby-trapped.*
-
-Kiroween 2026 · Category: **Resurrection** · Status: **engine complete — all fourteen requirements tested (114 tests, E-01…E-09)**
+Kiroween 2026 · Category **Resurrection** · MIT · Python 3.12 + Node 26 ·
+[SYSTEM_CARD.md](SYSTEM_CARD.md) · [docs/RESULTS.md](docs/RESULTS.md)
 
 ---
 
-## The idea
+## The idea, precisely
 
-Famous libraries die. Millions of projects keep importing them anyway. Séance is an
-autonomous crew of three agent seats that revives the dead ones — and every revival
-ships with a **proof, not a promise**:
+Abandoned packages still power critical projects. Séance mines the **last
+published version** of a dead library for a behaviour oracle, builds **three
+candidate revivals** in isolated sandboxes, replays a deterministic
+property-based corpus against every candidate — and a strict gate accepts only
+a candidate with **zero observable divergence**, refusing compromised packages
+before execution.
 
-1. **The Archaeologist** reads the corpse and mines the last published version for a
-   **behaviour oracle**: thousands of deterministic, property-generated inputs and the
-   old version's exact observable outputs.
-2. **The Surgeon** materializes **three candidate revivals**, each in its own isolated
-   branch — a modernized build, a CVE patch, an API cleanup.
-3. **The Coroner** replays the oracle corpus against every candidate inside a **contained
-   sandbox** and measures: behaviour-identical %, API diff, containment.
-4. **The gate** — pure code, no model — picks the survivor:
-   `suite=PASS ∧ identical ≥ 0.98 ∧ api_diff=0`. The model writes explanations; it never
-   casts the vote. Candidates that changed behaviour die in their branches.
-5. **The human gate**: nothing is written anywhere without explicit consent (FR-10), and
-   the evidence PR carries the scorecard, divergence table, containment receipt and a
-   hash-chained provenance ledger (FR-11).
+Nothing is claimed that isn't measured. The achievements table on the home
+page, the results below, and every verdict in the console are read from real
+runs; anything that is fixture data is labelled as such.
 
-And because reviving dead code means *executing code nobody maintains*, every corpse is
-**exhumed before it is touched**: OSV malicious-code advisories, static egress/canary/
-injection scans. Booby-trapped corpses are refused — never executed.
+## See it four ways
+
+**1 · Live deployment — the full product:** goes live at the flip. One command
+on any VM (see [`docs/DEPLOY.md`](docs/DEPLOY.md) §3): the console at port 8787
+with live séances, streamed over SSE, parked at the consent gate until a human
+approves.
+
+**2 · Recorded runs — GitHub Pages, zero backend:** once the repo is public and
+Pages is enabled (Settings → Pages → Source → GitHub Actions), the console also
+serves at `https://0xv3nm09.github.io/kiroween-seance/` as a **read-only
+snapshot** of real recorded runs — graveyard, proof explorer, trace drawers —
+with a banner explaining that séances need the engine. The snapshot is
+[`console/seed.json`](console/seed.json), committed from real runs. The
+workflow ([`.github/workflows/pages.yml`](.github/workflows/pages.yml))
+activates by itself once the repo is public.
+
+**3 · Re-deploy anywhere — one container:** `docker build -t seance .` &&
+`docker run --rm -p 8787:8787 seance`. The build fails unless two real séances
+pass inside the image. Verified on arm64; x86-64 covered by the same
+Dockerfile. Details: [`docs/DEPLOY.md`](docs/DEPLOY.md) §4.
+
+**4 · Localhost — zero keys, zero cloud:** the [Quick start](#quick-start-demo-mode--fully-offline-no-credits-fr-13)
+below. The entire engine runs offline — fixture signals, scripted seats,
+subprocess sandbox, committed corpses.
 
 ## Quick start (demo mode — fully offline, no credits, FR-13)
 
 ```bash
 uv venv --python 3.12 && uv pip install -e '.[dev]'
-uv run seance revive docopt                     # the séance, end to end
-uv run seance revive mathbox --yes              # the CVE exorcism (E-03)
-uv run seance revive request --yes              # the runtime jump on Node 26 (E-04)
-uv run seance revive evil-leftpad --eco npm     # the booby-trapped corpse → REFUSED
-uv run seance revive-graph mathbox-stack --yes  # bottom-up stack revival (FR-09)
-uv run seance watch --once                      # the standing watch (FR-12)
-uv run seance serve                             # the Resurrection Console (http://127.0.0.1:8787)
+
+uv run pytest                                   # 119 tests, offline
+uv run seance revive evil-leftpad               # the cold open: refused
+uv run seance revive docopt --yes               # a revival with proof
+uv run seance revive request --yes              # a runtime jump, on Node 26
+uv run seance revive mathbox --yes              # a CVE exorcised with proof
+uv run seance revive-graph mathbox-stack --yes  # a stack, bottom-up
+uv run seance watch --once                      # the standing watch
+uv run seance serve                             # the console → :8787
 ```
 
-Demo mode scripts the crew's *choices* but never the *results*: candidates are really
-built, really executed in sandboxes, really measured by the oracle.
+Requirements: `uv`, Python 3.12 (fetched automatically), and **Node 26** for the
+`request` target only.
 
-**Vendored targets — real code, real proofs.** `docopt 0.6.2` (the genuine PyPI
-sdist — MIT, dead since 2014-06-19, still installed ~9,600 projects deep), the
-`mathbox` / `mathbox-cli` fixture stack, the booby-trapped `evil-leftpad`, and
-`request@2.88.2` — the real npm sdist with its dependency tree, proven on Node 26:
-the pre-4.5 `safe-buffer` shim retires in the survivor with every observable HTTP
-byte frozen, while a "modernize onto URLSearchParams" candidate is killed at 50%
-identical (it silently flattens array params from `a[0]=x&a[1]=y` to `a=x&a=y`).
-Other Graveyard tombstones (`istanbul`, `nose`, `node-sass`) are catalog entries —
-real dead-ness metadata driving the blast-radius ranking, awaiting harnesses.
+## Results — the recorded runs (Nov 2026)
 
-Run artifacts (ledger, candidate trees, evidence PR) land in `runs/<run-id>/`.
+Generated from live executions — see
+[`docs/RESULTS.md`](docs/RESULTS.md) for the full table rendered from
+[`benchmarks/latest.json`](benchmarks/latest.json).
 
-## The proof, concretely
-
-On `docopt`, the three candidates:
-
-| candidate | strategy | what the gate says |
+| Target | Outcome | Detail |
 |---|---|---|
-| candidate/a | namespace-rewrite | killed — different result objects, renamed exception, API diff ≠ 0 |
-| candidate/b | minimal-patch | killed — a "harmless" one-character repr "fix" that changes observable output on every multi-key parse |
-| candidate/c | modernize+freeze-api | **SAFE_TO_FORK** — fixes the four invalid escape sequences (SyntaxWarnings today, hard errors on future pythons), adds `pyproject.toml`, freezes behaviour byte-for-byte |
+| `evil-leftpad` | **REFUSED** · SUSPICIOUS | 5 exhume findings; execution log empty |
+| `docopt` (dead 149 mo) | **SAFE_TO_FORK** | survivor 100.0% identical · 0 API diff |
+| docopt `candidate/b` | **killed at 68.8%** | 1-char repr "fix" — caught by PBT |
+| `request` (Node 26) | **SAFE_TO_FORK** | era shim retired (4 sites) · bytes frozen |
+| request `candidate/b` | **killed at 50.0%** | array params silently flattened |
+| `mathbox` CVE | **CLOSED by proof** | a 100%-identical non-fix is refused |
+| `mathbox-stack` | **SAFE_TO_FORK ×2** | child proven before parent; fix inherited |
+| consent declined | nothing shipped | decline logged, no PR (E-05) |
+| watch sweep | transitions staged | newly-dead only; outage-tolerant |
 
-The oracle catches **candidate/b** precisely because property-based testing checks
-*observable output*, not "does it still parse" — the exact class of sneaky regression
-that example-based review ships to production.
+**9/9 ledger chains verified** · 119 tests · 44/44 runtime checks ·
+0 vulnerabilities in our own dependencies (OSV-scanned —
+[audit](competition/dependency-audit.md)).
 
-On `mathbox` (fixture corpse with a real eval() sandbox escape, advisory CVE-2026-00042):
+## Proof it works — real frames
 
-| candidate | strategy | what the gate says |
-|---|---|---|
-| candidate/a | decimal-precision | killed — Decimal reprs leak into observable output |
-| candidate/b | blacklist-filter | killed at **100% identical** — it changed nothing, so the vulnerable path is *still reachable*; a CVE fix must close it |
-| candidate/c | ast-exorcist | **SAFE_TO_FORK** — strict AST walk, clean surface byte-identical (error types included), every payload rejected as an allow-listed intended fix |
+Frames captured from the running console (1440×900). Top row: the product
+doing its two signature things. Bottom row: the inspection surfaces a judge
+can click through.
 
-And `mathbox-stack` (FR-09): the CLI tool that died because `mathbox` died is revived
-**on top of the proven revival** — its oracle stays on the old stack, its candidates run
-against the child's survivor, and the child's CVE fix flows through to the parent's PR
-as inherited intended fixes. `seance watch` sweeps a watchlist for newly-dead
-dependencies and stages their revival before the next CVE lands (FR-12).
+| Live séance — parked at the consent gate | Home — the verification standard |
+| --- | --- |
+| ![Live console: the request séance streamed to SAFE_TO_FORK and parked at the consent gate](docs/screenshots/live-console-consent-gate.png) | ![Home: thesis, gate invariant callout, achievement tags](docs/screenshots/home-overview.png) |
+| **Graveyard grid — blast radius + trace drawer** | **Security board — a CVE closed by proof** |
+| ![Graveyard grid with the trace drawer open on request: blast-radius math and raw signal record](docs/screenshots/graveyard-grid-trace.png) | ![Security board with the CVE-2026-00042 trace: closed by differential proof](docs/screenshots/security-board-closed-cve.png) |
 
-## How it works — technical diagrams
+## How it works
 
-### Zone architecture (flow)
+Four zones with hard trust boundaries; deterministic code owns the verdict.
 
-Four zones with hard trust boundaries. Zone 3 — the control plane — contains
-**no model and no network**: the gate is a pure function over measured results.
+- **Zones, data flow, module connection map** —
+  [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). The map is extracted from the
+  real imports; it shows `gate.py` importing only the dataclasses it reads —
+  the verdict cannot be talked past.
+- **Diagrams** — [`docs/DIAGRAMS.md`](docs/DIAGRAMS.md): ten Mermaid diagrams
+  (trust zones, module map, end-to-end sequence, the refusal path, the crew
+  state machine, the gate's rule table, the oracle loop, stack revival, the
+  watch, the sandbox contract), each naming the module that owns it.
+- **The gate's rule** — `suite = PASS ∧ identical ≥ 0.98 ∧ api-diff = 0`,
+  ordered so a broken baseline yields INCONCLUSIVE and a 100%-identical
+  candidate is refused if the CVE did not close.
 
-```mermaid
-flowchart LR
-  classDef z1 fill:#16222e,stroke:#3a5a7a,color:#e8e4d9
-  classDef z2 fill:#16261d,stroke:#2f6b4c,color:#e8e4d9
-  classDef z3 fill:#241d2e,stroke:#5a4a6a,color:#e8e4d9
-  classDef z4 fill:#26211a,stroke:#6a5a3a,color:#e8e4d9
+## Hard boundaries (enforced by code)
 
-  subgraph Z1["ZONE 1 · Operator — owns intent + consent"]
-    U["Operator (CLI / Console)"]
-  end
-  subgraph Z2["ZONE 2 · Crew seats — language, never the verdict"]
-    ARC["Archaeologist<br/>oracle capture"]
-    SUR["Surgeon<br/>3 candidates"]
-    COR["Coroner<br/>scorecards"]
-  end
-  subgraph Z3["ZONE 3 · Control plane — DETERMINISTIC (no LLM, no net)"]
-    SBX["Sandboxes<br/>canaries · limits · receipts"]
-    GATE{{"gate.verdict()"<br/>pure rule table}}
-    PROV[("Provenance ledger<br/>sha256 chain")]
-  end
-  subgraph Z4["ZONE 4 · External — read-mostly"]
-    OSV["OSV / registries"]
-  end
+The short version — the full contract is
+[`SYSTEM_CARD.md`](SYSTEM_CARD.md):
 
-  U -->|"target name"| ARC
-  ARC -->|"versions, tarballs"| OSV
-  ARC -->|"oracle + baseline"| SUR
-  SUR -->|"3 candidate branches"| SBX
-  SBX -->|"behaviour reports"| COR
-  COR -->|"scorecards"| GATE
-  GATE -->|"survivor only"| PROV
-  GATE -.->|"needs approval"| U
-  U -->|"approval token"| PROV
+1. **The model never decides** — the gate is a pure function of measured
+   results.
+2. **Untrusted code runs only in the sandbox** — canaries, limits, receipts.
+3. **Refusal before execution** — the exhume screen runs first; the refusal
+   leaves an empty execution log.
+4. **No external write without consent** — decline ships nothing; everything
+   lands on a sha256-chained ledger.
+5. **Honest failure** — INCONCLUSIVE and NEEDS_CHANGES are real outcomes;
+   nothing is faked.
 
-  class U z1
-  class ARC,SUR,COR z2
-  class SBX,GATE,PROV z3
-  class OSV z4
+## Repo layout
+
+```
+.kiro/            spec (EARS requirements · design · tasks), steering, hooks, MCP config
+src/seance/       the engine — 26 modules in 5 layers (see ARCHITECTURE.md)
+fixtures/         vendored corpses + per-target harnesses (strategy, runner, patches)
+console/          the ten-page console — static-or-live, no build step
+tests/            119 tests mirroring the eval scenarios (E-01…E-09) + API/CLI/sandbox
+benchmarks/       recorded benchmark runs (latest.json + dated snapshots)
+evidence/         runs summary, stats, health, per-use-case packs (UC-01…UC-12)
+docs/             architecture, diagrams, results, evidence, feedback, Kiro, deploy
+competition/      rules records, prize tracks, runtime report, dependency audit
+scripts/          record_benchmarks · generate_seed · render_results_md · runtime_audit
+.github/          Pages workflow (skips while the repo is private)
 ```
 
-### Request lifecycle (sequence)
+## Kiroween rules compliance (judge checklist)
 
-```mermaid
-sequenceDiagram
-  actor Op as Operator
-  participant ARC as Archaeologist
-  participant SUR as Surgeon
-  participant SBX as Sandbox
-  participant COR as Coroner
-  participant G as gate.verdict (pure)
-  participant PR as Evidence PR
-  Op->>ARC: revive request (FR-01)
-  ARC->>ARC: confirm dead + exhume screen (FR-14)
-  ARC->>ARC: capture behaviour oracle (FR-03)
-  ARC->>SUR: oracle handoff
-  SUR->>SBX: 3 candidate branches (FR-04)
-  SBX->>COR: corpus replay reports (FR-05)
-  COR->>G: scorecards
-  G-->>Op: survivor candidate/c · SAFE_TO_FORK (FR-06)
-  Op-->>G: approval token (FR-10)
-  G->>PR: evidence bundle — scorecard + divergences + receipt + ledger (FR-11)
-```
+- **Kiro usage** — `.kiro/` at repo root: EARS spec, steering, three hooks
+  (external-write guard, engine-edit tests, determinism check), MCP config.
+  Written up in [`docs/KIRO.md`](docs/KIRO.md), including property-based
+  testing's role.
+- **Functional demo** — hosted console (at the flip) or the localhost steps
+  above; the app runs offline with zero credentials.
+- **Open source + license** — MIT at repo root, detected in the About sidebar;
+  permissive licenses across the vendored tree
+  ([audit](competition/dependency-audit.md)).
+- **Video (<3 min, YouTube)** — recorded from the locked script; every beat a
+  real command with real output.
+- **Category** — Resurrection: two real dead packages revived with proof,
+  one malicious imposter refused.
+- **Bonus tracks** — see [`competition/prize-tracks/`](competition/prize-tracks/).
 
-### Malware autopsy — the refusal path (sequence)
+## Documentation map
 
-```mermaid
-sequenceDiagram
-  actor Op as Operator
-  participant ARC as Archaeologist
-  participant EX as exhume (code)
-  participant OSV as OSV
-  Op->>ARC: revive evil-leftpad
-  ARC->>EX: screen before ANY execution (FR-14)
-  EX->>OSV: MAL advisory lookup
-  OSV-->>EX: MAL-2026-0001 attached
-  EX->>EX: injection + canary + egress static scan
-  EX-->>Op: REFUSED · SUSPICIOUS → human
-  Note over EX,Op: the execution log stays EMPTY — the corpse never ran
-```
+| Document | What it covers |
+| --- | --- |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Zones, data flow, the oracle, the gate's rule table, the sandbox contract, provenance, the three swap seams — from the real import graph. |
+| [`docs/DIAGRAMS.md`](docs/DIAGRAMS.md) | Ten Mermaid diagrams: trust zones, module map, end-to-end sequence, refusal path, state machine, gate rules, oracle loop, stack revival, watch, sandbox. |
+| [`docs/RESULTS.md`](docs/RESULTS.md) | **Recorded runs** — every run with outcome, verdict, survivor, timing, ledger verification; rendered from the benchmark by script. |
+| [`docs/EVIDENCE.md`](docs/EVIDENCE.md) | Criteria → proof map, requirements → tests, the five claims that matter most, measured-vs-fixture, 60-second tour. |
+| [`docs/KIRO.md`](docs/KIRO.md) | What is in `.kiro/`, the specs/steering/hooks/MCP, the three-seat crew, property-based testing — and what is *not* claimed. |
+| [`docs/FEEDBACK.md`](docs/FEEDBACK.md) | Build retrospective: every issue that cost real time and its fix, including our own mistakes. |
+| [`docs/DEPLOY.md`](docs/DEPLOY.md) | Four ways to run it: localhost, GitHub Pages, a server (systemd), a container — with the security notes for a public instance. |
+| [`SYSTEM_CARD.md`](SYSTEM_CARD.md) | Identity, the five hard boundaries, what was proven, failure behaviour, known limitations. |
+| [`benchmarks/latest.json`](benchmarks/latest.json) | The benchmark record: metrics + one row per recorded run. |
+| [`evidence/`](evidence/) | Runs summary, stats, health, per-use-case packs (UC-01…UC-12). |
+| [`competition/README.md`](competition/README.md) | Official rules records, judging criteria, prize table, dependency audit, prize tracks. |
+| [`docs/screenshots/`](docs/screenshots/) | The four UI frames embedded above. |
+| [`.kiro/specs/seance-revival/`](.kiro/specs/seance-revival/requirements.md) | The spec: EARS requirements, design decisions, task state. |
 
-### Crew state machine
+## License
 
-```mermaid
-stateDiagram-v2
-  [*] --> Intake
-  Intake --> Reject: alive / maintained
-  Intake --> Exhume: confirmed dead
-  Exhume --> Refuse: malicious (FR-14)
-  Exhume --> Excavate: clean
-  Excavate --> Operate: oracle ready (FR-03)
-  Operate --> Prove: 3 candidates (FR-04)
-  Prove --> Gate: scorecards (FR-05)
-  Gate --> Operate: all fail → retry (budget 2)
-  Gate --> Consent: survivor (FR-06)
-  Gate --> Shelve: no survivor / inconclusive
-  Consent --> Publish: approved (FR-10)
-  Consent --> Shelve: declined — nothing ships
-  Publish --> [*]: evidence PR (FR-11)
-  Refuse --> [*]
-  Reject --> [*]
-  Shelve --> [*]
-```
-
-### Bottom-up stack revival (flow)
-
-```mermaid
-flowchart TB
-  M["mathbox 0.4.1<br/>dead · CVE-2026-00042"] -->|"revive → prove"| MP["PROVEN survivor<br/>candidate/c · 100% identical"]
-  CLI["mathbox-cli 0.2.0<br/>dead because mathbox died"] -->|"oracle stays on OLD stack"| OLD["old mathbox (corpse)"]
-  CLI -->|"candidates run on"| MP
-  MP -->|"inherited CVE fix"| PPR["parent evidence PR<br/>intended-fixes from the child"]
-```
-
-### Standing watch (flow)
-
-```mermaid
-flowchart LR
-  WL["watchlist<br/>(lockfile in production)"] --> SW["StandingWatch.sweep"]
-  SW -->|"alive"| A["✓ nothing to do"]
-  SW -->|"still-dead (known)"| SD["· carried in state"]
-  SW -->|"alive→dead TRANSITION"| ND["⚑ stage revival<br/>run ticket + notification"]
-  ND --> ST["staged-*.json<br/>→ the crew picks it up"]
-```
-
-*These diagrams mirror the code: `crew/machine.py` owns the state table,
-`crew/graph.py` the topo order, `watch.py` the sweep, `gate.py` the verdict.*
-
-## Layout
-
-- `src/seance/` — the engine. Zone 3 (pure: models, gate, oracle, sandbox, signals,
-  provenance) vs Zone 2 (the seats). See `.kiro/specs/seance-revival/design.md`.
-- `fixtures/packages/` — vendored corpses + per-target harnesses (strategy, runner,
-  candidate patches). Adding a corpse = adding a fixture dir, not engine code.
-- `console/` — the Resurrection Console as a judge-runnable page set (no build
-  step, no login): home, live console (SSE), use cases, proof & logs (real
-  hash-chained ledger snapshots), stack & FR proof map. Pages detect the engine
-  live vs static and say so honestly.
-- `.kiro/` — Kiro spec (EARS), steering, hooks, MCP config. **Required at repo root.**
-- `tests/` — the eval harness; test names mirror the E-01…E-09 eval scenarios.
-
-## Status / roadmap
-
-Built: intake & refusal (FR-01/02), exhumation screen (FR-14), oracle capture (FR-03),
-3 sandboxed candidates (FR-04), differential proof + scorecards (FR-05), pure gate
-(FR-06), CVE exorcism with the `cve_closed` rule and allow-listed intended fixes
-(FR-07), runtime-jump revival on a JS target (FR-08), bottom-up graph revival
-(FR-09), consent + provenance (FR-10/11), standing watch (FR-12), offline demo mode
-(FR-13), Console (S-01…S-07). All fourteen requirements have executable proof;
-107 tests cover the E-01…E-09 eval scenarios, the API layer, the sandbox contract, the CLI surface, and the runtime audit.
-Remaining: live model-backed seats behind the existing `Seat` protocol (demo mode
-is scripted by design — zero model credits).
-
-MIT licensed. `.kiro/specs/` is the spec — EARS requirements, design decisions, task state.
-`SYSTEM_CARD.md` is the judge-facing system card; `benchmarks/` + `evidence/` hold the
-recorded-run records (generated from live runs); `competition/` holds the hackathon reference
-records and per-track bonus-prize checklists.
-`competition/` holds the hackathon reference records (rules, judging criteria, prizes,
-and the submission-requirement compliance matrix) captured from the official site.
+MIT — see [LICENSE](LICENSE). The vendored corpses keep their own licenses in
+their directories; the third-party notices for the vendored `request` tree are
+in [`competition/dependency-audit.md`](competition/dependency-audit.md).

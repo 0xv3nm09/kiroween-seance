@@ -21,7 +21,7 @@ FROM python:3.12-slim
 # `node --version` makes a binary that does not run fail the build.
 ARG NODE_VERSION=26.10.0
 RUN apt-get update \
- && apt-get install -y --no-install-recommends curl ca-certificates xz-utils libstdc++6 \
+ && apt-get install -y --no-install-recommends curl ca-certificates xz-utils libstdc++6 libatomic1 \
  && case "$(uname -m)" in \
       aarch64|arm64) NODE_ARCH=arm64 ;; \
       x86_64)        NODE_ARCH=x64 ;; \

@@ -133,18 +133,31 @@ implemented.
 
 ---
 
-## 4 · Container
+## 4 · Container — built and verified
 
 ```bash
 docker build -t seance .
 docker run --rm -p 8787:8787 seance
 ```
 
-The image bundles Python 3.12 and Node 26. The engine's own `DockerSandbox`
-backend is a separate concern — it is how *untrusted code* is contained, and it
-is selected automatically only when the container can reach a Docker daemon.
-Without one, the engine uses the subprocess sandbox and says so in every
-containment receipt.
+The image (~465 MB) bundles Python 3.12 and a minimal Node 26 (just the
+`node` binary + license — the `request` runner needs no npm). It builds on
+either Docker builder and on x86-64 or arm64: the Node tarball is chosen from
+`uname -m`, because the `TARGETARCH` build arg is empty on the legacy builder
+and silently yields a binary for the wrong architecture.
+
+The build **fails unless the engine works inside the image**: as its final
+step it runs two real séances as the unprivileged user — the malicious corpse
+must be refused, and the `request` target must reach SAFE_TO_FORK through
+actual Node execution. A broken image cannot be built.
+
+Run artifacts live in `/var/lib/seance` (mount a volume there if you want them
+to persist across containers): `docker run -v seance-runs:/var/lib/seance …`.
+
+The engine's own `DockerSandbox` backend is a separate concern — it is how
+*untrusted code* is contained, and it is selected automatically only when the
+container can reach a Docker daemon. Without one, the engine uses the
+subprocess sandbox and says so in every containment receipt.
 
 ---
 
