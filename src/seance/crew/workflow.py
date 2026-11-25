@@ -18,6 +18,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from seance import paths
 from seance.crew.machine import State, transition
 from seance.events import Event, EventBus
 from seance.exhume import exhume
@@ -116,7 +117,7 @@ class ReviveWorkflow:
         self.sandbox = sandbox
         self.provider = provider or FixtureProvider()
         self.bus = bus or EventBus()
-        root = runs_root or Path(__file__).resolve().parents[3] / "runs"
+        root = runs_root or paths.runs_root()
         self.run_id = run_id or f"{name}-{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:6]}"
         self.run_dir = root / self.run_id
         self.run_dir.mkdir(parents=True, exist_ok=True)
@@ -131,7 +132,7 @@ class ReviveWorkflow:
         self.oracle_dep_env = dict(oracle_dep_env) if oracle_dep_env else self.dep_env
         self.fixture_root = (
             fixture_root
-            or Path(__file__).resolve().parents[3] / "fixtures" / "packages"
+            or paths.FIXTURES_DIR / "packages"
         )
         self.state = State.INTAKE
         self.result: RunResult | None = None

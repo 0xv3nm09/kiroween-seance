@@ -142,7 +142,7 @@
       });
     });
   }
-  fetch("/api/catalog").then(function(r){ return r.ok ? r.json() : Promise.reject(0); })
+  fetch("api/catalog").then(function(r){ return r.ok ? r.json() : Promise.reject(0); })
     .then(function(){ return fetch("seed.json?t=" + Date.now()); }).then(function(r){ return r.json(); }).then(load)
     .catch(function(){ fetch("seed.json?t=" + Date.now()).then(function(r){ return r.json(); }).then(load); });
 })();

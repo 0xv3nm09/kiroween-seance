@@ -256,7 +256,7 @@
     render();
   }
 
-  fetch("/api/catalog").then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+  fetch("api/catalog").then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
     .then(load)
     .catch(function () {
       fetch("seed.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (seed) { load(seed.catalog); })

@@ -10,10 +10,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from seance import paths
 from seance.models import Ecosystem, PackageRef, Signals
 from seance.signals import ProviderError
 
-FIXTURE_DIR = Path(__file__).resolve().parents[3] / "fixtures" / "signals"
+FIXTURE_DIR = paths.FIXTURES_DIR / "signals"
 
 
 class FixtureProvider:
@@ -95,7 +96,7 @@ class FixtureProvider:
                     "alive": signals.alive,
                     "mal": bool(signals.mal_advisories),
                     "mal_advisories": list(data.get("mal_advisories", [])),
-                    "vendored": (Path(__file__).resolve().parents[3] / "fixtures" / "packages" / data["name"]).exists(),
+                    "vendored": (paths.FIXTURES_DIR / "packages" / data["name"]).exists(),
                 }
             )
         rows.sort(key=lambda r: (r["blast_radius"], r["dependents"], r["months_dead"]), reverse=True)

@@ -115,7 +115,7 @@
       return;
     }
     feedLine("control-plane", "opening a séance for " + eco + ":" + name + " …", "state");
-    fetch("/api/revive", {
+    fetch("api/revive", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       // empty select = auto-detect from the graveyard (the cold open must not
@@ -160,7 +160,7 @@
   $("b-decline").addEventListener("click", function () { answerConsent(false); });
   function answerConsent(approved) {
     if (!currentRun || staticMode) return;
-    fetch("/api/runs/" + currentRun + "/consent", {
+    fetch("api/runs/" + currentRun + "/consent", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ approved: approved }),
@@ -179,7 +179,7 @@
   /* ---------- SSE ---------- */
   function listen() {
     if (staticMode) return;  // no engine → no stream; snapshots are on the page
-    var es = new EventSource("/api/events");
+    var es = new EventSource("api/events");
     es.onmessage = function (e) {
       var ev = JSON.parse(e.data);
       if (currentRun && ev.run_id !== currentRun) return;
@@ -207,7 +207,7 @@
       if (snap) renderAutopsy(snap);
       return;
     }
-    fetch("/api/runs/" + currentRun).then(function (r) { return r.json(); })
+    fetch("api/runs/" + currentRun).then(function (r) { return r.json(); })
       .catch(function () { feedLine("console", "lost contact with the engine — results unavailable", "error-line"); })
       .then(function (snap) {
         if (!snap) return;
@@ -217,7 +217,7 @@
   }
   function refreshRuns() {
     if (staticMode) { renderRunsFrom(runs); return; }  // seeded snapshots, no engine
-    fetch("/api/runs").then(function (r) { return r.json(); }).then(function (list) {
+    fetch("api/runs").then(function (r) { return r.json(); }).then(function (list) {
       renderRunsFrom(list);
       renderStats(window.__catalog || [], runs);
     }).catch(function () { renderRunsFrom(runs); });
@@ -248,7 +248,7 @@
   $("b-decline").addEventListener("click", function () { answerConsent(false); });
   function answerConsent(approved) {
     if (!currentRun || staticMode) return;
-    fetch("/api/runs/" + currentRun + "/consent", {
+    fetch("api/runs/" + currentRun + "/consent", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ approved: approved }),
@@ -267,7 +267,7 @@
   /* ---------- SSE ---------- */
   function listen() {
     if (staticMode) return;  // no engine → no stream; snapshots are on the page
-    var es = new EventSource("/api/events");
+    var es = new EventSource("api/events");
     es.onmessage = function (e) {
       var ev = JSON.parse(e.data);
       if (currentRun && ev.run_id !== currentRun) return;
@@ -295,7 +295,7 @@
       if (snap) renderAutopsy(snap);
       return;
     }
-    fetch("/api/runs/" + currentRun).then(function (r) { return r.json(); })
+    fetch("api/runs/" + currentRun).then(function (r) { return r.json(); })
       .catch(function () { feedLine("console", "lost contact with the engine — results unavailable", "error-line"); })
       .then(function (snap) {
         if (!snap) return;
@@ -348,7 +348,7 @@
     var statusLine = result.status
       ? '<p class="sub-note">run status: <span class="mono">' + result.status + "</span>" +
         (result.verdict ? " · gate verdict: <span class='mono'>" + result.verdict + "</span>" : "") +
-        (result.pr ? ' · <a class="mono" style="color:var(--cyan)" href="/runs/' + snap.run_id + '/pr/PULL_REQUEST.md">evidence PR</a>' : "") +
+        (result.pr ? ' · <a class="mono" style="color:var(--cyan)" href="runs/' + snap.run_id + '/pr/PULL_REQUEST.md">evidence PR</a>' : "") +
         "</p>"
       : '<p class="sub-note">séance in progress …</p>';
     $("autopsy-body").innerHTML =
@@ -415,7 +415,7 @@
     $("f-eco").value = "";
     $("f-ex").focus();
   }
-  fetch("/api/catalog").then(function (r) {
+  fetch("api/catalog").then(function (r) {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
   }).then(function (catalog) {

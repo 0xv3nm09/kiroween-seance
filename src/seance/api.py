@@ -28,6 +28,7 @@ from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from seance import paths
 from seance.crew.workflow import ReviveWorkflow, RunResult
 from seance.events import Event, EventBus
 from seance.models import Ecosystem
@@ -36,7 +37,7 @@ from seance.signals.fixtures import FixtureProvider
 
 CONSENT_TIMEOUT_S = 600
 
-CONSOLE_DIR = Path(__file__).resolve().parents[2] / "console"
+CONSOLE_DIR = paths.REPO_ROOT / "console"
 
 
 class ReviveRequest(BaseModel):
@@ -190,7 +191,7 @@ def create_app(runs_root: Path | None = None) -> FastAPI:
     app = FastAPI(title="Séance — Resurrection Console", version="0.1.0")
     bus = EventBus()
     manager = RunManager(bus)
-    runs_root = runs_root or Path(__file__).resolve().parents[2] / "runs"
+    runs_root = runs_root or paths.runs_root()
     runs_root.mkdir(parents=True, exist_ok=True)  # fresh clone + serve: the /runs mount needs it
 
     def _track_state(ev: Event) -> None:

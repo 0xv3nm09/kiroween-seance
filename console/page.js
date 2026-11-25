@@ -3,7 +3,7 @@
   "use strict";
   var badge = document.getElementById("api-badge");
   var banner = document.getElementById("offline-banner");
-  fetch("/api/catalog")
+  fetch("api/catalog")
     .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
     .then(function () {
       if (badge) { badge.textContent = "engine live"; badge.className = "api-badge live"; }

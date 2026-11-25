@@ -15,11 +15,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from seance import paths
 from seance.crew.workflow import ConsentCallback, ReviveWorkflow, RunResult
 from seance.events import EventBus
 from seance.models import Ecosystem
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = paths.REPO_ROOT
 GRAPHS_DIR = REPO_ROOT / "fixtures" / "graphs"
 FIXTURE_ROOT = REPO_ROOT / "fixtures" / "packages"
 

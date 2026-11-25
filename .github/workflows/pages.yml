@@ -1,0 +1,63 @@
+# Read-only site of recorded runs — GitHub Pages.
+#
+# Publishes the console/ directory as the site root (so the repo root keeps
+# README, docs/ and the engine untouched). The pages use only relative links
+# for pages, assets and the seed snapshot, so they work unchanged at
+# https://<user>.github.io/<repo>/.
+#
+# With no backend, each page's probe of api/catalog 404s and the console
+# falls back to console/seed.json — a snapshot of real recorded runs. The
+# badge reads "static snapshot"; nothing claims a live engine.
+#
+# Until the repository is public this workflow is SKIPPED rather than run:
+# Pages is not available for private repositories, so an attempted deploy would
+# only produce a failed check. The guard reads the repository's visibility from
+# the event, so the workflow activates by itself once the repo is made public
+# (on the next push, or via workflow_dispatch) — no edit needed at the flip.
+name: Pages — read-only site of recorded runs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "console/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage console/ as the site root
+        run: |
+          mkdir -p _site
+          cp -R console/. _site/
+          rm -f _site/.nav.json
+          test -f _site/index.html
+          test -f _site/seed.json
+          test -f _site/tokens.css
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

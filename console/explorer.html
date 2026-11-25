@@ -247,7 +247,7 @@
     if (runs.length) { sel.value = String(runs.length - 1); renderRun(runs[runs.length - 1]); }
   }
 
-  fetch("/api/catalog").then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+  fetch("api/catalog").then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
     .then(function () {
       // live engine: pull the freshest runs through the same seed shape when
       // available; fall back to the seed for the explorer's depth data

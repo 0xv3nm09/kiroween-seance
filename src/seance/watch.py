@@ -19,11 +19,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from seance import paths
 from seance.events import Event, EventBus
 from seance.models import Ecosystem, PackageRef
 from seance.signals import SignalProvider
 
-WATCHLIST_PATH = Path(__file__).resolve().parents[2] / "fixtures" / "watchlist.json"
+WATCHLIST_PATH = paths.FIXTURES_DIR / "watchlist.json"
 
 
 @dataclass(frozen=True)
