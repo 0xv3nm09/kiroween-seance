@@ -1,0 +1,26 @@
+{
+ "id": "UC-09",
+ "title": "Cross-ecosystem breadth",
+ "outcome": "ok",
+ "headline": "the same proof engine resurrects PyPI (docopt) and npm (request) from one console \u2014 the method is ecosystem-agnostic",
+ "runs": [
+  {
+   "target": "pypi:docopt",
+   "ecosystem": "pypi",
+   "status": "safe-to-fork",
+   "verdict": "SAFE_TO_FORK",
+   "survivor": "candidate/c",
+   "duration_s": 0.43,
+   "ledger_verified": true
+  },
+  {
+   "target": "npm:request",
+   "ecosystem": "npm",
+   "status": "safe-to-fork",
+   "verdict": "SAFE_TO_FORK",
+   "survivor": "candidate/c",
+   "duration_s": 3.18,
+   "ledger_verified": true
+  }
+ ]
+}

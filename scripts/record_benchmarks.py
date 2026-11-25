@@ -225,6 +225,25 @@ def main() -> int:
     # ── evidence/usecases/UC-XX.json — one pack per use case (Mandate shape) ──
     uc_dir = EVIDENCE_DIR / "usecases"
     uc_dir.mkdir(exist_ok=True)
+
+    # UC-09 · cross-ecosystem breadth: the same engine, both ecosystems.
+    # Pointer pack over the two real ecosystem revivals (PyPI + npm rows).
+    eco_rows = [r for r in rows if r["ucId"] in ("UC-01", "UC-03")]
+    if len(eco_rows) >= 2:
+        (uc_dir / "UC-09.json").write_text(json.dumps({
+            "id": "UC-09",
+            "title": "Cross-ecosystem breadth",
+            "outcome": "ok" if all(r["expected_ok"] for r in eco_rows) else "fail",
+            "headline": "the same proof engine resurrects PyPI (docopt) and npm "
+                        "(request) from one console — the method is ecosystem-agnostic",
+            "runs": [
+                {"target": r["name"], "ecosystem": r["name"].split(":")[0],
+                 "status": r["got"], "verdict": r["verdict"], "survivor": r["survivor"],
+                 "duration_s": r["duration_s"], "ledger_verified": r["ledger_verified"]}
+                for r in eco_rows
+            ],
+        }, indent=1))
+
     for uc in sorted({r["ucId"] for r in rows}):
         uc_rows = [r for r in rows if r["ucId"] == uc]
         primary = uc_rows[0]

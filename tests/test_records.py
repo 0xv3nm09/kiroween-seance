@@ -55,3 +55,15 @@ def test_system_card_matches_shipped_reality():
     for marker in ("gate.py", "SHA-256 hash chain", "empty execution log",
                    "INCONCLUSIVE", "Seat"):
         assert marker in card, f"system card must mention: {marker}"
+
+
+def test_usecase_index_covers_every_pack():
+    """evidence/UC-INDEX.md must reference every pack file, and every UC the
+    console's Use Cases page shows must be resolvable somewhere in the index."""
+    index = (REPO / "evidence" / "UC-INDEX.md").read_text()
+    packs = sorted(p.name for p in (REPO / "evidence" / "usecases").glob("UC-*.json"))
+    assert len(packs) >= 9  # incl. UC-09 cross-ecosystem pointer pack
+    for pack in packs:
+        assert pack.split(".")[0] in index, f"{pack} not indexed"
+    for uc in range(1, 9):  # the console's Use Cases page shows UC-1..UC-8
+        assert f"UC-{uc}" in index

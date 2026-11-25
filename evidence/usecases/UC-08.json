@@ -1,6 +1,6 @@
 {
  "id": "UC-08",
- "runId": "evil-leftpad-20261123-101824-b1dc7d",
+ "runId": "evil-leftpad-20261125-194325-954c11",
  "title": "Malware autopsy (the cold open)",
  "outcome": "ok",
  "headline": "Booby-trapped corpse refused on 5 exhume findings \u2014 never executed",
@@ -10,7 +10,7 @@
    "status": "refused",
    "verdict": "SUSPICIOUS",
    "survivor": null,
-   "duration_s": 0.0,
+   "duration_s": 0.01,
    "examples": 16,
    "ledger_verified": true,
    "sandbox_executions": 0

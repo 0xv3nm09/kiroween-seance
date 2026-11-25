@@ -226,8 +226,15 @@ scripts/          record_benchmarks · generate_seed · render_results_md · run
 | [`benchmarks/latest.json`](benchmarks/latest.json) | The benchmark record: metrics + one row per recorded run. |
 | [`evidence/`](evidence/) | Runs summary, stats, health, per-use-case packs (UC-01…UC-12). |
 | [`competition/README.md`](competition/README.md) | Official rules records, judging criteria, prize table, dependency audit, prize tracks. |
-| [`docs/screenshots/`](docs/screenshots/) | The four UI frames embedded above. |
+| [`competition/prize-tracks/`](competition/prize-tracks/) | One record per bonus track — requirement, evidence, checklist (Kiro Crew App, Demo, Ghost, Blog, Social Blitz, Student). |
+| [`competition/posters/`](competition/posters/) | Slot reserved for the author-provided posters. |
+| [`evidence/UC-INDEX.md`](evidence/UC-INDEX.md) | Use-case evidence index: where every UC's record lives, both numbering schemes resolved. |
+| [`evidence/usecases/`](evidence/usecases/) | Per-use-case evidence packs (UC-01…UC-12) from real runs. |
+| [`docs/screenshots/`](docs/screenshots/) | The six UI frames embedded above. |
 | [`.kiro/specs/seance-revival/`](.kiro/specs/seance-revival/requirements.md) | The spec: EARS requirements, design decisions, task state. |
+| [`.env.example`](.env.example) | Environment template — the demo needs none of it; live-mode wiring. |
+| [`deploy/seance.service`](deploy/seance.service) + [`Dockerfile`](Dockerfile) | The server unit and the verified container build. |
+| [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | The Pages publisher — skips while the repo is private, activates at the flip. |
 
 ## License
 
