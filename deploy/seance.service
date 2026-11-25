@@ -1,0 +1,28 @@
+# Séance console — systemd unit.
+#
+#   sudo cp deploy/seance.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now seance
+#
+# Before installing: check the paths (WorkingDirectory, the uv venv's python)
+# and read docs/DEPLOY.md §3 — the API has no authentication, so a public
+# instance is a shared demo.
+
+[Unit]
+Description=Séance — resurrection console (FastAPI + static console)
+After=network.target
+
+[Service]
+Type=simple
+User=seance
+Group=seance
+WorkingDirectory=/opt/seance
+ExecStart=/opt/seance/.venv/bin/seance serve --host 0.0.0.0 --port 8787
+Restart=on-failure
+RestartSec=3
+
+# Every séance spawns sandboxed subprocesses; a public instance should not
+# accumulate candidate trees forever.
+ExecStartPre=/bin/mkdir -p /opt/seance/runs
+
+[Install]
+WantedBy=multi-user.target

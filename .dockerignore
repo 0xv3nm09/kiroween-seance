@@ -1,0 +1,16 @@
+# Keep the image small and free of local-only material.
+.git
+.venv
+runs
+local
+scripts/.runtime-audit-runs
+scripts/.seed-runs
+scripts/.bench-runs
+__pycache__
+**/__pycache__
+.pytest_cache
+.ruff_cache
+*.egg-info
+.DS_Store
+docs/screenshots
+.env
