@@ -88,17 +88,64 @@ Generated from live executions — see
 0 vulnerabilities in our own dependencies (OSV-scanned —
 [audit](competition/dependency-audit.md)).
 
-## Proof it works — real frames
+## Inside the console — the surfaces that carry data
 
-Frames captured from the running console (1440×900). Top row: the product
-doing its two signature things. Bottom row: the inspection surfaces a judge
-can click through.
+Six screens, each holding data that matters. All live at
+`http://127.0.0.1:8787` while the engine runs; the same pages degrade honestly
+to a recorded-runs snapshot on GitHub Pages.
 
-| Live séance — parked at the consent gate | Home — the verification standard |
-| --- | --- |
-| ![Live console: the request séance streamed to SAFE_TO_FORK and parked at the consent gate](docs/screenshots/live-console-consent-gate.png) | ![Home: thesis, gate invariant callout, achievement tags](docs/screenshots/home-overview.png) |
-| **Graveyard grid — blast radius + trace drawer** | **Security board — a CVE closed by proof** |
-| ![Graveyard grid with the trace drawer open on request: blast-radius math and raw signal record](docs/screenshots/graveyard-grid-trace.png) | ![Security board with the CVE-2026-00042 trace: closed by differential proof](docs/screenshots/security-board-closed-cve.png) |
+### 1 · The Séance — live, parked at the consent gate
+
+![Live console: the request séance streamed to SAFE_TO_FORK and parked at the consent gate](docs/screenshots/live-console-consent-gate.png)
+
+The crew streaming live: oracle captured, three candidates materialised,
+scorecards measured — then the run **stops and waits for a person**. Approve
+and the evidence PR is written; decline and nothing ships. The feed lines are
+the run's own events, not a script.
+
+### 2 · Graveyard Grid — every corpse, ranked
+
+![Graveyard grid: eleven corpses ranked by blast radius, filters and CSV export](docs/screenshots/graveyard-grid.png)
+
+The triage view: all eleven targets ranked by **blast radius**
+(dependents × open CVEs × months dead). Filter by ecosystem or kind, export
+CSV, open any row's full signal record in a trace drawer — and one click takes
+a vendored corpse straight to its séance.
+
+### 3 · Proof Explorer — the divergence, per input
+
+![Proof Explorer: candidate cards with gate-rule replay and held divergences](docs/screenshots/proof-explorer-divergences.png)
+
+This kills the "is it just Dependabot?" question. Every candidate's scorecard
+with **which gate rule fired and why**, replayed from measured values; below,
+the divergences split **intended-fix vs HELD** — each row is one generated
+input, old observation vs candidate observation.
+
+### 4 · Security Board — a CVE closed by proof
+
+![Security board: four CVEs, one closed by proof, others marked as the worklist](docs/screenshots/security-board.png)
+
+The security engineer's view: every CVE across the graveyard, weighted by
+blast radius, with an honest state per row — `CLOSED by proof` only where the
+differential run proved the vulnerable path changed and nothing else did.
+Open rows are the worklist.
+
+### 5 · The Mausoleum — the wall of proven revivals
+
+![Mausoleum: four proven revivals with grades and receipts](docs/screenshots/mausoleum-wall.png)
+
+Every card is a real revival with its receipt: grade, identical-%, what was
+closed, containment summary — each opening its full evidence pack. The seed of
+the public-registry idea (UC-15): a trust record the ecosystem builds on.
+
+### 6 · Fleet Watch — resurrection as prevention
+
+![Fleet watch: the lockfile view with alive and still-dead states](docs/screenshots/fleet-watch-sweep.png)
+
+The standing watch swept this dependency list for real: `alive` rows are the
+control, `still-dead` rows are known corpses carried in state, and a
+`newly-dead` row would mean the watch caught the transition and **staged the
+revival before the next CVE lands**.
 
 ## How it works
 
