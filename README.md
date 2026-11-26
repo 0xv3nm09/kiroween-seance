@@ -88,64 +88,42 @@ Generated from live executions — see
 0 vulnerabilities in our own dependencies (OSV-scanned —
 [audit](competition/dependency-audit.md)).
 
-## Inside the console — the surfaces that carry data
+## Proof it works — real frames
 
-Six screens, each holding data that matters. All live at
-`http://127.0.0.1:8787` while the engine runs; the same pages degrade honestly
-to a recorded-runs snapshot on GitHub Pages.
+Frames from the running console (1880×1019, captured 2026-11-26). Per-use-case
+run records: [`evidence/UC-INDEX.md`](evidence/UC-INDEX.md).
 
-### 1 · The Séance — live, parked at the consent gate
+### The Séance — achievements, measured
 
-![Live console: the request séance streamed to SAFE_TO_FORK and parked at the consent gate](docs/screenshots/live-console-consent-gate.png)
+![Home: achievement chips, proven-target stats, and the Verified Achievements table with outcome pills](docs/screenshots/home-verified-achievements.png)
 
-The crew streaming live: oracle captured, three candidates materialised,
-scorecards measured — then the run **stops and waits for a person**. Approve
-and the evidence PR is written; decline and nothing ships. The feed lines are
-the run's own events, not a script.
+The achievements table — every row an outcome with its pill: `survivor 100.0%
+identical`, `rejected at 68.8%`, `vulnerable path closed`, `5 security
+findings`. Green pills are revivals that passed the gate; red pills are
+candidates or corpses the gate killed. Every metric measured from real runs.
 
-### 2 · Graveyard Grid — every corpse, ranked
+### The Graveyard — the console's card view
 
-![Graveyard grid: eleven corpses ranked by blast radius, filters and CSV export](docs/screenshots/graveyard-grid.png)
+![Console graveyard tab: eleven corpse cards with blast radius, dependents, CVEs and status](docs/screenshots/console-graveyard-cards.png)
 
-The triage view: all eleven targets ranked by **blast radius**
-(dependents × open CVEs × months dead). Filter by ecosystem or kind, export
-CSV, open any row's full signal record in a trace drawer — and one click takes
-a vendored corpse straight to its séance.
+Eleven corpses as cards — blast radius, dependents, open CVEs, months dead,
+status. Vendored corpses (docopt, mathbox, mathbox-cli, request) are marked
+séance-ready; evil-leftpad carries the red `MAL — refused on sight` badge.
 
-### 3 · Proof Explorer — the divergence, per input
+### Graveyard Grid — filter, sort, export
 
-![Proof Explorer: candidate cards with gate-rule replay and held divergences](docs/screenshots/proof-explorer-divergences.png)
+![Graveyard Grid page: the sortable inspection table with CSV export](docs/screenshots/graveyard-grid-table.png)
 
-This kills the "is it just Dependabot?" question. Every candidate's scorecard
-with **which gate rule fired and why**, replayed from measured values; below,
-the divergences split **intended-fix vs HELD** — each row is one generated
-input, old observation vs candidate observation.
+The inspection table: filter by ecosystem or kind, sort by blast radius,
+export CSV. One click per row opens the full signal record.
 
-### 4 · Security Board — a CVE closed by proof
+### Trace drawer — every claim opens its evidence
 
-![Security board: four CVEs, one closed by proof, others marked as the worklist](docs/screenshots/security-board.png)
+![Trace drawer open on istanbul: blast-radius math, raw signal record JSON, catalog-entry note](docs/screenshots/graveyard-grid-trace-drawer.png)
 
-The security engineer's view: every CVE across the graveyard, weighted by
-blast radius, with an honest state per row — `CLOSED by proof` only where the
-differential run proved the vulnerable path changed and nothing else did.
-Open rows are the worklist.
-
-### 5 · The Mausoleum — the wall of proven revivals
-
-![Mausoleum: four proven revivals with grades and receipts](docs/screenshots/mausoleum-wall.png)
-
-Every card is a real revival with its receipt: grade, identical-%, what was
-closed, containment summary — each opening its full evidence pack. The seed of
-the public-registry idea (UC-15): a trust record the ecosystem builds on.
-
-### 6 · Fleet Watch — resurrection as prevention
-
-![Fleet watch: the lockfile view with alive and still-dead states](docs/screenshots/fleet-watch-sweep.png)
-
-The standing watch swept this dependency list for real: `alive` rows are the
-control, `still-dead` rows are known corpses carried in state, and a
-`newly-dead` row would mean the watch caught the transition and **staged the
-revival before the next CVE lands**.
+Clicking the istanbul row opens its trace: the blast-radius math
+(210k × 1 × 130 = 27.3M), the raw signal record as JSON, and the honest
+kind note — a catalog entry, real dead-ness metadata, no harness yet.
 
 ## How it works
 
