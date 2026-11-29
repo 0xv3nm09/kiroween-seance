@@ -50,6 +50,10 @@ subprocess sandbox, committed corpses.
 
 ## Quick start (demo mode — fully offline, no credits, FR-13)
 
+**For judges — 60 seconds:** paste the block below top to bottom. No keys, no
+network after install. The refused corpse comes first; a proof-carrying revival
+second; the gate's kills are in the results table below.
+
 ```bash
 uv venv --python 3.12 && uv pip install -e '.[dev]'
 
@@ -65,6 +69,24 @@ uv run seance serve                             # the console → :8787
 
 Requirements: `uv`, Python 3.12 (fetched automatically), and **Node 26** for the
 `request` target only.
+
+## Adopt it in your stack
+
+Three entry points, all offline by default:
+
+```bash
+seance revive <package>        # one revival → evidence bundle + consent gate
+seance revive-graph <stack>    # a dependency tree, proven bottom-up
+seance watch --once            # cron-able: rank the yard, stage the newly-dead
+```
+
+- **In CI** — run `seance revive` against a pinned dead dependency and attach the
+  generated evidence bundle to the PR: candidate diff, replayed corpus, gate
+  verdict, and the sha256 chain that pins them together.
+- **In ops** — `seance watch` on a schedule ranks your yard by blast radius and
+  stages transitions only for *newly-dead* packages; outages don't double-stage.
+- **In review** — nothing publishes without a human consent; declines are
+  recorded on the ledger too, so "we looked and said no" is auditable.
 
 ## Results — the recorded runs (Nov 2026)
 
@@ -84,9 +106,35 @@ Generated from live executions — see
 | consent declined | nothing shipped | decline logged, no PR (E-05) |
 | watch sweep | transitions staged | newly-dead only; outage-tolerant |
 
-**9/9 ledger chains verified** · 120 tests · 44/44 runtime checks ·
-0 vulnerabilities in our own dependencies (OSV-scanned —
-[audit](competition/dependency-audit.md)).
+**At a glance**
+
+- ✅ **6 packages revived with proof** — docopt, request, mathbox, mathbox-cli,
+  both mathbox-stack nodes; every survivor 100.0% identical, 0 API diff
+- ✅ **Malware refused before execution** — evil-leftpad: 5 exhume findings,
+  execution log empty; the class of attack xz nearly shipped, caught on the slab
+- ✅ **Consent enforced** — a declined consent ships nothing; the decline itself
+  is on the ledger, so "we looked and said no" is auditable
+- ✅ **Offline and deterministic** — 0 API credits, **0 model tokens in the
+  verdict path**; all 9 recorded séances cost 5.4 s of engine time, and they
+  replay identically on any machine
+- ✅ **9/9 ledger chains verified** · 120 tests · 44/44 runtime checks ·
+  0 vulnerabilities in our own dependencies (OSV-scanned —
+  [audit](competition/dependency-audit.md))
+- ⚠️ **One tracked corpse has no harness yet** — istanbul is ranked and traced
+  (27.3M monthly-install blast radius) but cannot be revived until its harness
+  is vendored; its trace drawer says so in the console
+- ⚠️ **Deeper stacks are supported, not yet proven** — 2-node stacks are proven
+  bottom-up (UC-04); 3+ node trees run the same code path with no real corpse
+  tree of that depth vendored ([UC-INDEX](evidence/UC-INDEX.md))
+
+```
+verdict mix (9 recorded runs, Nov 2026)
+
+  Safe-to-fork  ████████████   6   survivors at 100.0% identical · CVE closed with proof
+  Refused       ██             1   booby-trapped corpse — never executed
+  Declined      ██             1   proof passed, human said no — nothing shipped
+  Watch sweep   ██             1   5 deps swept · 0 newly-dead staged
+```
 
 ## Proof it works — real frames
 
@@ -188,6 +236,19 @@ scripts/          record_benchmarks · generate_seed · render_results_md · run
 - **Category** — Resurrection: two real dead packages revived with proof,
   one malicious imposter refused.
 - **Bonus tracks** — see [`competition/prize-tracks/`](competition/prize-tracks/).
+
+## Roadmap
+
+What is real today versus what is next — nothing in between:
+
+- **Shipped** — everything on this page: the gate, the oracle, sandbox
+  containment, the ledger, the watch, the ten-page console, the container. On
+  disk, tested, reproducible.
+- **Next** — a token gate for the mutating API endpoints (the demo is
+  unauthenticated by design; [docs/DEPLOY.md](docs/DEPLOY.md) §3 says so before
+  you expose a port) · a vendored harness for `istanbul`, the yard's
+  second-largest blast radius · deeper real-world stacks (3+ nodes) · more
+  ecosystems (Cargo, Packagist) on the same oracle contract.
 
 ## Documentation map
 

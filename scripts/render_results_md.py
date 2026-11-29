@@ -127,6 +127,33 @@ def main() -> int:
     )
     lines.append("")
 
+    # ── known gaps: documented, not hidden ──
+    lines.append("## Known gaps — documented, not hidden")
+    lines.append("")
+    lines.append(
+        "- **`istanbul` is tracked but not revivable yet.** It sits in the yard "
+        "ranked by its 27.3M monthly-install blast radius, but its harness is not "
+        "vendored, so no oracle can be distilled — its trace drawer in the console "
+        "says exactly that."
+    )
+    lines.append(
+        "- **Deeper stacks are supported, not yet proven.** The engine revives "
+        "2-node stacks bottom-up (UC-04). 3+ node trees run the same code path, but "
+        "no real corpse tree of that depth is vendored, so the claim stops where the "
+        "evidence stops."
+    )
+    lines.append(
+        "- **The mutating API is unauthenticated by design.** Right for the offline "
+        "demo, wrong for an exposed port. The token gate is roadmap, not shipped — "
+        "`docs/DEPLOY.md` §3 says so before you expose one."
+    )
+    lines.append(
+        "- **The sandbox falls back honestly.** Without a Docker daemon, containment "
+        "uses the subprocess backend, and every containment receipt names the backend "
+        "that actually ran. No receipt claims Docker when Docker wasn't there."
+    )
+    lines.append("")
+
     # ── how to re-run ──
     lines.append("## Re-run it yourself")
     lines.append("")

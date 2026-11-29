@@ -100,3 +100,10 @@ are real measurements on real code.
 | [`../evidence/`](../evidence/) | runs summary, stats, health, per-use-case packs |
 | [`../competition/runtime-report.md`](../competition/runtime-report.md) | every page, endpoint and flow called against the running app |
 | [`../competition/dependency-audit.md`](../competition/dependency-audit.md) | OSV + npm audit + license scan of everything shipped |
+
+## What this evidence does not show
+
+Honesty cuts both ways — the gaps are recorded next to the wins:
+[`RESULTS.md → Known gaps`](RESULTS.md#known-gaps--documented-not-hidden)
+(istanbul's missing harness, unproven deeper stacks, the deliberately
+unauthenticated demo API, the sandbox's honest backend fallback).

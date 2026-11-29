@@ -54,6 +54,13 @@ Both are property-based-test kills: the candidate still *worked* on every hand-w
 
 The third row is the important one: a candidate can be *perfectly identical* and still be refused, because identity is not closure.
 
+## Known gaps — documented, not hidden
+
+- **`istanbul` is tracked but not revivable yet.** It sits in the yard ranked by its 27.3M monthly-install blast radius, but its harness is not vendored, so no oracle can be distilled — its trace drawer in the console says exactly that.
+- **Deeper stacks are supported, not yet proven.** The engine revives 2-node stacks bottom-up (UC-04). 3+ node trees run the same code path, but no real corpse tree of that depth is vendored, so the claim stops where the evidence stops.
+- **The mutating API is unauthenticated by design.** Right for the offline demo, wrong for an exposed port. The token gate is roadmap, not shipped — `docs/DEPLOY.md` §3 says so before you expose one.
+- **The sandbox falls back honestly.** Without a Docker daemon, containment uses the subprocess backend, and every containment receipt names the backend that actually ran. No receipt claims Docker when Docker wasn't there.
+
 ## Re-run it yourself
 
 ```bash
@@ -62,4 +69,4 @@ uv run python scripts/render_results_md.py    # re-renders this page
 uv run pytest                                   # 120 tests, offline
 ```
 
-_Rendered 2026-11-29T14:44:49+00:00 from `benchmarks/latest.json`._
+_Rendered 2026-11-29T18:13:49+00:00 from `benchmarks/latest.json`._
