@@ -133,7 +133,7 @@ def main() -> int:
     lines.append("```bash")
     lines.append("uv run python scripts/record_benchmarks.py   # re-records benchmarks/ + evidence/")
     lines.append("uv run python scripts/render_results_md.py    # re-renders this page")
-    lines.append("uv run pytest                                   # 119 tests, offline")
+    lines.append("uv run pytest                                   # 120 tests, offline")
     lines.append("```")
     lines.append("")
     lines.append(

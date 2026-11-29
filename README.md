@@ -53,7 +53,7 @@ subprocess sandbox, committed corpses.
 ```bash
 uv venv --python 3.12 && uv pip install -e '.[dev]'
 
-uv run pytest                                   # 119 tests, offline
+uv run pytest                                   # 120 tests, offline
 uv run seance revive evil-leftpad               # the cold open: refused
 uv run seance revive docopt --yes               # a revival with proof
 uv run seance revive request --yes              # a runtime jump, on Node 26
@@ -84,7 +84,7 @@ Generated from live executions — see
 | consent declined | nothing shipped | decline logged, no PR (E-05) |
 | watch sweep | transitions staged | newly-dead only; outage-tolerant |
 
-**9/9 ledger chains verified** · 119 tests · 44/44 runtime checks ·
+**9/9 ledger chains verified** · 120 tests · 44/44 runtime checks ·
 0 vulnerabilities in our own dependencies (OSV-scanned —
 [audit](competition/dependency-audit.md)).
 
@@ -163,7 +163,7 @@ The short version — the full contract is
 src/seance/       the engine — 26 modules in 5 layers (see ARCHITECTURE.md)
 fixtures/         vendored corpses + per-target harnesses (strategy, runner, patches)
 console/          the ten-page console — static-or-live, no build step
-tests/            119 tests mirroring the eval scenarios (E-01…E-09) + API/CLI/sandbox
+tests/            120 tests mirroring the eval scenarios (E-01…E-09) + API/CLI/sandbox
 benchmarks/       recorded benchmark runs (latest.json + dated snapshots)
 evidence/         runs summary, stats, health, per-use-case packs (UC-01…UC-12)
 docs/             architecture, diagrams, results, evidence, feedback, Kiro, deploy
