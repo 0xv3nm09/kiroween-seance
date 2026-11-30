@@ -5,6 +5,99 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Séance — proof explorer</title>
 <link rel="stylesheet" href="tokens.css?v=12">
+<style>
+  /* ── explorer.html scope (px-): divergence forensics, logs-page vocabulary ── */
+
+  .px-head{margin:22px 0 6px}
+  .px-eyebrow{font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--witch);margin:0 0 10px}
+  .px-h{font-family:"Cinzel",serif;font-weight:700;font-size:1.7rem;line-height:1.25;
+    margin:0 0 10px;color:#f6f3ea;text-wrap:balance}
+  .px-h .hl{color:var(--witch)}
+  .px-lede{font-size:.92rem;color:var(--muted);line-height:1.65;margin:0;max-width:72ch}
+  .px-lede strong{color:var(--fg)}
+  .px-lede code{color:var(--cyan)}
+
+  /* verdict legend (six types, counted) */
+  .px-legend{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+  .px-legend .t{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.08em;
+    border:1px solid var(--line-2);border-radius:999px;padding:4px 12px;color:var(--muted)}
+  .px-legend .t .n{color:var(--faint)}
+
+  /* selector row */
+  .px-select-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0 0}
+  .px-select{flex:1;min-width:320px;appearance:none;-webkit-appearance:none;
+    font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--fg);
+    background:rgba(13,18,27,.7) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2397a1aa' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;
+    border:1px solid var(--line-2);border-radius:12px;padding:12px 40px 12px 14px;cursor:pointer}
+  .px-select:focus{outline:2px solid var(--azure);outline-offset:1px;border-color:var(--azure-dim)}
+  .px-select option{background:var(--panel);color:var(--fg)}
+
+  /* pills */
+  .px-pill{font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.12em;
+    border-radius:999px;padding:5px 13px;white-space:nowrap;cursor:pointer}
+  .px-pill.safe{color:var(--witch);border:1px solid var(--witch-dim);background:var(--witch-bg)}
+  .px-pill.killed{color:var(--blood);border:1px solid #6b2f36;background:rgba(232,89,95,.09)}
+  .px-pill.needs{color:var(--gold);border:1px solid #4a3f22;background:rgba(232,196,104,.08)}
+  .px-pill.inconclusive{color:var(--azure);border:1px solid var(--azure-dim);background:var(--azure-bg)}
+  .px-pill.refused{color:var(--blood);border:1px solid #6b2f36;background:rgba(232,89,95,.09)}
+  .px-pill.declined{color:var(--gold);border:1px solid #4a3f22;background:rgba(232,196,104,.08)}
+  .px-pill.info{color:var(--azure);border:1px solid var(--azure-dim);background:var(--azure-bg)}
+
+  /* summary tiles */
+  .px-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 0}
+  .px-tile{border:1px solid var(--line);border-radius:12px;padding:13px 15px 11px;
+    background:rgba(13,18,27,.55)}
+  .px-tile .k{font-family:"JetBrains Mono",monospace;font-size:.55rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--faint);margin:0 0 6px}
+  .px-tile .v{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--fg);
+    font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:0}
+  .px-tile .v.g{color:var(--witch)} .px-tile .v.b{color:var(--blood)}
+  .px-tile .v.az{color:var(--azure)}
+
+  /* run narrative */
+  .px-note{border:1px solid var(--line);border-left:2px solid var(--witch);border-radius:12px;
+    padding:13px 16px;background:rgba(10,14,22,.55);margin:16px 0 0}
+  .px-note p{font-size:.84rem;color:var(--muted);line-height:1.6;margin:0;overflow-wrap:anywhere}
+  .px-note p strong{color:var(--fg)}
+
+  /* candidate cards */
+  .px-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:rgba(10,14,22,.55);margin:16px 0 0}
+  .px-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    flex-wrap:wrap;padding:13px 18px;border-bottom:1px solid var(--line);background:rgba(7,9,13,.5)}
+  .px-card-head .who{display:flex;align-items:center;gap:12px;min-width:0}
+  .px-card-head .who .nm{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--fg);
+    overflow-wrap:anywhere}
+  .px-card-head .metrics{font-family:"JetBrains Mono",monospace;font-size:.62rem;
+    color:var(--muted);letter-spacing:.04em}
+  .px-rule{padding:10px 18px;border-bottom:1px solid rgba(29,39,53,.6);
+    font-size:.76rem;color:var(--muted);line-height:1.6;background:rgba(13,18,27,.35)}
+  .px-rule .rn{font-family:"JetBrains Mono",monospace;color:var(--azure)}
+  .px-rule .mono, .px-note .mono{overflow-wrap:anywhere}
+
+  /* divergence split */
+  .px-split{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .px-split .side{padding:14px 18px 16px;min-width:0}
+  .px-split .side + .side{border-left:1px solid var(--line)}
+  .px-split h4{font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.1em;
+    text-transform:uppercase;margin:0 0 8px}
+  .px-split h4.held{color:var(--ember)}
+  .px-split h4.intended{color:var(--witch)}
+  .px-split .none{font-size:.74rem;color:var(--faint);font-style:italic;margin:0}
+  .px-split table{width:100%;border-collapse:collapse}
+  .px-split th{font-family:"JetBrains Mono",monospace;font-size:.54rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--faint);text-align:left;padding:4px 8px 6px 0}
+  .px-split td{font-family:"JetBrains Mono",monospace;font-size:.62rem;color:var(--muted);
+    padding:6px 8px 6px 0;border-top:1px solid rgba(29,39,53,.5);vertical-align:top;
+    overflow-wrap:anywhere}
+  .px-split tr.traceable{cursor:pointer}
+  .px-split tr.traceable:hover td{color:var(--fg);background:rgba(91,140,255,.05)}
+  .px-split .trace-glyph{color:var(--azure);margin-left:6px}
+
+  @media (max-width:1000px){.px-split{grid-template-columns:1fr}
+    .px-split .side + .side{border-left:0;border-top:1px solid var(--line)}}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -85,7 +178,6 @@
       </div>
     </nav>
     <div class="foot">
-      <span id="api-badge" class="api-badge">…</span>
       <span class="status-pill"><span class="dot"></span>ENGINE READY · 120 TESTS</span>
       <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>MIT · Python 3.12 + Node 26</p>
     </div>
@@ -100,19 +192,28 @@
           <span class="crumb-current">Proof Explorer</span>
         </div>
         <div class="top-actions">
+          <a href="logs.html" class="top-btn ghost">Proof &amp; Logs</a>
+          <a href="https://github.com/0xv3nm09/kiroween-seance" target="_blank" rel="noopener" class="top-btn ghost">GitHub ↗</a>
           <span id="api-badge" class="api-badge">checking engine…</span>
         </div>
       </header>
 
-      <div class="band">
-        <p class="over">proof explorer</p>
-        <h2>The proof, made inspectable — down to the input</h2>
-        <p class="lead">Pick a captured run. Every candidate's measured numbers, the <b>divergences split intended-fix vs HELD</b>, the containment receipt — and a replay of the gate's ordered rule table showing <b>which rule fired and why</b>. Click anything: <b>⤢ trace</b>.</p>
+      <div class="px-head">
+        <p class="px-eyebrow">Proof Explorer</p>
+        <h2 class="px-h">The proof, made inspectable — <span class="hl">down to the input.</span></h2>
+        <p class="pl-lede px-lede">
+          Pick a captured run. Every candidate's measured numbers, the
+          <strong>divergences split intended-fix vs HELD</strong>, the containment receipt — and a
+          replay of the gate's ordered rule table showing <strong>which rule fired and why</strong>.
+          Click any divergence row or verdict pill: <strong>⤢ trace</strong>. The ledgers live on
+          <a href="logs.html" style="color:var(--azure);text-decoration:none;border-bottom:1px dotted var(--azure-dim)">Proof &amp; Logs</a>.
+        </p>
+        <div class="px-legend" id="px-legend"></div>
       </div>
 
-      <div class="grid-tools">
-        <select id="run" aria-label="captured run" style="min-width:300px"></select>
-        <span class="mono" id="run-note" style="font-size:.62rem;color:var(--faint)"></span>
+      <div class="px-select-row">
+        <select class="px-select" id="run" aria-label="captured run"></select>
+        <span id="px-outcome"></span>
       </div>
 
       <div id="explorer"></div>
@@ -126,10 +227,14 @@
   "use strict";
   var runs = [];
 
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+  function pct(x){ return Math.round(x * 1000) / 10; }
+
   /* the gate's ordered rule table — display replay from measured values.
      The engine's gate.py is authoritative; this mirrors it for the drawer. */
   function gateReplay(c) {
-    // containment is the receipt's summary string: "clean · …" or findings
     var containmentClean = typeof c.containment === "string"
       ? c.containment.indexOf("clean") === 0
       : !!c.containment.clean;
@@ -151,50 +256,103 @@
     return { rule: 6, text: "NEEDS_CHANGES — at least one gate condition failed" };
   }
 
-  function pct(x) { return Math.round(x * 1000) / 10; }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var STATUS_CLASS = {
+    "safe-to-fork": "safe", "refused": "refused", "declined": "declined",
+    "needs-changes": "needs", "inconclusive": "inconclusive"
+  };
+  var STATUS_LABEL = {
+    "safe-to-fork": "SAFE_TO_FORK", "refused": "REFUSED", "declined": "DECLINED",
+    "needs-changes": "NEEDS_CHANGES", "inconclusive": "INCONCLUSIVE"
+  };
+  function runPill(status) {
+    return '<span class="px-pill ' + (STATUS_CLASS[status] || "info") + '">' +
+      esc(STATUS_LABEL[status] || status || "—") + "</span>";
+  }
+
+  /* legend: counts per verdict type across the captured runs */
+  function renderLegend() {
+    var counts = {};
+    runs.forEach(function (r) {
+      var s = r.result ? r.result.status : "?";
+      counts[s] = (counts[s] || 0) + 1;
+    });
+    var order = ["safe-to-fork", "refused", "declined", "needs-changes", "inconclusive"];
+    $("px-legend").innerHTML = order.map(function (s) {
+      return '<span class="t">' + esc(STATUS_LABEL[s]) + ' <span class="n">×' + (counts[s] || 0) + "</span></span>";
+    }).join("");
+  }
+
+  function tile(k, v, cls) {
+    return '<div class="px-tile"><p class="k">' + esc(k) + '</p><p class="v ' + (cls || "") + '">' + v + "</p></div>";
+  }
 
   function divergenceTable(divs, kind) {
-    if (!divs.length) return kind === "held" ? "_none — the clean surface held byte-for-byte_" : "_none_";
-    return divs.map(function (d, i) {
-      return '<tr class="traceable" data-kind="' + kind + '" data-i="' + i + '"><td class="mono" style="font-size:.66rem">' +
-        esc(JSON.stringify(d.input)).slice(0, 90) + '<span class="trace-glyph">⤢</span></td>' +
-        '<td class="mono" style="font-size:.62rem">' + esc(JSON.stringify(d.old)).slice(0, 60) + '</td>' +
-        '<td class="mono" style="font-size:.62rem">' + esc(JSON.stringify(d.new)).slice(0, 60) + '</td></tr>';
-    }).join("");
+    if (!divs.length) {
+      return '<p class="none">' + (kind === "held"
+        ? "none — the clean surface held byte-for-byte" : "none") + "</p>";
+    }
+    return '<table><thead><tr><th>input</th><th>old (corpse)</th><th>' +
+      (kind === "held" ? "candidate" : "new (proved)") + "</th></tr></thead><tbody>" +
+      divs.map(function (d, i) {
+        return '<tr class="traceable" data-kind="' + kind + '" data-i="' + i + '" title="click for the full trace">' +
+          '<td>' + esc(JSON.stringify(d.input)).slice(0, 90) + '<span class="trace-glyph">⤢</span></td>' +
+          '<td>' + esc(JSON.stringify(d.old)).slice(0, 60) + '</td>' +
+          '<td>' + esc(JSON.stringify(d.new)).slice(0, 60) + '</td></tr>';
+      }).join("") + "</tbody></table>";
   }
 
   function renderRun(snap) {
     var result = snap.result || {};
-    var explorer = document.getElementById("explorer");
-    document.getElementById("run-note").textContent =
-      (result.verdict ? "gate verdict: " + result.verdict : "") +
-      (result.note ? " · " + result.note : "");
+    var led = snap.ledger || null;
+    var explorer = $("explorer");
+
+    var heldTotal = (snap.scorecards || []).reduce(function (a, c) {
+      return a + (c.divergences || []).length; }, 0);
+    var intendedTotal = (snap.scorecards || []).reduce(function (a, c) {
+      return a + (c.intended_fixes || []).length; }, 0);
+
+    var head = '<div class="px-tiles">' +
+      tile("Run verdict", runPill(result.status)) +
+      tile("Survivor", esc(result.survivor || "— none —"), result.survivor ? "g" : "b") +
+      tile("Candidates", String((snap.scorecards || []).length)) +
+      tile("HELD divergences", String(heldTotal), heldTotal ? "b" : "g") +
+      tile("Allow-listed fixes", String(intendedTotal), intendedTotal ? "az" : "") +
+      (led ? tile("Ledger", (led.verified ? "✓ " : "✗ ") + led.entries + " entries",
+                    led.verified ? "g" : "b") : "") +
+      "</div>";
+    var note = result.note
+      ? '<div class="px-note"><p><strong>' + esc(snap.target) + ":</strong> " + esc(result.note) + "</p></div>"
+      : "";
 
     var cards = (snap.scorecards || []).map(function (c) {
       var replay = gateReplay(c);
       var kept = c.candidate === result.survivor && result.status === "safe-to-fork";
-      return '<div class="card" style="margin-bottom:16px">' +
-        '<h3 class="sub"><span class="vpill ' + (kept ? "safe" : "needs") + '" data-cand="' + c.candidate + '">' +
-        (kept ? "✓ SAFE_TO_FORK" : "✕ " + (c.verdict || "NEEDS_CHANGES")) + '</span> ' + c.candidate +
-        '<span class="tag">' + pct(c.identical_pct) + '% identical · ' + c.examples + ' inputs · api_diff ' + c.api_diff + '</span></h3>' +
-        '<p class="sub-note" style="margin:6px 0 12px">gate rule #' + replay.rule + ' fired — <span class="mono">' + esc(replay.text) + '</span> · containment: <span class="mono">' + esc(c.containment) + '</span> · <span class="mono" style="color:var(--faint)">cve_closed: ' + (c.cve_closed === null ? "n/a" : c.cve_closed) + '</span></p>' +
-        '<div class="split">' +
-        '<div><h4 class="mono" style="font-size:.62rem;letter-spacing:.1em;color:var(--ember);text-transform:uppercase;margin:0 0 6px">HELD divergences — reverted</h4>' +
-        '<div class="scroll"><table style="min-width:0"><thead><tr><th>input</th><th>old (corpse)</th><th>candidate</th></tr></thead><tbody>' +
-        divergenceTable(c.divergences || [], "held") + '</tbody></table></div></div>' +
-        '<div><h4 class="mono" style="font-size:.62rem;letter-spacing:.1em;color:var(--witch);text-transform:uppercase;margin:0 0 6px">ALLOW-LISTED intended fixes</h4>' +
-        '<div class="scroll"><table style="min-width:0"><thead><tr><th>input</th><th>old</th><th>new (proved)</th></tr></thead><tbody>' +
-        divergenceTable(c.intended_fixes || [], "intended") + '</tbody></table></div></div>' +
-        '</div></div>';
+      return '<div class="px-card">' +
+        '<div class="px-card-head"><span class="who">' +
+        '<span class="px-pill ' + (kept ? "safe" : (c.verdict === "INCONCLUSIVE" ? "inconclusive" : "needs")) +
+        '" data-cand="' + esc(c.candidate) + '" title="click: the gate rule evaluation, as code">' +
+        (kept ? "✓ SAFE_TO_FORK" : "✕ " + esc(c.verdict || "NEEDS_CHANGES")) + "</span>" +
+        '<span class="nm">' + esc(c.candidate) + "</span></span>" +
+        '<span class="metrics">' + pct(c.identical_pct) + '% identical · ' + c.examples +
+        " inputs · api_diff " + c.api_diff + "</span></div>" +
+        '<div class="px-rule">gate rule <span class="rn">#' + replay.rule + "</span> fired — " +
+        esc(replay.text) + " · containment: <span class='mono'>" + esc(c.containment) +
+        "</span> · <span class='mono' style='color:var(--faint)'>cve_closed: " +
+        (c.cve_closed === null ? "n/a" : c.cve_closed) + "</span></div>" +
+        '<div class="px-split">' +
+        '<div class="side"><h4 class="held">HELD divergences — reverted</h4>' +
+        divergenceTable(c.divergences || [], "held") + "</div>" +
+        '<div class="side"><h4 class="intended">Allow-listed intended fixes</h4>' +
+        divergenceTable(c.intended_fixes || [], "intended") + "</div>" +
+        "</div></div>";
     }).join("");
 
-    explorer.innerHTML = cards || '<p class="sub-note">no scorecards on this run.</p>';
+    explorer.innerHTML = head + note + (cards ||
+      '<div class="px-note"><p>No candidate scorecards on this run — see it on <a href="logs.html" style="color:var(--azure)">Proof &amp; Logs</a>.</p></div>');
 
-    [].slice.call(explorer.querySelectorAll(".vpill[data-cand]")).forEach(function (pill) {
-      pill.addEventListener("click", function () {
-        var c = (snap.scorecards || []).filter(function (x) { return x.candidate === pill.getAttribute("data-cand"); })[0];
+    [].slice.call(explorer.querySelectorAll(".vpill[data-cand], .px-pill[data-cand]")).forEach(function (pillEl) {
+      pillEl.addEventListener("click", function () {
+        var c = (snap.scorecards || []).filter(function (x) { return x.candidate === pillEl.getAttribute("data-cand"); })[0];
         if (!c) return;
         var replay = gateReplay(c);
         window.SeanceTrace.open({
@@ -215,9 +373,9 @@
     });
     [].slice.call(explorer.querySelectorAll("tr.traceable")).forEach(function (tr) {
       tr.addEventListener("click", function () {
-        var candCard = tr.closest(".card");
-        var pill = candCard ? candCard.querySelector(".vpill[data-cand]") : null;
-        var c = pill ? (snap.scorecards || []).filter(function (x) { return x.candidate === pill.getAttribute("data-cand"); })[0] : null;
+        var candCard = tr.closest(".px-card");
+        var pillEl = candCard ? candCard.querySelector("[data-cand]") : null;
+        var c = pillEl ? (snap.scorecards || []).filter(function (x) { return x.candidate === pillEl.getAttribute("data-cand"); })[0] : null;
         if (!c) return;
         var kind = tr.getAttribute("data-kind"), i = +tr.getAttribute("data-i");
         var div = (kind === "held" ? c.divergences : c.intended_fixes || [])[i];
@@ -242,10 +400,12 @@
 
   function load(seed) {
     runs = seed.runs || [];
-    var sel = document.getElementById("run");
+    renderLegend();
+    var sel = $("run");
     sel.innerHTML = runs.map(function (r, i) {
       var res = r.result || {};
-      return '<option value="' + i + '">' + esc(r.target) + " · " + esc(res.status || r.state) +
+      return '<option value="' + i + '">' + esc(r.target) + " — " +
+        esc(STATUS_LABEL[res.status] || res.status || r.state) +
         (res.survivor ? " · " + esc(res.survivor) : "") + "</option>";
     }).join("");
     sel.addEventListener("change", function () { renderRun(runs[+sel.value]); });
@@ -261,7 +421,8 @@
     .then(load)
     .catch(function () {
       fetch("seed.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(load)
-        .catch(function () { document.getElementById("run-note").textContent = "no snapshot data available"; });
+        .catch(function () { $("px-legend").innerHTML =
+          '<span class="t">seed.json not reachable — serve the console: uv run seance serve</span>'; });
     });
 })();
 </script>
