@@ -3,12 +3,203 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Séance — a Kiro Crew that resurrects dead open-source libraries with machine-generated proof that behaviour is preserved. The proof, not the model, decides what ships.">
 <title>Séance — proof-carrying resurrection for dead open-source libraries</title>
 <link rel="stylesheet" href="tokens.css?v=11">
+<style>
+  /* ── landing-scoped components (mandate-pattern: hero + specimen, bands,
+        trace rows, stat cards) — everything themed from tokens.css vars ── */
+
+  /* ── hero: contained card, headline left · verdict specimen right ── */
+  .m-hero{border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:linear-gradient(160deg, rgba(17,24,39,.72), rgba(10,14,22,.55));
+    box-shadow:0 24px 60px rgba(0,0,0,.42);margin:22px 0 0}
+  .m-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:13px 22px;border-bottom:1px solid var(--line);
+    background:rgba(7,9,13,.72);font-family:"JetBrains Mono",monospace;
+    font-size:.64rem;letter-spacing:.16em;color:var(--muted)}
+  .m-hero-top .l{display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .m-hero-top .dot{width:7px;height:7px;border-radius:50%;background:var(--witch);
+    box-shadow:0 0 9px var(--witch);animation:pulse 2.4s ease-in-out infinite;flex:none}
+  .m-hero-chip{border:1px solid var(--witch-dim);color:var(--witch);background:var(--witch-bg);
+    border-radius:999px;padding:4px 12px;white-space:nowrap}
+  .m-hero-body{display:grid;grid-template-columns:1.04fr .96fr;gap:0}
+  .m-hero-left{padding:34px 34px 30px}
+  .m-eyebrow{font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--witch);margin:0 0 14px}
+  .m-h1{font-family:"Cinzel",Georgia,serif;font-weight:700;font-size:2.6rem;
+    line-height:1.14;margin:0 0 18px;letter-spacing:.01em}
+  .m-h1 .l1{display:block;color:#f6f3ea}
+  .m-h1 .l2{display:block;color:var(--witch);
+    text-shadow:0 0 34px rgba(110,231,160,.45), 0 1px 0 rgba(0,0,0,.6)}
+  .m-h1 .l2 em{font-style:normal}
+  .m-sub{font-size:.98rem;color:var(--muted);line-height:1.66;margin:0 0 18px;max-width:52ch}
+  .m-sub strong{color:var(--fg);font-weight:600}
+  .m-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .m-chip{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;
+    font-size:.62rem;letter-spacing:.05em;border:1px solid var(--line-2);border-radius:999px;
+    padding:5px 11px;color:var(--muted);background:rgba(13,18,27,.6);white-space:nowrap}
+  .m-chip .ok{color:var(--witch)}
+  .m-chip.hl{color:var(--witch);border-color:var(--witch-dim);background:var(--witch-bg)}
+  .m-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .m-ctas .ghost-link{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted);
+    text-decoration:none;border-bottom:1px dotted var(--line-2);padding-bottom:2px}
+  .m-ctas .ghost-link:hover{color:var(--fg)}
+
+  /* ── the verdict specimen (right side of hero) ── */
+  .m-specimen{border-left:1px solid var(--line);padding:24px 26px 20px;
+    background:radial-gradient(120% 90% at 100% 0%, rgba(43,74,158,.14), transparent 55%),
+               rgba(7,9,13,.5)}
+  .m-spec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.14em;
+    color:var(--muted);margin:0 0 14px}
+  .m-spec-head .tag{border:1px solid var(--line-2);border-radius:999px;padding:3px 10px;color:var(--gold)}
+  .m-vrow{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;
+    border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:0 0 9px;
+    background:rgba(13,18,27,.55)}
+  .m-vrow .cmd{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--fg);white-space:nowrap}
+  .m-vrow .why{grid-column:1;font-family:"JetBrains Mono",monospace;font-size:.6rem;color:var(--faint)}
+  .m-pill{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.12em;
+    border-radius:999px;padding:4px 11px;white-space:nowrap;justify-self:end}
+  .m-pill.pass{color:var(--witch);border:1px solid var(--witch-dim);background:var(--witch-bg)}
+  .m-pill.refuse{color:var(--blood);border:1px solid #6b2f36;background:rgba(232,89,95,.09)}
+  .m-pill.warn{color:var(--gold);border:1px solid #4a3f22;background:rgba(232,196,104,.08)}
+  .m-pill.info{color:var(--azure);border:1px solid var(--azure-dim);background:var(--azure-bg)}
+  .m-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 12px}
+  .m-num .v{font-family:"Cinzel",serif;font-weight:700;font-size:1.35rem;color:#f6f3ea;
+    font-variant-numeric:tabular-nums;line-height:1.15}
+  .m-num .v.g{color:var(--witch)}
+  .m-num .k{font-family:"JetBrains Mono",monospace;font-size:.55rem;letter-spacing:.1em;
+    color:var(--faint);text-transform:uppercase;margin-top:3px}
+  .m-spec-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .m-spec-tags .t{font-family:"JetBrains Mono",monospace;font-size:.56rem;letter-spacing:.06em;
+    color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+  .m-spec-foot{font-family:"JetBrains Mono",monospace;font-size:.58rem;color:var(--faint);
+    border-top:1px dashed var(--line);padding-top:10px;line-height:1.8}
+  .m-spec-foot .g{color:var(--witch)}
+
+  /* ── section scaffolding: eyebrow + headline, mandate-style ── */
+  .m-section{margin:44px 0 0}
+  .m-sec-eyebrow{font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--azure);margin:0 0 10px}
+  .m-sec-h{font-family:"Cinzel",serif;font-weight:700;font-size:1.7rem;line-height:1.25;
+    margin:0 0 10px;color:#f6f3ea;text-wrap:balance}
+  .m-sec-h .hl{color:var(--witch);text-shadow:0 0 26px rgba(110,231,160,.35)}
+  .m-sec-p{font-size:.92rem;color:var(--muted);line-height:1.65;margin:0 0 20px;max-width:72ch}
+  .m-sec-p strong{color:var(--fg)}
+
+  /* ── graveyard problem band ── */
+  .m-band{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:44px 0 0;
+    background:linear-gradient(180deg, rgba(13,18,27,.9), rgba(7,9,13,.82))}
+  .m-band-inner{padding:30px 32px 26px}
+  .m-yard{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:6px 0 22px}
+  .m-yard .cell{border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;
+    background:rgba(10,14,22,.6)}
+  .m-yard .v{font-family:"Cinzel",serif;font-weight:700;font-size:1.28rem;color:#f6f3ea;
+    font-variant-numeric:tabular-nums;line-height:1.2}
+  .m-yard .v.w{color:var(--witch)} .m-yard .v.b{color:var(--blood)} .m-yard .v.a{color:var(--azure)}
+  .m-yard .k{font-family:"JetBrains Mono",monospace;font-size:.55rem;letter-spacing:.09em;
+    color:var(--faint);text-transform:uppercase;margin-top:4px;line-height:1.6}
+  .m-shocks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .m-shock{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:rgba(13,18,27,.5)}
+  .m-shock h4{font-family:"Cinzel",serif;font-size:.86rem;margin:0 0 8px;color:var(--fg)}
+  .m-shock h4 .yr{color:var(--gold);font-family:"JetBrains Mono",monospace;font-size:.7rem;
+    letter-spacing:.1em;margin-right:8px}
+  .m-shock p{font-size:.8rem;color:var(--muted);line-height:1.62;margin:0}
+  .m-shock p strong{color:var(--fg)}
+  .m-shock .ans{display:block;margin-top:9px;font-family:"JetBrains Mono",monospace;
+    font-size:.6rem;letter-spacing:.08em;color:var(--witch)}
+
+  /* ── how it works: 4 steps + the gate ── */
+  .m-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .m-step{border:1px solid var(--line);border-radius:14px;padding:18px 16px 16px;
+    background:rgba(13,18,27,.55);position:relative}
+  .m-step .n{font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.16em;
+    color:var(--witch);margin:0 0 10px}
+  .m-step h4{font-family:"Cinzel",serif;font-size:.95rem;margin:0 0 8px;color:#f6f3ea}
+  .m-step p{font-size:.78rem;color:var(--muted);line-height:1.6;margin:0 0 10px}
+  .m-step .mod{font-family:"JetBrains Mono",monospace;font-size:.58rem;color:var(--azure);
+    border-top:1px dashed var(--line);padding-top:9px}
+
+  /* ── the record: trace rows ── */
+  .m-rows{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(10,14,22,.55)}
+  .m-row{display:grid;grid-template-columns:74px minmax(180px,1.1fr) 118px minmax(0,2fr);
+    gap:14px;align-items:center;padding:11px 18px;border-top:1px solid var(--line);font-size:.78rem}
+  .m-row:first-child{border-top:0}
+  .m-row:hover{background:rgba(91,140,255,.05)}
+  .m-row .uc{font-family:"JetBrains Mono",monospace;font-size:.6rem;color:var(--faint);letter-spacing:.08em}
+  .m-row .tgt{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--fg);white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .m-row .m-pill{font-size:.56rem;padding:3px 10px;justify-self:start;letter-spacing:.1em}
+  .m-row .what{color:var(--muted);font-size:.76rem;line-height:1.5}
+  .m-rows-cap{font-family:"JetBrains Mono",monospace;font-size:.6rem;color:var(--faint);
+    text-align:center;margin:10px 0 0;line-height:1.8}
+  .m-rows-cap a{color:var(--azure);text-decoration:none;border-bottom:1px dotted var(--azure-dim)}
+
+  /* ── stat band (5 KPI cards) ── */
+  .m-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .m-stat{border:1px solid var(--line);border-radius:14px;padding:16px 16px 13px;
+    background:linear-gradient(170deg, rgba(17,24,39,.6), rgba(10,14,22,.5))}
+  .m-stat .v{font-family:"Cinzel",serif;font-weight:700;font-size:1.5rem;color:var(--witch);
+    font-variant-numeric:tabular-nums;line-height:1.15;text-shadow:0 0 18px rgba(110,231,160,.28)}
+  .m-stat .k{font-size:.74rem;color:var(--fg);font-weight:600;margin:6px 0 4px}
+  .m-stat .c{font-size:.68rem;color:var(--faint);line-height:1.55}
+
+  /* ── built with Kiro ── */
+  .m-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .m-kcard{border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;
+    background:rgba(13,18,27,.55)}
+  .m-kcard h4{font-family:"Cinzel",serif;font-size:.92rem;margin:0 0 8px;color:#f6f3ea}
+  .m-kcard h4 .ic{color:var(--witch);margin-right:8px}
+  .m-kcard p{font-size:.78rem;color:var(--muted);line-height:1.62;margin:0}
+  .m-kcard p strong{color:var(--fg)}
+  .m-kcard .src{display:block;margin-top:10px;font-family:"JetBrains Mono",monospace;
+    font-size:.58rem;color:var(--azure)}
+
+  /* ── personas: pain-first ── */
+  .m-people{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .m-person{border:1px solid var(--line);border-radius:14px;padding:17px 18px 15px;
+    background:rgba(13,18,27,.5)}
+  .m-person .tag{font-family:"JetBrains Mono",monospace;font-size:.54rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--azure);border:1px solid var(--azure-dim);
+    background:var(--azure-bg);border-radius:999px;padding:3px 10px;display:inline-block;margin:0 0 10px}
+  .m-person h4{font-family:"Cinzel",serif;font-size:.88rem;margin:0 0 7px;color:#f6f3ea}
+  .m-person p{font-size:.76rem;color:var(--muted);line-height:1.6;margin:0}
+  .m-person p a{color:var(--witch);text-decoration:none;border-bottom:1px dotted var(--witch-dim)}
+
+  /* ── why now ── */
+  .m-why{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+  .m-why .m-kcard{background:
+    radial-gradient(120% 100% at 0% 0%, rgba(43,74,158,.12), transparent 55%), rgba(13,18,27,.55)}
+
+  /* ── compliance strip ── */
+  .m-rules{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 6px}
+  .m-rules .t{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.08em;
+    color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:4px 12px}
+  .m-rules .t .ok{color:var(--witch)}
+
+  /* ── responsive ── */
+  @media (max-width:1100px){
+    .m-hero-body{grid-template-columns:1fr}
+    .m-specimen{border-left:0;border-top:1px solid var(--line)}
+    .m-yard{grid-template-columns:repeat(3,1fr)}
+    .m-steps{grid-template-columns:repeat(2,1fr)}
+    .m-stats{grid-template-columns:repeat(3,1fr)}
+    .m-people{grid-template-columns:repeat(2,1fr)}
+    .m-shocks,.m-duo,.m-why{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    .m-h1{font-size:2rem}
+    .m-yard{grid-template-columns:repeat(2,1fr)}
+    .m-stats,.m-steps,.m-people{grid-template-columns:1fr}
+    .m-row{grid-template-columns:60px 1fr 96px;grid-auto-rows:auto}
+    .m-row .what{grid-column:1/-1}
+  }
+</style>
 </head>
 <body>
 <div class="shell">
-  <!-- Primary Navigation Sidebar -->
+  <!-- ══════════ rail: console navigation (identical across the ten pages) ══════════ -->
   <aside class="rail">
     <div class="brand">
       <div class="row">
@@ -21,8 +212,6 @@
       </div>
       <p>proof, not a promise</p>
     </div>
-
-    <!-- Structured Nav Groups with Micro-Icons -->
     <nav class="rail-nav">
       <div class="nav-group">
         <span class="nav-group-title">Core</span>
@@ -42,7 +231,6 @@
           <span>Proof Explorer</span>
         </a>
       </div>
-
       <div class="nav-group">
         <span class="nav-group-title">Fleet &amp; Defense</span>
         <a class="nav-item" href="graveyard.html">
@@ -61,7 +249,6 @@
           <span>Fleet Watch</span>
         </a>
       </div>
-
       <div class="nav-group">
         <span class="nav-group-title">Evidence &amp; Spec</span>
         <a class="nav-item" href="mausoleum.html">
@@ -86,18 +273,16 @@
         </a>
       </div>
     </nav>
-
     <div class="foot">
       <span class="status-pill"><span class="dot"></span>ENGINE READY · 120 TESTS</span>
       <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>MIT · Python 3.12 + Node 26</p>
     </div>
   </aside>
 
-  <!-- Main Content Area -->
+  <!-- ══════════ main ══════════ -->
   <main class="main">
     <div class="wrap content">
-      
-      <!-- Streamlined Context Header with Quick Actions -->
+
       <header class="top-bar">
         <div class="breadcrumbs">
           <span class="crumb-root">Séance</span>
@@ -112,283 +297,395 @@
         </div>
       </header>
 
-      <!-- Hero Presentation -->
-      <section class="hero-band">
-        <div class="hero-eyebrow">
-          <span class="pulse-beacon"></span>
-          <span>Kiroween 2026 · Verification-Gated Software Revival</span>
+      <!-- ══ HERO — the model proposes; the proof decides ══ -->
+      <section class="m-hero" aria-label="Overview">
+        <div class="m-hero-top">
+          <span class="l"><span class="dot"></span>RECORDED ENGINE · 9 SÉANCES · DETERMINISTIC REPLAY</span>
+          <span class="m-hero-chip">Kiroween 2026 · Resurrection</span>
         </div>
+        <div class="m-hero-body">
+          <div class="m-hero-left">
+            <p class="m-eyebrow">Proof-carrying resurrection · a Kiro Crew</p>
+            <h1 class="m-h1">
+              <span class="l1">The model proposes.</span>
+              <span class="l2">The proof decides.</span>
+            </h1>
+            <p class="m-sub">
+              Séance resurrects dead open-source libraries — and ships each revival with
+              <strong>machine-generated proof</strong> that behaviour is preserved. Three candidate
+              revivals are drafted in isolated sandboxes, replayed against a
+              <strong>deterministic property-based oracle</strong>, and a
+              <strong>pure rule-table gate</strong> accepts only zero divergence.
+              Booby-trapped corpses are refused <strong>before execution</strong>.
+            </p>
+            <div class="m-chips">
+              <span class="m-chip hl"><span class="ok">✔</span> 0 tokens in the verdict path</span>
+              <span class="m-chip"><span class="ok">✔</span> 923,122 dependents in the yard</span>
+              <span class="m-chip"><span class="ok">✔</span> fully offline · zero credits</span>
+            </div>
+            <div class="m-ctas">
+              <a href="console.html" class="cta-btn primary">
+                <span>Run a séance live</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="explorer.html" class="cta-btn secondary"><span>Browse the proof</span></a>
+              <a href="#quickstart" class="ghost-link">Quick start ↓</a>
+            </div>
+          </div>
 
-        <h1 class="hero-title">
-          Resurrect dead open-source libraries with <span class="glow-accent">mathematical proof</span> that behavior is preserved.
-        </h1>
+          <!-- verdict specimen — every row is a recorded outcome -->
+          <div class="m-specimen" aria-label="Recorded gate outcomes">
+            <div class="m-spec-head">
+              <span>EVERY CORPSE → THE GATE → A VERDICT</span>
+              <span class="tag">REAL RUNS</span>
+            </div>
+            <div class="m-vrow">
+              <span class="cmd">seance revive docopt</span>
+              <span class="m-pill pass">SAFE_TO_FORK</span>
+              <span class="why">survivor 100.0% identical · 0 API diff · dead 149 months</span>
+            </div>
+            <div class="m-vrow">
+              <span class="cmd">seance revive mathbox</span>
+              <span class="m-pill pass">SAFE_TO_FORK</span>
+              <span class="why">CVE-2026-00042 closed with proof — a 100%-identical non-fix is refused</span>
+            </div>
+            <div class="m-vrow">
+              <span class="cmd">seance revive evil-leftpad</span>
+              <span class="m-pill refuse">REFUSED</span>
+              <span class="why">5 exhume findings — booby-trapped, never executed</span>
+            </div>
+            <div class="m-nums">
+              <div class="m-num"><p class="v g">6</p><p class="k">packages revived</p></div>
+              <div class="m-num"><p class="v g">9/9</p><p class="k">ledger chains verified</p></div>
+              <div class="m-num"><p class="v">35</p><p class="k">sandbox executions</p></div>
+              <div class="m-num"><p class="v">0</p><p class="k">divergences shipped</p></div>
+            </div>
+            <div class="m-spec-tags">
+              <span class="t">θ = 0.98</span>
+              <span class="t">3 candidates / séance</span>
+              <span class="t">16 PBT examples / replay</span>
+              <span class="t">sha256-chained ledger</span>
+            </div>
+            <p class="m-spec-foot">
+              <span class="g">● recorded</span> 2026-11-25 · benchmarks/latest.json ·
+              total engine time 5.4s · replays identically on your machine
+            </p>
+          </div>
+        </div>
+      </section>
 
-        <p class="hero-desc">
-          Critical software quietly relies on abandoned packages. Three automated agents reconstruct retired libraries in isolated sandboxes and replay property-based test suites across versions. A strict gate accepts only candidates with zero observable divergence—refusing compromised packages before execution.
+      <!-- ══ THE PROBLEM, MEASURED — the graveyard this console serves ══ -->
+      <section class="m-band" id="problem" aria-label="The problem">
+        <div class="m-band-inner">
+          <p class="m-sec-eyebrow" style="color:var(--gold)">The problem, measured — not hypothetical</p>
+          <h2 class="m-sec-h">Abandoned code still runs the world. <span class="hl">Nobody vouches for it.</span></h2>
+          <p class="m-sec-p">
+            The console's graveyard tracks <strong>11 real corpses</strong> — packages the ecosystem
+            still depends on but nobody maintains. Their combined blast radius is
+            <strong>923,122 dependents</strong>. When one of them breaks or is compromised, the
+            people holding the bag are the ones who never chose to depend on a corpse.
+          </p>
+          <div class="m-yard">
+            <div class="cell"><p class="v">11</p><p class="k">corpses tracked · 6 npm / 5 PyPI</p></div>
+            <div class="cell"><p class="v w">923,122</p><p class="k">dependents downstream</p></div>
+            <div class="cell"><p class="v">149 mo</p><p class="k">longest dead — docopt, since 2014</p></div>
+            <div class="cell"><p class="v">85 mo</p><p class="k">average dormancy</p></div>
+            <div class="cell"><p class="v b">4</p><p class="k">open CVEs across the yard</p></div>
+            <div class="cell"><p class="v a">36.1M</p><p class="k">monthly installs — request's blast radius</p></div>
+          </div>
+          <div class="m-shocks">
+            <div class="m-shock">
+              <h4><span class="yr">2016</span>The availability shock</h4>
+              <p><strong>left-pad</strong> was unpublished and thousands of builds broke within hours.
+              It sits in this yard right now — <strong>125 months dead, 14.1k dependents</strong>.
+              The ecosystem never solved resurrection; it just got lucky.</p>
+              <span class="ans">→ Séance's answer: revival with proof, not a fork-and-pray</span>
+            </div>
+            <div class="m-shock">
+              <h4><span class="yr">2024</span>The integrity shock</h4>
+              <p><strong>xz (CVE-2024-3094)</strong> planted a backdoor one step upstream of production
+              Linux. <strong>evil-leftpad</strong> in this yard mimics exactly that class — a booby-trapped
+              imposter waiting for a downstream bump.</p>
+              <span class="ans">→ Séance's answer: autopsy before execution — refused on the slab</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ HOW IT WORKS — four moves, each owned by a named module ══ -->
+      <section class="m-section" id="how" aria-label="How it works">
+        <p class="m-sec-eyebrow">How it works</p>
+        <h2 class="m-sec-h">Four moves. The verdict is <span class="hl">never a model's opinion.</span></h2>
+        <p class="m-sec-p">
+          The crew seats are language-only: they draft. Everything that decides — the oracle replay,
+          the gate, the ledger — lives in the <strong>deterministic control plane</strong>: no LLM,
+          no network, no overrides.
         </p>
-
-        <div class="hero-actions">
-          <a href="console.html" class="cta-btn primary">
-            <span>Open Live Console</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a href="explorer.html" class="cta-btn secondary">
-            <span>Proof Explorer</span>
-          </a>
-          <a href="#quickstart" class="cta-btn ghost">
-            <span>Quick Start ↓</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- Gate Invariant Terminal Specimen -->
-      <section class="gate-specimen-card gate-callout">
-        <div class="gate-header-bar">
-          <div class="gate-header-left">
-            <div class="window-dots">
-              <span class="window-dot d-red"></span>
-              <span class="window-dot d-yellow"></span>
-              <span class="window-dot d-green"></span>
-            </div>
-            <span class="gate-header-title">Mathematical Gate Invariant · Deterministic Replay</span>
+        <div class="m-steps">
+          <div class="m-step">
+            <p class="n">MOVE 01</p>
+            <h4>Exhume</h4>
+            <p>Screen before execution: advisories, egress patterns, vendor trust. A malicious corpse
+            is refused here — and the refusal leaves an empty execution log.</p>
+            <p class="mod">src/seance/exhume.py</p>
           </div>
-          <span class="gate-header-badge">Strict Enforcement</span>
-        </div>
-        <div class="gate-body-inner">
-          <div class="gate-formula-display gate-rule">
-            <span class="g-var">test_suite</span>
-            <span class="g-op">=</span>
-            <span class="g-val-pass">PASS</span>
-            <span class="g-and">∧</span>
-            <span class="g-var">identical</span>
-            <span class="g-op">≥</span>
-            <span class="g-val-pass">0.980</span>
-            <span class="g-and">∧</span>
-            <span class="g-var">api_divergence</span>
-            <span class="g-op">=</span>
-            <span class="g-val-pass">0</span>
+          <div class="m-step">
+            <p class="n">MOVE 02</p>
+            <h4>Distill the oracle</h4>
+            <p>Mine the last published version for property-based tests, derandomized and
+            corpus-hashed — the old behaviour becomes a deterministic contract.</p>
+            <p class="mod">src/seance/oracle/</p>
           </div>
-          <div class="gate-sub-details">
-            <div class="g-detail-item">
-              <span class="g-detail-icon">✓</span>
-              <div class="g-detail-text">
-                <strong>Pure Rule Table:</strong> Automatic rejection on behavioral deviation. Zero human overrides.
-              </div>
-            </div>
-            <div class="g-detail-item">
-              <span class="g-detail-icon">✓</span>
-              <div class="g-detail-text">
-                <strong>Zero Hallucinations:</strong> Verified by property-based fuzz tests and differential execution.
-              </div>
-            </div>
-            <div class="g-detail-item">
-              <span class="g-detail-icon">✓</span>
-              <div class="g-detail-text">
-                <strong>Sha256 Provenance:</strong> Every decision cryptographically signed into an audit ledger.
-              </div>
-            </div>
+          <div class="m-step">
+            <p class="n">MOVE 03</p>
+            <h4>Draft three candidates</h4>
+            <p>Isolated worktrees, sandboxed with planted canaries, wall-clock limits and signed
+            containment receipts on every run.</p>
+            <p class="mod">src/seance/crew/ + sandbox</p>
+          </div>
+          <div class="m-step">
+            <p class="n">MOVE 04</p>
+            <h4>The gate decides</h4>
+            <p>A pure rule table accepts only zero observable divergence — and a candidate that is
+            identical but leaves the CVE open is still refused.</p>
+            <p class="mod">src/seance/gate.py</p>
           </div>
         </div>
-      </section>
 
-      <!-- Proven Capability Guarantee Chips -->
-      <section class="tagchips-refined" aria-label="Proven capabilities">
-        <span class="tagchip-refined"><span class="check-mark">✔</span> 14/14 requirements proven</span>
-        <span class="tagchip-refined"><span class="check-mark">✔</span> 120/120 tests green</span>
-        <span class="tagchip-refined"><span class="check-mark">✔</span> 44/44 runtime checks</span>
-        <span class="tagchip-refined"><span class="check-mark">✔</span> 2 ecosystems (PyPI + npm)</span>
-        <span class="tagchip-refined"><span class="check-mark">✔</span> Fully offline · zero credits</span>
-        <span class="tagchip-refined"><span class="check-mark">✔</span> 0 vulnerabilities in dependencies</span>
-        <span class="tagchip-refined"><span class="check-mark">✔</span> Deterministic replay across runs</span>
-        <span class="tagchip-refined"><span class="check-mark">✔</span> Tamper-evident sha256 provenance</span>
-      </section>
-
-      <!-- Metric Highlights (KPI Row) -->
-      <section class="proofstrip-refined">
-        <div class="proof-kpi-card">
-          <p class="kpi-label">Proven Targets</p>
-          <p class="kpi-value">6 Packages</p>
-          <p class="kpi-context">Real revivals captured from the wild — including an interconnected 2-node stack.</p>
-        </div>
-        <div class="proof-kpi-card">
-          <p class="kpi-label">Deterministic Corpus</p>
-          <p class="kpi-value">128 Examples</p>
-          <p class="kpi-context">Property-based corpus replayed across the nine recorded runs — identical outputs on every replay.</p>
-        </div>
-        <div class="proof-kpi-card">
-          <p class="kpi-label">Evaluation Scenarios</p>
-          <p class="kpi-value">E-01…E-09</p>
-          <p class="kpi-context">120 tests green · 44/44 runtime audit checks verified offline in milliseconds.</p>
-        </div>
-      </section>
-
-      <!-- Section 01: Proven Milestones -->
-      <section class="card section-card" id="achievements">
-        <div class="section-header">
-          <div class="title-with-badge">
-            <span class="section-num">01</span>
-            <h2 class="sub">Verified Achievements</h2>
-          </div>
-          <span class="section-badge-info">Every metric measured from real runs</span>
-        </div>
-        <div class="table-container-modern">
-          <table class="dashboard-table">
-            <thead>
-              <tr>
-                <th style="width: 28%;">Target &amp; History</th>
-                <th style="width: 36%;">Measured Result</th>
-                <th style="width: 36%;">Preserved Value</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <span class="target-name">docopt revived</span>
-                  <span class="target-meta-tag">dead 149 months · 9.6k dependents</span>
-                </td>
-                <td>
-                  <span class="outcome-pill pass">survivor 100.0% identical</span>
-                  <span class="outcome-details">0 API diff · ledger sha256 verified</span>
-                </td>
-                <td class="desc-text">A 2014 package executes cleanly on modern Python 3.12 with cryptographic proof.</td>
-              </tr>
-              <tr>
-                <td>
-                  <span class="target-name">Sneaky regression caught</span>
-                  <span class="target-meta-tag">docopt · 1-character repr alteration</span>
-                </td>
-                <td>
-                  <span class="outcome-pill rejected">rejected at 68.8% identical</span>
-                  <span class="outcome-details">fell below the 0.98 invariant threshold</span>
-                </td>
-                <td class="desc-text">Property tests verify exact output rather than basic syntax parsing.</td>
-              </tr>
-              <tr>
-                <td>
-                  <span class="target-name">Runtime jump proven</span>
-                  <span class="target-meta-tag">request@2.88.2 · 220k dependents · Node 26</span>
-                </td>
-                <td>
-                  <span class="outcome-pill pass">100.0% identical survivor</span>
-                  <span class="outcome-details">legacy buffer shim retired across 4 sites</span>
-                </td>
-                <td class="desc-text">The most widely used npm dependency operates on modern runtimes without behavior change.</td>
-              </tr>
-              <tr>
-                <td>
-                  <span class="target-name">URL parameter regression</span>
-                  <span class="target-meta-tag">request · platform primitive swap</span>
-                </td>
-                <td>
-                  <span class="outcome-pill rejected">rejected at 50.0% identical</span>
-                  <span class="outcome-details">array parameters flattened unexpectedly</span>
-                </td>
-                <td class="desc-text">Caught silent data corruption that manual inspection often misses.</td>
-              </tr>
-              <tr>
-                <td>
-                  <span class="target-name">Vulnerability removed with proof</span>
-                  <span class="target-meta-tag">mathbox · sandbox escape</span>
-                </td>
-                <td>
-                  <span class="outcome-pill pass">vulnerable path closed</span>
-                  <span class="outcome-details">clean surface byte-identical · 0 API diff</span>
-                </td>
-                <td class="desc-text">Proof demonstrates the exploit is blocked while existing features remain intact.</td>
-              </tr>
-              <tr>
-                <td>
-                  <span class="target-name">Compromised package rejected</span>
-                  <span class="target-meta-tag">evil-leftpad · security advisory</span>
-                </td>
-                <td>
-                  <span class="outcome-pill danger">5 security findings</span>
-                  <span class="outcome-details">rejected before sandbox execution</span>
-                </td>
-                <td class="desc-text">Supply-chain threats are eliminated prior to sandbox initialization.</td>
-              </tr>
-              <tr>
-                <td>
-                  <span class="target-name">Multi-node stack revival</span>
-                  <span class="target-meta-tag">mathbox-stack · 2 linked packages</span>
-                </td>
-                <td>
-                  <span class="outcome-pill info">dependency proven first</span>
-                  <span class="outcome-details">patch inherited safely into parent</span>
-                </td>
-                <td class="desc-text">Packages dependent on broken sub-dependencies are revived systematically.</td>
-              </tr>
-              <tr>
-                <td>
-                  <span class="target-name">Automated surveillance</span>
-                  <span class="target-meta-tag">state transitions monitored</span>
-                </td>
-                <td>
-                  <span class="outcome-pill info">staged upon status change</span>
-                  <span class="outcome-details">outage-tolerant fleet tracking</span>
-                </td>
-                <td class="desc-text">Proactive staging before vulnerabilities can be exploited.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Section 02 & 03: Reproduction & Local Run -->
-      <section class="section-group" id="quickstart">
-        <div class="repro-grid">
-          
-          <!-- Card 02: Reproduce Results -->
-          <div class="card">
-            <div class="section-header">
-              <div class="title-with-badge">
-                <span class="section-num">02</span>
-                <h2 class="sub">Reproduce Results</h2>
+        <!-- the invariant, as a specimen -->
+        <div class="gate-specimen-card gate-callout" style="margin-top:16px">
+          <div class="gate-header-bar">
+            <div class="gate-header-left">
+              <div class="window-dots">
+                <span class="window-dot d-red"></span>
+                <span class="window-dot d-yellow"></span>
+                <span class="window-dot d-green"></span>
               </div>
-              <span class="section-badge-info">Deterministic replay</span>
+              <span class="gate-header-title">Mathematical Gate Invariant · Deterministic Replay</span>
             </div>
-            
-            <div class="workflow-step">
+            <span class="gate-header-badge">Strict Enforcement</span>
+          </div>
+          <div class="gate-body-inner">
+            <div class="gate-formula-display gate-rule">
+              <span class="g-var">test_suite</span>
+              <span class="g-op">=</span>
+              <span class="g-val-pass">PASS</span>
+              <span class="g-and">∧</span>
+              <span class="g-var">identical</span>
+              <span class="g-op">≥</span>
+              <span class="g-val-pass">0.980</span>
+              <span class="g-and">∧</span>
+              <span class="g-var">api_divergence</span>
+              <span class="g-op">=</span>
+              <span class="g-val-pass">0</span>
+            </div>
+            <div class="gate-sub-details">
+              <div class="g-detail-item">
+                <span class="g-detail-icon">✓</span>
+                <div class="g-detail-text">
+                  <strong>Ordered rules:</strong> a broken baseline yields INCONCLUSIVE; CVE closure is checked even at 100% identity. Zero human overrides.
+                </div>
+              </div>
+              <div class="g-detail-item">
+                <span class="g-detail-icon">✓</span>
+                <div class="g-detail-text">
+                  <strong>No hallucinated behaviour ships:</strong> every claim is verified by property-based fuzzing and differential execution.
+                </div>
+              </div>
+              <div class="g-detail-item">
+                <span class="g-detail-icon">✓</span>
+                <div class="g-detail-text">
+                  <strong>Sha256 provenance:</strong> every decision is chained into a tamper-evident audit ledger.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ THE RECORD — every pill a recorded outcome ══ -->
+      <section class="m-section" id="record" aria-label="The record">
+        <p class="m-sec-eyebrow">The record — not a demo</p>
+        <h2 class="m-sec-h">Real corpses. Real revivals. <span class="hl">Real refusals.</span></h2>
+        <p class="m-sec-p">
+          Nine recorded séances from the November 2026 benchmark — <strong>5.4 seconds of total
+          engine time</strong>, every outcome chained to a ledger and reproducible with one command.
+        </p>
+        <div class="m-rows">
+          <div class="m-row"><span class="uc">UC-08</span><span class="tgt">evil-leftpad</span><span class="m-pill refuse">REFUSED</span><span class="what">Booby-trapped corpse refused on 5 exhume findings — never executed</span></div>
+          <div class="m-row"><span class="uc">UC-01</span><span class="tgt">docopt</span><span class="m-pill pass">SAFE_TO_FORK</span><span class="what">Revived at 100.0% identical — the proof decides what ships</span></div>
+          <div class="m-row"><span class="uc">UC-05</span><span class="tgt">docopt</span><span class="m-pill warn">DECLINED</span><span class="what">Proof passed, consent declined — nothing shipped, decline on the ledger</span></div>
+          <div class="m-row"><span class="uc">UC-02</span><span class="tgt">mathbox</span><span class="m-pill pass">SAFE_TO_FORK</span><span class="what">Vulnerable path closed with proof; a 100%-identical non-fix is refused</span></div>
+          <div class="m-row"><span class="uc">UC-03</span><span class="tgt">request · Node 26</span><span class="m-pill pass">SAFE_TO_FORK</span><span class="what">Runtime jump proven — era shim retired across 4 sites, bytes frozen</span></div>
+          <div class="m-row"><span class="uc">UC-11</span><span class="tgt">docopt (ranked)</span><span class="m-pill pass">SAFE_TO_FORK</span><span class="what">Blast-radius-ranked target revived — triage to proof in one command</span></div>
+          <div class="m-row"><span class="uc">UC-04</span><span class="tgt">mathbox · mathbox-cli</span><span class="m-pill pass">SAFE_TO_FORK ×2</span><span class="what">Stack proven bottom-up — child before parent, inherited fixes flow up</span></div>
+          <div class="m-row"><span class="uc">UC-12</span><span class="tgt">watchlist sweep</span><span class="m-pill info">SWEEP OK</span><span class="what">5 watched dependencies swept — 0 newly-dead to stage, outage-tolerant</span></div>
+        </div>
+        <p class="m-rows-cap">
+          every pill above is a recorded outcome (Nov 2026 benchmark) · candidates killed by the gate: 68.8% and 50.0% identical ·
+          full table on <a href="use-cases.html">Use Cases</a> and <a href="logs.html">Proof &amp; Logs</a>
+        </p>
+      </section>
+
+      <!-- ══ THE NUMBERS ─═ -->
+      <section class="m-section" id="numbers" aria-label="The numbers">
+        <p class="m-sec-eyebrow">The numbers</p>
+        <h2 class="m-sec-h">Verified, not <span class="hl">vibed.</span></h2>
+        <p class="m-sec-p">Every figure on this page is read from a recorded run or a committed audit — the
+        records ship in the repository, and the commands to reproduce them are three screens down.</p>
+        <div class="m-stats">
+          <div class="m-stat"><p class="v">120</p><p class="k">tests green</p><p class="c">mirroring eval scenarios E-01…E-09 + API, CLI and sandbox suites — offline</p></div>
+          <div class="m-stat"><p class="v">44/44</p><p class="k">runtime audit checks</p><p class="c">every page, endpoint and flow exercised against the running app</p></div>
+          <div class="m-stat"><p class="v">14/14</p><p class="k">EARS requirements proven</p><p class="c">spec-first: every FR-01…FR-14 has a named test</p></div>
+          <div class="m-stat"><p class="v">9/9</p><p class="k">ledger chains verified</p><p class="c">sha256-chained, tamper-evident, checked at record time</p></div>
+          <div class="m-stat"><p class="v">0</p><p class="k">CVEs in our own dependencies</p><p class="c">OSV + npm-audit scanned; licenses audited across the vendored tree</p></div>
+        </div>
+      </section>
+
+      <!-- ══ BUILT WITH KIRO — the scored criterion ══ -->
+      <section class="m-section" id="kiro" aria-label="Built with Kiro">
+        <p class="m-sec-eyebrow">Built with Kiro — by design, not by claim</p>
+        <h2 class="m-sec-h">The Kiro surface is the <span class="hl">spec, the seats and the guardrails.</span></h2>
+        <p class="m-sec-p">Judges can open <strong>.kiro/</strong> at the repo root and read it all:
+        the EARS spec this build was held to, the steering that kept four zones honest, the hooks that
+        enforced the rules while the code was being written.</p>
+        <div class="m-duo">
+          <div class="m-kcard">
+            <h4><span class="ic">◈</span>Spec-first, in EARS</h4>
+            <p><strong>14 requirements (FR-01…FR-14)</strong> written as EARS acceptance clauses before
+            the build; the design and task ledger live beside them. The README's judge checklist traces
+            each requirement to its test — nothing is "sprited in later".</p>
+            <span class="src">.kiro/specs/seance-revival/requirements.md</span>
+          </div>
+          <div class="m-kcard">
+            <h4><span class="ic">◈</span>Hooks that enforce, not advise</h4>
+            <p>Three hooks guarded the build: an <strong>external-write guard</strong>, a hook that runs
+            the test suite on every engine edit, and a <strong>determinism check</strong>. The purity of
+            the gate wasn't luck — a hook was watching it the whole time.</p>
+            <span class="src">.kiro/hooks/ · docs/KIRO.md</span>
+          </div>
+          <div class="m-kcard">
+            <h4><span class="ic">◈</span>A crew with seats, not suggestions</h4>
+            <p>Three <strong>model seats</strong> (language-only) draft candidates inside Kiro's agent
+            workflow. The control plane they talk to — oracle, gate, ledger, sandbox — is deterministic
+            code. MCP servers are configured and <strong>deliberately disabled</strong>: the demo must
+            run offline.</p>
+            <span class="src">src/seance/crew/workflow.py · .kiro/mcp config</span>
+          </div>
+          <div class="m-kcard">
+            <h4><span class="ic">◈</span>Experimentation that became the product</h4>
+            <p>Property-based testing was pushed far past its day job: <strong>Hypothesis, derandomized
+            and corpus-hashed</strong>, turned into a replayable behaviour oracle for resurrected code.
+            An experiment during the build is now the engine's core mechanism.</p>
+            <span class="src">src/seance/oracle/differential.py</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ WHO THIS SERVES ─═ -->
+      <section class="m-section" id="who" aria-label="Who this serves">
+        <p class="m-sec-eyebrow">Who this serves</p>
+        <h2 class="m-sec-h">Built for the people holding <span class="hl">code nobody owns.</span></h2>
+        <div class="m-people">
+          <article class="m-person">
+            <span class="tag">Open Source</span>
+            <h4>Inherited an abandoned dependency?</h4>
+            <p>Revive it with deterministic proof instead of a leap of faith — candidate diff, replayed
+            corpus, verdict. Start at the <a href="console.html">Live Console</a>, inspect in the
+            <a href="explorer.html">Proof Explorer</a>.</p>
+          </article>
+          <article class="m-person">
+            <span class="tag">Security</span>
+            <h4>The CVE is in the code nobody owns.</h4>
+            <p>Closure has to be proven, not asserted — a 100%-identical revival that leaves the
+            vulnerability open is refused. Work the board: <a href="security.html">Security Board</a>.</p>
+          </article>
+          <article class="m-person">
+            <span class="tag">Platform</span>
+            <h4>Your dependency tree is quietly rotting.</h4>
+            <p>Triage the whole fleet by blast radius, watch for newly-dead packages, stage revivals
+            before the incident: <a href="fleet.html">Fleet Watch</a> and the
+            <a href="graveyard.html">Graveyard Grid</a>.</p>
+          </article>
+          <article class="m-person">
+            <span class="tag">Governance</span>
+            <h4>"Prove what changed." </h4>
+            <p>Every decision ships with a sha256-chained audit trail — export the whole chain as
+            evidence: <a href="logs.html">Proof &amp; Logs</a>.</p>
+          </article>
+          <article class="m-person">
+            <span class="tag">Enterprise</span>
+            <h4>The internal library outlived its authors.</h4>
+            <p>Modernize across runtimes without rewriting — the <code>request</code> revival proves a
+            Node 8-era package on Node 26 with bytes frozen. Stacks: <a href="stack.html">Stack</a>.</p>
+          </article>
+          <article class="m-person">
+            <span class="tag">Community</span>
+            <h4>Historic software should run as it did.</h4>
+            <p>Digital preservation with receipts — verified revivals and their provenance live in the
+            <a href="mausoleum.html">Mausoleum</a>.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ══ WHY NOW ─═ -->
+      <section class="m-section" id="why" aria-label="Why this matters now">
+        <p class="m-sec-eyebrow">Why this matters now</p>
+        <h2 class="m-sec-h">The question changed from <span class="hl">"who wrote this?" to "what does this do?"</span></h2>
+        <div class="m-why">
+          <div class="m-kcard">
+            <h4>Agents write dependencies now</h4>
+            <p>AI coding agents add and upgrade packages on their own; revive-and-bump is becoming an
+            autonomous loop. The trust question moved with it — and reputation (stars, maintainer
+            vibes) doesn't answer <strong>what does this code actually do</strong>. Séance answers with
+            measured behaviour: a corpus replayed, a gate enforced, a ledger signed. The same property
+            that stops a sneaky regression today stops a supply-chain implant tomorrow.</p>
+          </div>
+          <div class="m-kcard">
+            <h4>A new artifact — not a wrapper</h4>
+            <p>The revival ships as a <strong>proof-carrying PR</strong>: candidate diff + replayed
+            corpus + gate verdict + hash-chained ledger. The unusual combination is property-based
+            testing — a QA tool — repurposed as a <strong>resurrection oracle</strong>, plus a pure
+            gate that makes "the model said so" structurally impossible as a reason to ship.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ QUICK START — reproduce everything offline ══ -->
+      <section class="m-section" id="quickstart" aria-label="Quick start">
+        <p class="m-sec-eyebrow">Reproduce it — offline, zero credits</p>
+        <h2 class="m-sec-h">Everything above, <span class="hl">on your machine, in one command each.</span></h2>
+        <div class="m-duo" style="margin-top:18px">
+          <div class="m-kcard">
+            <h4>Three commands, three verdicts</h4>
+            <div class="workflow-step" style="margin-top:12px">
               <div class="step-counter">1</div>
               <div class="step-content">
-                <p class="step-title">Early Rejection of Compromised Code</p>
+                <p class="step-title">Refuse the imposter</p>
                 <div class="step-code">uv run seance revive evil-leftpad</div>
-                <p class="step-desc">Pre-execution scanning inspects advisories and network egress patterns. Execution is declined before running any unverified code.</p>
+                <p class="step-desc">Pre-execution screening finds 5 advisories — execution never starts, the log stays empty.</p>
               </div>
             </div>
-
             <div class="workflow-step">
               <div class="step-counter">2</div>
               <div class="step-content">
-                <p class="step-title">Runtime Migration Proof</p>
+                <p class="step-title">Prove the runtime jump</p>
                 <div class="step-code">uv run seance revive request --yes</div>
-                <p class="step-desc">Retires legacy compatibility shims while verifying that every observable network byte remains identical to historical baselines.</p>
+                <p class="step-desc">A 2012-era package proven on Node 26 — the legacy shim retires, every observable byte stays identical.</p>
               </div>
             </div>
-
             <div class="workflow-step">
               <div class="step-counter">3</div>
               <div class="step-content">
-                <p class="step-title">Differential Verification</p>
+                <p class="step-title">Watch the gate kill a liar</p>
                 <div class="step-code">uv run seance revive docopt --yes</div>
-                <p class="step-desc">Property-based inputs evaluate candidate output against frozen original behavior, guaranteeing zero unintended regressions.</p>
+                <p class="step-desc">One candidate hits 100% on most properties and "fixes" a repr by one character — killed at 68.8%, below θ.</p>
               </div>
             </div>
-
-            <p style="font-size: 0.8rem; color: #64748b; margin-top: 14px;">Inspect candidate divergence tables and cryptographic records in the <a href="logs.html" style="color: var(--azure);">Proof &amp; Logs</a> section.</p>
           </div>
-
-          <!-- Card 03: Local Execution Terminal -->
-          <div class="card">
-            <div class="section-header">
-              <div class="title-with-badge">
-                <span class="section-num">03</span>
-                <h2 class="sub">Local Execution</h2>
-              </div>
-              <span class="section-badge-info">Offline · Zero credits</span>
-            </div>
-            
-            <div class="terminal-window">
+          <div class="m-kcard">
+            <h4>The full session</h4>
+            <div class="terminal-window" style="margin-top:12px">
               <div class="terminal-topbar">
                 <div class="window-dots">
                   <span class="window-dot d-red"></span>
@@ -397,125 +694,50 @@
                 </div>
                 <span class="terminal-title-text">terminal ~ seance (offline)</span>
               </div>
-              <div class="terminal-code-body"><span class="t-comment"># Setup isolated Python 3.12 & Node environment</span>
+              <div class="terminal-code-body"><span class="t-comment"># setup — isolated Python 3.12 environment (uv fetches it)</span>
 <span class="t-cmd">uv</span> <span class="t-arg">venv</span> <span class="t-flag">--python 3.12</span>
 <span class="t-cmd">uv</span> <span class="t-arg">pip install</span> <span class="t-flag">-e</span> <span class="t-arg">'.[dev]'</span>
 
-<span class="t-comment"># Run deterministic revivals & scans</span>
+<span class="t-comment"># the suite — 120 tests, milliseconds each</span>
+<span class="t-cmd">uv run</span> <span class="t-arg">pytest</span>
+
+<span class="t-comment"># the séances</span>
 <span class="t-cmd">uv run</span> <span class="t-arg">seance revive evil-leftpad</span>
 <span class="t-cmd">uv run</span> <span class="t-arg">seance revive docopt</span> <span class="t-flag">--yes</span>
 <span class="t-cmd">uv run</span> <span class="t-arg">seance revive request</span> <span class="t-flag">--yes</span>
+<span class="t-cmd">uv run</span> <span class="t-arg">seance revive mathbox</span> <span class="t-flag">--yes</span>
 <span class="t-cmd">uv run</span> <span class="t-arg">seance revive-graph mathbox-stack</span> <span class="t-flag">--yes</span>
 <span class="t-cmd">uv run</span> <span class="t-arg">seance watch</span> <span class="t-flag">--once</span>
-<span class="t-cmd">uv run</span> <span class="t-arg">seance serve</span>  <span class="t-comment"># opens local console</span></div>
-            </div>
 
-            <p style="font-size: 0.8rem; color: #64748b; margin: 12px 0 8px;">Or launch the <a href="console.html" style="color: var(--witch);">Live Console</a> to observe stream outputs and the verification gate.</p>
-            <div class="offline-banner" id="offline-banner" style="font-size: 0.74rem; color: #64748b; border: 1px solid rgba(38, 52, 74, 0.6); padding: 8px 12px; border-radius: 6px; background: rgba(13, 18, 27, 0.5);">
-              Static display mode active. Proof records shown are captured from verified runs and reproducible with local commands.
+<span class="t-comment"># this console, with live séances</span>
+<span class="t-cmd">uv run</span> <span class="t-arg">seance serve</span>  <span class="t-comment"># → http://127.0.0.1:8787</span></div>
             </div>
+            <p class="m-rows-cap" style="text-align:left">
+              no API keys · no network after install · Node 26 needed for the <span style="color:var(--witch)">request</span> target only
+            </p>
           </div>
+        </div>
+        <div class="offline-banner" id="offline-banner">
+          Static display mode — you're viewing recorded runs from <code>seed.json</code>.
+          Séances need the engine: <code>uv run seance serve</code> brings the live console up.
         </div>
       </section>
 
-      <!-- Section 04: Core Principles -->
-      <section class="card section-card">
-        <div class="section-header">
-          <div class="title-with-badge">
-            <span class="section-num">04</span>
-            <h2 class="sub">Core Principles</h2>
-          </div>
-          <span class="section-badge-info">The Invariant Architecture</span>
+      <!-- ══ FOOTER — compliance strip + note ══ -->
+      <div style="margin-top:46px">
+        <div class="m-rules" aria-label="Rules compliance">
+          <span class="t"><span class="ok">✓</span> Kiro Crew — .kiro/ spec · hooks · steering at repo root</span>
+          <span class="t"><span class="ok">✓</span> Functional demo — runs offline, zero credentials</span>
+          <span class="t"><span class="ok">✓</span> Open source — MIT, permissive vendored tree</span>
+          <span class="t"><span class="ok">✓</span> Category: Resurrection — 2 revivals · 1 refusal</span>
         </div>
-        <div class="principles-grid-refined">
-          <div class="principle-card">
-            <div class="p-header">
-              <strong>Risk Minimization</strong>
-            </div>
-            <p>Verification is an uncompromising rule: any candidate altering observable behavior is rejected automatically.</p>
-          </div>
-          <div class="principle-card">
-            <div class="p-header">
-              <strong>Proactive Security</strong>
-            </div>
-            <p>Packages are screened before activation and security fixes are mathematically validated to prevent regressions.</p>
-          </div>
-          <div class="principle-card">
-            <div class="p-header">
-              <strong>Immutable Audit</strong>
-            </div>
-            <p>Decisions and proof certificates are stored in a cryptographic chain bundled with pull requests.</p>
-          </div>
-          <div class="principle-card">
-            <div class="p-header">
-              <strong>Scalable Architecture</strong>
-            </div>
-            <p>Consistent verification for individual packages, complex dependency trees, and entire registry scans.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 05: Target Audiences -->
-      <section class="card section-card">
-        <div class="section-header">
-          <div class="title-with-badge">
-            <span class="section-num">05</span>
-            <h2 class="sub">Who This Serves</h2>
-          </div>
-          <span class="section-badge-info">Six perspectives on package lifecycles</span>
-        </div>
-        <div class="personas-grid">
-          <article class="persona-card">
-            <div class="persona-card-header">
-              <span class="persona-tag">Open Source</span>
-              <h3>Maintainers</h3>
-            </div>
-            <p>Inherited an abandoned dependency? Revive it with deterministic proof through the <a href="console.html">Live Console</a> and <a href="explorer.html">Proof Explorer</a>.</p>
-          </article>
-          <article class="persona-card">
-            <div class="persona-card-header">
-              <span class="persona-tag">Security</span>
-              <h3>Engineers</h3>
-            </div>
-            <p>Remediate known vulnerabilities while proving zero functional regressions on the <a href="security.html">Security Board</a>.</p>
-          </article>
-          <article class="persona-card">
-            <div class="persona-card-header">
-              <span class="persona-tag">Platform</span>
-              <h3>DevOps Leads</h3>
-            </div>
-            <p>Scan entire dependency trees to triage, rank, and stage revivals through <a href="fleet.html">Fleet Watch</a>.</p>
-          </article>
-          <article class="persona-card">
-            <div class="persona-card-header">
-              <span class="persona-tag">Governance</span>
-              <h3>Compliance</h3>
-            </div>
-            <p>Export auditable decision chains and proof certificates to meet rigorous security standards.</p>
-          </article>
-          <article class="persona-card">
-            <div class="persona-card-header">
-              <span class="persona-tag">Enterprise</span>
-              <h3>Engineering</h3>
-            </div>
-            <p>Safely modernize legacy internal tools across major runtime changes without rewriting entire stacks.</p>
-          </article>
-          <article class="persona-card">
-            <div class="persona-card-header">
-              <span class="persona-tag">Community</span>
-              <h3>Repositories</h3>
-            </div>
-            <p>Access documented, verified package revivals with tamper-evident records in the <a href="mausoleum.html">Mausoleum</a>.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Footer Note -->
-      <footer class="footer-note" style="text-align: center; padding: 28px 0 16px;">
-        <p class="mono" style="font-size: 0.68rem; color: #526074;">
-          Figures derived from verified executions · All proof results reproducible locally · MIT License · Kiroween 2026
-        </p>
-      </footer>
+        <footer class="footer-note" style="text-align:center;padding:18px 0 12px;">
+          <p class="mono" style="font-size:.66rem;color:#526074;">
+            Every figure on this page is derived from verified executions ·
+            records: benchmarks/latest.json + evidence/ · reproducible locally · MIT · Kiroween 2026
+          </p>
+        </footer>
+      </div>
 
     </div>
   </main>
