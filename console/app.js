@@ -49,6 +49,16 @@
     var refused = runList.filter(function (r) {
       return r.result && r.result.status === "refused";
     }).length;
+    var needsChanges = runList.filter(function (r) {
+      return r.result && r.result.status === "needs-changes";
+    }).length;
+    var inconclusive = runList.filter(function (r) {
+      return r.result && r.result.status === "inconclusive";
+    }).length;
+    var declined = runList.filter(function (r) {
+      return r.result && r.result.status === "declined";
+    }).length;
+    var honest = needsChanges + inconclusive;
     var dependents = catalog.reduce(function (acc, c) {
       return acc + (c.vendored ? c.dependents : 0);
     }, 0);
@@ -58,8 +68,12 @@
         "▲ " + top.name + " — ranked first", "hero") +
       stat("Corpses on the slab", String(catalog.length),
         catalog.filter(function (c) { return c.vendored; }).length + " vendored + harnesses", "neu") +
-      stat("Séances revived", String(revived),
-        refused + " booby-trapped corpses refused", refused ? "crit" : "up") +
+      stat("Proof-carrying revivals", String(revived),
+        refused + " imposter" + (refused === 1 ? "" : "s") + " refused · " + declined +
+        " consent decline" + (declined === 1 ? "" : "s"), refused ? "crit" : "up") +
+      stat("Honest refusals", String(honest),
+        needsChanges + " needs-changes · " + inconclusive +
+        " inconclusive — real outcomes, never guesses", honest ? "warn" : "up") +
       stat("Dependents shielded", fmt(dependents),
         "projects still importing the dead", "warn");
   }
