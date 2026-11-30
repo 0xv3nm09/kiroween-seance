@@ -11,6 +11,11 @@ Resolution order for the project root:
 2. The nearest ancestor of this file that contains ``pyproject.toml``.
 3. The legacy ``parents[3]`` guess.
 
+The marker-file walk (step 2) is preferred over a fixed ``parents[3]`` index
+because the depth of ``__file__`` inside ``site-packages`` varies between
+virtual-environment layouts, editable installs, and zip imports; walking up
+until ``pyproject.toml`` is found makes the resolution layout-agnostic.
+
 Run artifacts (candidate trees, ledgers) are writable *data*, not project
 files, so they resolve separately:
 
