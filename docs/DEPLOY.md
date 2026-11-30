@@ -43,7 +43,7 @@ A static copy of `console/` that serves recorded runs with no backend. The
 snapshot ([`console/seed.json`](../console/seed.json)) is written by
 `scripts/generate_seed.py` from real séances.
 
-**What it is.** All ten pages, with every trace drawer working, over the
+**What it is.** All eleven pages, with every trace drawer working, over the
 committed snapshot. The badge reads `static snapshot` and the console explains
 that séances need the engine.
 

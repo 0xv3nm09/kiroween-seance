@@ -8,6 +8,24 @@ refused on the slab.
 Kiroween 2026 · Category **Resurrection** · MIT · Python 3.12 + Node 26 ·
 [SYSTEM_CARD.md](SYSTEM_CARD.md) · [docs/RESULTS.md](docs/RESULTS.md)
 
+![tests](https://img.shields.io/badge/tests-120%20passing-2ea44f?style=flat-square)
+![runtime audit](https://img.shields.io/badge/runtime%20audit-44%2F44-2ea44f?style=flat-square)
+![EARS requirements](https://img.shields.io/badge/EARS%20requirements-14%20of%2014%20proven-2ea44f?style=flat-square)
+![ledger](https://img.shields.io/badge/ledger-9%2F9%20chains%20verified-2ea44f?style=flat-square)
+![gate](https://img.shields.io/badge/gate-pure%20rule%20table%20%C2%B7%20deterministic-2ea44f?style=flat-square)
+![verdict tokens](https://img.shields.io/badge/model%20tokens%20in%20verdict-0-2ea44f?style=flat-square)
+![consent](https://img.shields.io/badge/publishing-consent%20gated-2ea44f?style=flat-square)
+![sandbox](https://img.shields.io/badge/sandbox-canaries%20%C2%B7%20limits%20%C2%B7%20receipts-2ea44f?style=flat-square)
+![dependency CVEs](https://img.shields.io/badge/own%20dependencies-0%20CVEs-2ea44f?style=flat-square)
+![offline](https://img.shields.io/badge/demo-100%25%20offline%20%C2%B7%200%20credits-2ea44f?style=flat-square)
+![container](https://img.shields.io/badge/container%20build-verified%20%C2%B7%20arm64-2ea44f?style=flat-square)
+![docs](https://img.shields.io/badge/recorded%20runs-9%20s%C3%A9ances%20%C2%B7%20UC%2001%E2%80%9312-2ea44f?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![Node](https://img.shields.io/badge/Node-26-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Kiro](https://img.shields.io/badge/built%20with-Kiro-blueviolet?style=flat-square)
+![license](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)
+![Kiroween](https://img.shields.io/badge/Kiroween%202026-Resurrection-orange?style=flat-square)
+
 ---
 
 ## The idea, precisely
@@ -210,7 +228,7 @@ The short version — the full contract is
 .kiro/            spec (EARS requirements · design · tasks), steering, hooks, MCP config
 src/seance/       the engine — 26 modules in 5 layers (see ARCHITECTURE.md)
 fixtures/         vendored corpses + per-target harnesses (strategy, runner, patches)
-console/          the ten-page console — static-or-live, no build step
+console/          the eleven-page console — static-or-live, no build step
 tests/            120 tests mirroring the eval scenarios (E-01…E-09) + API/CLI/sandbox
 benchmarks/       recorded benchmark runs (latest.json + dated snapshots)
 evidence/         runs summary, stats, health, per-use-case packs (UC-01…UC-12)
@@ -242,7 +260,7 @@ scripts/          record_benchmarks · generate_seed · render_results_md · run
 What is real today versus what is next — nothing in between:
 
 - **Shipped** — everything on this page: the gate, the oracle, sandbox
-  containment, the ledger, the watch, the ten-page console, the container. On
+  containment, the ledger, the watch, the eleven-page console, the container. On
   disk, tested, reproducible.
 - **Next** — a token gate for the mutating API endpoints (the demo is
   unauthenticated by design; [docs/DEPLOY.md](docs/DEPLOY.md) §3 says so before

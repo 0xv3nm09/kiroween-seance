@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Kiro at Work — how Kiro drove the Séance build: the EARS spec, steering, hooks, MCP config, a three-seat crew, and property tests. Every claim opens the real file behind it.">
+<title>Kiro at Work — Séance</title>
+<link rel="stylesheet" href="tokens.css?v=11">
+<style>
+  /* ── kiro.html scope (kw-): reuses tokens.css primitives only ── */
+
+  /* header */
+  .kw-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:22px 0 6px}
+  .kw-eyebrow{font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--witch);margin:0 0 10px}
+  .kw-lede{font-size:.95rem;color:var(--muted);line-height:1.66;margin:0 0 6px;max-width:72ch}
+  .kw-lede strong{color:var(--fg)}
+  .kw-crit{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.12em;
+    color:var(--gold);border:1px solid #4a3f22;background:rgba(232,196,104,.08);
+    border-radius:999px;padding:5px 13px;white-space:nowrap;margin-top:4px}
+
+  /* section scaffolding */
+  .kw-sec{margin:36px 0 0}
+  .kw-sec-eyebrow{font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--azure);margin:0 0 8px}
+  .kw-sec-h{font-family:"Cinzel",serif;font-weight:700;font-size:1.35rem;line-height:1.3;
+    margin:0 0 8px;color:#f6f3ea}
+  .kw-sec-h .hl{color:var(--witch)}
+  .kw-sec-p{font-size:.86rem;color:var(--muted);line-height:1.6;margin:0 0 16px;max-width:72ch}
+  .kw-sec-p strong{color:var(--fg)}
+
+  /* ── session timeline ── */
+  .kw-session{border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:rgba(10,14,22,.55)}
+  .kw-session-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(7,9,13,.6);
+    font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.14em;color:var(--muted)}
+  .kw-session-head .l{display:flex;align-items:center;gap:9px}
+  .kw-session-head .dot{width:7px;height:7px;border-radius:50%;background:var(--witch);
+    box-shadow:0 0 9px var(--witch);animation:pulse 2.4s ease-in-out infinite;flex:none}
+  .kw-session-chip{border:1px solid var(--line-2);border-radius:999px;padding:3px 11px;color:var(--gold)}
+  .kw-tl{padding:8px 0}
+  .kw-ev{display:grid;grid-template-columns:88px 118px minmax(0,1fr) auto;gap:14px;
+    align-items:baseline;padding:9px 18px;border-top:1px solid rgba(29,39,53,.55);
+    opacity:0;transform:translateY(4px);animation:kw-in .34s ease forwards}
+  .kw-ev:first-child{border-top:0}
+  @keyframes kw-in{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .kw-ev{animation:none;opacity:1;transform:none}
+    .kw-session-head .dot{animation:none}
+  }
+  .kw-ev .ts{font-family:"JetBrains Mono",monospace;font-size:.66rem;color:var(--faint)}
+  .kw-ev .kind{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.06em;
+    border-radius:6px;padding:3px 9px;justify-self:start;white-space:nowrap}
+  .kw-ev .kind.k-spec{color:var(--azure);border:1px solid var(--azure-dim);background:var(--azure-bg)}
+  .kw-ev .kind.k-steering{color:var(--violet);border:1px solid #4d3a86;background:rgba(169,139,255,.09)}
+  .kw-ev .kind.k-hookfire{color:var(--witch);border:1px solid var(--witch-dim);background:var(--witch-bg)}
+  .kw-ev .kind.k-hookblock{color:var(--ember);border:1px solid #7a4630;background:rgba(255,122,69,.09)}
+  .kw-ev .kind.k-mcp{color:var(--cyan);border:1px solid #2e6a75;background:rgba(95,208,224,.08)}
+  .kw-ev .kind.k-pr{color:var(--witch);border:1px solid var(--witch-dim);background:var(--witch-bg)}
+  .kw-ev .sum{font-size:.8rem;color:var(--fg);line-height:1.5}
+  .kw-ev .sum .file{font-family:"JetBrains Mono",monospace;font-size:.62rem;color:var(--faint);
+    display:block;margin-top:2px}
+  .kw-ev .trace-btn{font-family:"JetBrains Mono",monospace;font-size:.58rem;color:var(--azure);
+    background:none;border:0;border-bottom:1px dotted var(--azure-dim);cursor:pointer;padding:0 0 1px}
+  .kw-ev .trace-btn:hover{color:var(--fg)}
+
+  /* timeline empty state — honest until a real session is captured */
+  .kw-empty{border:2px dashed var(--line-2);border-radius:12px;margin:14px;padding:22px 24px;
+    text-align:center;color:var(--muted)}
+  .kw-empty h4{font-family:"Cinzel",serif;font-size:.92rem;color:var(--fg);margin:0 0 8px}
+  .kw-empty p{font-size:.8rem;line-height:1.6;margin:0 0 12px}
+  .kw-empty ol{font-size:.76rem;color:var(--muted);line-height:1.8;text-align:left;
+    display:inline-block;margin:0;padding-left:20px}
+  .kw-empty code{color:var(--cyan)}
+
+  /* ── feature map cards ── */
+  .kw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .kw-card{border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;cursor:pointer;
+    background:rgba(13,18,27,.55);transition:border-color .15s, background .15s;text-align:left}
+  .kw-card:hover{border-color:var(--line-2);background:rgba(17,24,39,.65)}
+  .kw-card:focus-visible{outline:2px solid var(--azure);outline-offset:2px}
+  .kw-card .tile{width:38px;height:38px;border-radius:10px;border:1px solid var(--azure-dim);
+    background:var(--azure-bg);display:grid;place-items:center;font-size:1rem;color:var(--azure);
+    margin:0 0 10px}
+  .kw-card h4{font-family:"Cinzel",serif;font-size:.9rem;margin:0 0 6px;color:#f6f3ea}
+  .kw-card h4 .star{color:var(--gold)}
+  .kw-card p{font-size:.76rem;color:var(--muted);line-height:1.58;margin:0 0 10px}
+  .kw-card p strong{color:var(--fg)}
+  .kw-card .src{font-family:"JetBrains Mono",monospace;font-size:.56rem;color:var(--faint);
+    border-top:1px dashed var(--line);padding-top:8px;line-height:1.7}
+  .kw-card .src .open-hint{color:var(--azure)}
+
+  /* ── the .kiro tree ── */
+  .kw-tree{border:1px solid var(--line);border-radius:14px;background:rgba(10,14,22,.6);
+    padding:14px 18px;font-family:"JetBrains Mono",monospace;font-size:.72rem;line-height:2.05;
+    overflow-x:auto}
+  .kw-tree .dir{color:var(--witch);white-space:nowrap}
+  .kw-tree .file{color:var(--fg);white-space:nowrap;cursor:pointer;border-bottom:1px dotted transparent}
+  .kw-tree .file:hover{color:var(--witch);border-bottom-color:var(--witch-dim)}
+  .kw-tree .file .role{color:var(--faint);font-size:.6rem;margin-left:10px}
+  .kw-tree .guide{color:var(--line-2)}
+  .kw-tree-cap{font-family:"JetBrains Mono",monospace;font-size:.6rem;color:var(--faint);
+    text-align:center;margin:10px 0 0;line-height:1.8}
+  .kw-tree-cap .g{color:var(--witch)}
+
+  /* ── honesty strip ── */
+  .kw-honest{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .kw-hcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;
+    background:rgba(13,18,27,.5)}
+  .kw-hcard .t{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.14em;
+    text-transform:uppercase;margin:0 0 8px;display:block}
+  .kw-hcard .t.real{color:var(--witch)} .kw-hcard .t.rec{color:var(--azure)} .kw-hcard .t.never{color:var(--gold)}
+  .kw-hcard p{font-size:.72rem;color:var(--muted);line-height:1.6;margin:0}
+  .kw-hcard p strong{color:var(--fg)}
+
+  @media (max-width:1100px){
+    .kw-grid,.kw-honest{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:680px){
+    .kw-grid,.kw-honest{grid-template-columns:1fr}
+    .kw-ev{grid-template-columns:74px 100px minmax(0,1fr)}
+    .kw-ev .trace-btn{grid-column:1/-1;justify-self:start}
+    .kw-head{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- ══════════ rail: console navigation (identical across the eleven pages) ══════════ -->
+  <aside class="rail">
+    <div class="brand">
+      <div class="row">
+        <span class="sigil" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="1.75">
+            <path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8zm0 8v6m-7-7h2m10 0h2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <h1>SÉANCE</h1>
+      </div>
+      <p>proof, not a promise</p>
+    </div>
+    <nav class="rail-nav">
+      <div class="nav-group">
+        <span class="nav-group-title">Core</span>
+        <a class="nav-item" href="index.html">
+          <span class="nav-indicator"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </a>
+        <a class="nav-item" href="console.html">
+          <span class="nav-indicator"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span>Live Console</span>
+        </a>
+        <a class="nav-item" href="explorer.html">
+          <span class="nav-indicator"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Proof Explorer</span>
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-title">Fleet &amp; Defense</span>
+        <a class="nav-item" href="graveyard.html">
+          <span class="nav-indicator"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Graveyard Grid</span>
+        </a>
+        <a class="nav-item" href="security.html">
+          <span class="nav-indicator"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Security Board</span>
+        </a>
+        <a class="nav-item" href="fleet.html">
+          <span class="nav-indicator"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span>Fleet Watch</span>
+        </a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-title">Evidence &amp; Spec</span>
+        <a class="nav-item" href="mausoleum.html">
+          <span class="nav-indicator"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Mausoleum</span>
+        </a>
+        <a class="nav-item" href="logs.html">
+          <span class="nav-indicator"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Proof &amp; Logs</span>
+        </a>
+        <a class="nav-item" href="use-cases.html">
+          <span class="nav-indicator"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Use Cases</span>
+        </a>
+        <a class="nav-item" href="stack.html">
+          <span class="nav-indicator"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>Stack</span>
+        </a>
+        <a class="nav-item active" href="kiro.html" aria-current="page">
+          <span class="nav-indicator"></span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l2 5.9L20 11l-6 2.1L12 19l-2-5.9L4 11l6-2.1z"/></svg>
+          <span>Kiro at Work</span>
+        </a>
+      </div>
+    </nav>
+    <div class="foot">
+      <span class="status-pill"><span class="dot"></span>ENGINE READY · 120 TESTS</span>
+      <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>MIT · Python 3.12 + Node 26</p>
+    </div>
+  </aside>
+
+  <!-- ══════════ main ══════════ -->
+  <main class="main">
+    <div class="wrap content">
+
+      <header class="top-bar">
+        <div class="breadcrumbs">
+          <span class="crumb-root">Séance</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-current">Kiro at Work</span>
+        </div>
+        <div class="top-actions">
+          <a href="console.html" class="top-btn primary">Live Console ↗</a>
+          <a href="explorer.html" class="top-btn ghost">Proof Explorer</a>
+          <a href="https://github.com/0xv3nm09/kiroween-seance" target="_blank" rel="noopener" class="top-btn ghost">GitHub ↗</a>
+          <span id="api-badge" class="api-badge">checking engine…</span>
+        </div>
+      </header>
+
+      <!-- ══ header ══ -->
+      <div class="kw-head">
+        <div>
+          <p class="kw-eyebrow">Kiro at Work</p>
+          <p class="kw-lede">
+            How Kiro drove this build — <strong>specs, steering, hooks, MCP, a crew, and property
+            tests</strong>, each doing real work. Nothing on this page is a brochure claim:
+            every card and every tree leaf opens <strong>the actual committed file</strong> behind it.
+          </p>
+        </div>
+        <span class="kw-crit">Technological Implementation · 20% of the score</span>
+      </div>
+
+      <!-- ══ session timeline — replay of a recorded session, or the honest empty state ══ -->
+      <section class="kw-sec" id="session" aria-label="Kiro session timeline">
+        <p class="kw-sec-eyebrow">The session timeline</p>
+        <h2 class="kw-sec-h">A recorded Kiro session, <span class="hl">replayed.</span></h2>
+        <p class="kw-sec-p">
+          The same contract as <strong>seed.json</strong>: a capture of real logged events, streamed
+          back on load. Never a live socket — if an event didn't happen in the session, it isn't in
+          the file, so it can't be on the page.
+        </p>
+        <div class="kw-session">
+          <div class="kw-session-head">
+            <span class="l"><span class="dot"></span>KIRO SESSION · seance-revival</span>
+            <span class="kw-session-chip" id="kw-session-status">loading…</span>
+          </div>
+          <div class="kw-tl" id="kw-timeline"></div>
+        </div>
+      </section>
+
+      <!-- ══ feature map — each capability → the real file it lives in ══ -->
+      <section class="kw-sec" id="features" aria-label="Kiro capability map">
+        <p class="kw-sec-eyebrow">Feature map</p>
+        <h2 class="kw-sec-h">Each Kiro capability → <span class="hl">the real file it lives in.</span></h2>
+        <p class="kw-sec-p">Click any card to read the file itself — the drawer shows the committed
+        contents, byte for byte, from <strong>kiro-files.json</strong> (captured from
+        <strong>.kiro/</strong> by <strong>scripts/generate_kiro_data.py</strong>).</p>
+        <div class="kw-grid">
+          <button class="kw-card" data-cap="crew" aria-label="Open the crew files">
+            <span class="tile">⬡</span>
+            <h4>Crew · 3 seats</h4>
+            <p><strong>Archaeologist, Surgeon, Coroner</strong> — language-only seats that draft
+            candidates inside Kiro's agent workflow; the control plane they talk to stays
+            deterministic.</p>
+            <span class="src">src/seance/crew/ · src/seance/seats/<br><span class="open-hint">click → the crew files</span></span>
+          </button>
+          <button class="kw-card" data-cap="specs" aria-label="Open the spec files">
+            <span class="tile">▤</span>
+            <h4>Specs · EARS · 14 FRs</h4>
+            <p>The build was held to <strong>FR-01…FR-14 written as EARS acceptance clauses</strong>
+            before implementation — design decisions and the task ledger sit beside them.</p>
+            <span class="src">.kiro/specs/seance-revival/ (3 files)<br><span class="open-hint">click → requirements · design · tasks</span></span>
+          </button>
+          <button class="kw-card" data-cap="steering" aria-label="Open the steering files">
+            <span class="tile">✦</span>
+            <h4>Steering · 3 docs</h4>
+            <p><strong>product · structure · tech</strong> — the standing rules Kiro loaded every
+            session: what Séance is, where code lives, which APIs are frozen.</p>
+            <span class="src">.kiro/steering/ (3 files)<br><span class="open-hint">click → the steering docs</span></span>
+          </button>
+          <button class="kw-card" data-cap="hooks" aria-label="Open the hook files">
+            <span class="tile">⚙</span>
+            <h4>Hooks · 3</h4>
+            <p><strong>Determinism check · external-write guard · test-on-engine-edit</strong> —
+            guardrails that fired during the build, not after it. The gate's purity was watched the
+            whole time.</p>
+            <span class="src">.kiro/hooks/ (3 JSON)<br><span class="open-hint">click → the hook configs</span></span>
+          </button>
+          <button class="kw-card" data-cap="mcp" aria-label="Open the MCP config">
+            <span class="tile">⇄</span>
+            <h4>MCP powers</h4>
+            <p>Servers are <strong>configured and deliberately disabled</strong> — the demo must run
+            offline with zero credits. The config is committed proof of the decision.</p>
+            <span class="src">.kiro/settings/mcp.json<br><span class="open-hint">click → the MCP config</span></span>
+          </button>
+          <button class="kw-card" data-cap="pbt" aria-label="Open the property-based oracle">
+            <span class="tile">✓</span>
+            <h4>Property testing <span class="star">★</span></h4>
+            <p>The differentiator: <strong>Hypothesis, derandomized and corpus-hashed</strong>,
+            repurposed from a QA tool into a resurrection oracle — the engine's core mechanism.</p>
+            <span class="src">src/seance/oracle/differential.py<br><span class="open-hint">click → the oracle's spec record</span></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ══ the .kiro/ tree — click any leaf to read it ══ -->
+      <section class="kw-sec" id="tree" aria-label="The .kiro tree">
+        <p class="kw-sec-eyebrow">The .kiro/ tree</p>
+        <h2 class="kw-sec-h">The real directory. <span class="hl">Read it here, leaf by leaf.</span></h2>
+        <p class="kw-sec-p">This is the tree as committed at the repo root —
+        <strong id="kw-tree-counts">…</strong></p>
+        <div class="kw-tree" id="kw-tree" role="list"></div>
+        <p class="kw-tree-cap">
+          <span class="g">✓ committed, not gitignored</span> — the Kiroween requirement, and the
+          record of how Kiro built Séance · every leaf opens its full contents in the drawer ·
+          captured by <span style="color:var(--azure)">scripts/generate_kiro_data.py</span>
+        </p>
+      </section>
+
+      <!-- ══ honesty model ══ -->
+      <section class="kw-sec" id="honesty" aria-label="Honesty model">
+        <p class="kw-sec-eyebrow">What's real here</p>
+        <h2 class="kw-sec-h">Three tiers of <span class="hl">real.</span></h2>
+        <div class="kw-honest">
+          <div class="kw-hcard">
+            <span class="t real">● always real</span>
+            <p>The <strong>.kiro/ files themselves</strong> — specs, steering, hooks, MCP config —
+            captured byte-for-byte into kiro-files.json and readable in the drawer right now.</p>
+          </div>
+          <div class="kw-hcard">
+            <span class="t rec">◐ recorded-real</span>
+            <p>The <strong>session timeline</strong> — it streams from
+            <strong>kiro-activity.json</strong>, a capture of one real Kiro session's logged events
+            (timestamps included). Until that capture lands, the empty state below is the honest
+            UI.</p>
+          </div>
+          <div class="kw-hcard">
+            <span class="t never">○ never faked</span>
+            <p>No live "Kiro is typing" theatre. The stream is a replay of real logged events,
+            labelled as recorded — <strong>the same contract as seed.json</strong>, and the reason
+            this page can't lie.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ footer ══ -->
+      <div style="margin-top:44px">
+        <footer class="footer-note" style="text-align:center;padding:14px 0 12px;">
+          <p class="mono" style="font-size:.66rem;color:#526074;">
+            primary criterion: Technological Implementation (20%) ·
+            also Design (one more coherent console surface) · Presentation (a ready-made video beat:
+            "here is Kiro actually driving the build") · .kiro/ at the repo root, committed
+          </p>
+        </footer>
+      </div>
+
+    </div>
+  </main>
+</div>
+<script src="drawer.js?v=11"></script>
+<script src="page.js?v=11"></script>
+<script>
+/* Kiro-at-Work wiring: timeline replay (or honest empty state), tree render,
+   capability cards → trace drawer with the real file contents. */
+(function () {
+  "use strict";
+
+  var FILES = null;   // kiro-files.json payload
+  var byPath = {};    // path → file entry
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function fileTrace(entry) {
+    var sections = [];
+    if (entry.content != null) {
+      sections.push({ heading: "contents (committed)", body: '<pre class="codebox">' + esc(entry.content) + "</pre>" });
+    } else {
+      sections.push({ heading: "contents", body: "<p>Binary file — read it at <code>" + esc(entry.path) + "</code> in the repo.</p>" });
+    }
+    sections.push({
+      heading: "provenance",
+      json: { path: entry.path, role: entry.role, bytes: entry.bytes,
+              source: "captured from .kiro/ by scripts/generate_kiro_data.py" }
+    });
+    return {
+      title: entry.path,
+      kicker: entry.role,
+      evidenceId: "kiro:" + entry.path,
+      sections: sections
+    };
+  }
+
+  function openByPath(path) {
+    var entry = byPath[path];
+    if (entry && window.SeanceTrace) window.SeanceTrace.open(fileTrace(entry));
+  }
+
+  /* ── feature map cards ── */
+  var CAP_TARGETS = {
+    crew: { title: "Crew · 3 seats", paths: ["src/seance/crew/", "src/seance/seats/"],
+             note: "The seats are language-only: they draft candidates. Oracle, gate, ledger and sandbox are deterministic code the seats cannot influence except through measured artifacts." },
+    specs: { title: "Specs · EARS · 14 FRs", paths: [".kiro/specs/seance-revival/requirements.md", ".kiro/specs/seance-revival/design.md", ".kiro/specs/seance-revival/tasks.md"],
+             note: "Requirements were written as EARS acceptance clauses before implementation; every FR has a named test in tests/." },
+    steering: { title: "Steering · 3 docs", paths: [".kiro/steering/product.md", ".kiro/steering/structure.md", ".kiro/steering/tech.md"],
+             note: "Standing rules Kiro loads each session: the product truth, the module boundaries, the frozen-API and stack rules." },
+    hooks: { title: "Hooks · 3", paths: [".kiro/hooks/external-write-guard.json", ".kiro/hooks/hypothesis-determinism-check.json", ".kiro/hooks/test-on-engine-edit.json"],
+             note: "Enforcement during the build: no external write without consent, PBT kept derandomized, tests re-run on every engine edit." },
+    mcp: { title: "MCP powers", paths: [".kiro/settings/mcp.json"],
+             note: "Servers configured and deliberately disabled — the demo runs offline, zero credits. The committed config is the proof of the decision." },
+    pbt: { title: "Property testing ★", paths: [],
+             note: "Hypothesis, derandomized (derandomize=True) and corpus-hashed, repurposed as the resurrection oracle — see docs/KIRO.md for the write-up; the mechanism lives in src/seance/oracle/differential.py." }
+  };
+
+  document.querySelectorAll(".kw-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      var cap = CAP_TARGETS[card.dataset.cap];
+      if (!cap || !window.SeanceTrace) return;
+      var sections = [{ heading: "what this is", body: "<p>" + esc(cap.note) + "</p>" }];
+      var linked = cap.paths.map(function (p) {
+        return byPath[p]
+          ? '<li><a href="#" data-kw-path="' + esc(p) + '">' + esc(p) + "</a></li>"
+          : '<li>' + esc(p) + ' <span style="color:var(--faint)">(engine source — read it in the repo)</span></li>';
+      }).join("");
+      sections.push({ heading: "the real files", body: "<ul>" + linked + "</ul>" });
+      cap.paths.forEach(function (p) {
+        if (byPath[p]) {
+          sections.push({ heading: p, body: '<pre class="codebox">' + esc(byPath[p].content) + "</pre>" });
+        }
+      });
+      window.SeanceTrace.open({
+        title: cap.title, kicker: "Kiro capability → committed evidence",
+        evidenceId: "kiro:cap:" + card.dataset.cap, sections: sections
+      });
+    });
+  });
+
+  /* drawer-internal links (capability drawer → file drawers) */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-kw-path]");
+    if (a) { e.preventDefault(); openByPath(a.getAttribute("data-kw-path")); }
+  });
+
+  /* ── the .kiro tree ── */
+  function renderTree(files) {
+    var tree = document.getElementById("kw-tree");
+    var dirs = {};
+    files.forEach(function (f) {
+      var parts = f.path.split("/");
+      var dir = parts.slice(0, -1).join("/");
+      (dirs[dir] = dirs[dir] || []).push({ name: parts[parts.length - 1], entry: f });
+    });
+    var html = '<div><span class="dir">.kiro/</span></div>';
+    Object.keys(dirs).sort().forEach(function (dir, i, arr) {
+      var last = i === arr.length - 1;
+      html += '<div><span class="guide">' + (last ? "└─" : "├─") + " </span>" +
+              '<span class="dir">' + esc(dir.replace(/^\.kiro\//, "")) + "/</span></div>";
+      dirs[dir].forEach(function (f, j, a2) {
+        var fLast = j === a2.length - 1 && last;
+        html += '<div><span class="guide">' + (last ? "   " : "│  ") + (fLast ? "└─ " : "├─ ") + "</span>" +
+                '<span class="file" role="listitem" tabindex="0" data-kw-path="' + esc(f.entry.path) + '">' +
+                esc(f.name) + '<span class="role">' + esc(f.entry.role) + "</span></span></div>";
+      });
+    });
+    tree.innerHTML = html;
+    tree.addEventListener("click", function (e) {
+      var f = e.target.closest(".file");
+      if (f) openByPath(f.getAttribute("data-kw-path"));
+    });
+    tree.addEventListener("keydown", function (e) {
+      var f = e.target.closest && e.target.closest(".file");
+      if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openByPath(f.getAttribute("data-kw-path")); }
+    });
+  }
+
+  /* ── session timeline ── */
+  var KIND_CLASS = {
+    "spec:create": "k-spec", "spec:design": "k-spec", "spec:tasks": "k-spec",
+    "steering:apply": "k-steering", "hook:fire": "k-hookfire", "hook:block": "k-hookblock",
+    "mcp:call": "k-mcp", "pr:open": "k-pr"
+  };
+
+  function renderTimeline(doc) {
+    var tl = document.getElementById("kw-timeline");
+    var status = document.getElementById("kw-session-status");
+    var events = (doc && doc.events) || [];
+    if (!events.length) {
+      status.textContent = "awaiting first capture";
+      tl.innerHTML =
+        '<div class="kw-empty">' +
+        "<h4>No Kiro session recorded yet</h4>" +
+        "<p>This page does not invent one. Run a single real session in Kiro, note its logged<br>" +
+        "events, and drop <code>console/kiro-activity.json</code> in — the timeline streams it.</p>" +
+        "<ol>" +
+        "<li>Open the repo in Kiro and load the <code>seance-revival</code> spec + steering</li>" +
+        "<li>Make a small engine edit — the <strong>test-on-engine-edit hook</strong> fires</li>" +
+        "<li>Trigger the <strong>external-write-guard</strong> once, and one <strong>MCP</strong> call</li>" +
+        "<li>Log the real events (ts · kind · summary · file) into <code>kiro-activity.json</code></li>" +
+        "</ol>" +
+        "<p style=\"margin-top:12px;color:var(--faint)\">If an event didn't happen, it doesn't go in the file. " +
+        "The page is a receipt, not a brochure.</p>" +
+        "</div>";
+      return;
+    }
+    status.textContent = "● recorded · " + events.length + " events";
+    tl.innerHTML = "";
+    events.forEach(function (ev, i) {
+      var row = document.createElement("div");
+      row.className = "kw-ev";
+      row.style.animationDelay = (i * 0.12) + "s";
+      var fileLine = ev.file ? '<span class="file">' + esc(ev.file) + "</span>" : "";
+      var trace = (ev.file && byPath[ev.file]) || (ev.ref && byPath[ev.ref])
+        ? '<button class="trace-btn" data-kw-path="' + esc(ev.file || ev.ref) + '">trace →</button>'
+        : "";
+      row.innerHTML =
+        '<span class="ts">' + esc(ev.ts || "") + "</span>" +
+        '<span class="kind ' + (KIND_CLASS[ev.kind] || "k-spec") + '">' + esc(ev.kind || "event") + "</span>" +
+        '<span class="sum">' + esc(ev.summary || "") + fileLine + "</span>" +
+        trace;
+      tl.appendChild(row);
+    });
+  }
+
+  /* ── boot: load the real .kiro capture, then the (optional) session ── */
+  fetch("kiro-files.json")
+    .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+    .then(function (doc) {
+      FILES = doc;
+      doc.files.forEach(function (f) { byPath[f.path] = f; });
+      document.getElementById("kw-tree-counts").textContent =
+        doc.file_count + " files, " + doc.total_bytes + " bytes of committed Kiro artifacts:";
+      renderTree(doc.files);
+      return fetch("kiro-activity.json").then(function (r) {
+        return r.ok ? r.json() : null;
+      }).catch(function () { return null; });
+    })
+    .then(function (activity) { renderTimeline(activity); })
+    .catch(function () {
+      document.getElementById("kw-tree").innerHTML =
+        '<span style="color:var(--gold)">kiro-files.json not reachable — serve the console ' +
+        '(uv run seance serve) or regenerate it: uv run python scripts/generate_kiro_data.py</span>';
+      document.getElementById("kw-session-status").textContent = "unavailable";
+    });
+
+  /* deep-link: #trace=kiro:<path> opens that file's drawer once loaded */
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      if (!window.SeanceTrace) return;
+      var m = location.hash.match(/^#trace=kiro:(.+)$/);
+      if (m && byPath[decodeURIComponent(m[1])]) openByPath(decodeURIComponent(m[1]));
+    }, 300);
+  });
+})();
+</script>
+</body>
+</html>

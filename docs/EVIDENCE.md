@@ -30,7 +30,7 @@ the proof lives.
 |---|---|---|
 | **Potential impact** | Dead packages still power critical projects; reviving them safely is a real need with a measurable answer. Six grounded users of one engine. | [`ARCHITECTURE.md`](ARCHITECTURE.md) § the one decision; the home page's "Who this serves" |
 | **Technological implementation** | A layered engine with one architecturally-enforced boundary: the gate imports only the dataclasses it reads. Spec → seats → pure verdict. | [`ARCHITECTURE.md`](ARCHITECTURE.md) § module connection map; [`DIAGRAMS.md`](DIAGRAMS.md) §2 |
-| **Design** | A ten-page console where every visible element opens its own evidence. Works live and as a static snapshot. | `console/`; the frames in the [README](../README.md#proof-it-works--real-frames) |
+| **Design** | An eleven-page console where every visible element opens its own evidence. Works live and as a static snapshot. | `console/`; the frames in the [README](../README.md#proof-it-works--real-frames) |
 | **Innovation** | The proof is the product. A candidate can be 100% identical and still be refused. | [`RESULTS.md`](RESULTS.md) § two catches worth reading twice |
 | **Presentation** | Every demo beat is a real command with real output. | [`RESULTS.md`](RESULTS.md); `scripts/record_benchmarks.py` |
 

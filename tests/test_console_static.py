@@ -15,7 +15,8 @@ from seance.api import create_app
 
 CONSOLE = Path(__file__).resolve().parents[1] / "console"
 PAGES = ["index.html", "console.html", "use-cases.html", "logs.html", "stack.html",
-         "graveyard.html", "explorer.html", "mausoleum.html", "security.html", "fleet.html"]
+         "graveyard.html", "explorer.html", "mausoleum.html", "security.html", "fleet.html",
+         "kiro.html"]
 
 
 def test_all_five_pages_exist_and_share_the_stylesheet():
@@ -167,7 +168,7 @@ def test_uc14_audit_export_wired():
 
 
 def test_navigation_unified():
-    """Landing-redesign guide: ONE sidebar nav for all 10 pages — grouped
+    """Landing-redesign guide: ONE sidebar nav for all 11 pages — grouped
     (Core / Fleet & Defense / Evidence & Spec) with nav-indicator active
     states; breadcrumb top-bars replace link strips; the console's surface
     tabs live in the page content, not the global rail."""
@@ -176,11 +177,13 @@ def test_navigation_unified():
         assert 'class="rail-nav"' in text, f"{page}: new sidebar structure missing"
         assert 'nav-group-title' in text, f"{page}: nav groups missing"
         assert 'nav-indicator' in text, f"{page}: active indicators missing"
-        assert text.count('class="nav-icon"') == 10, f"{page}: all 10 nav items need micro-icons"
+        assert text.count('class="nav-icon"') == 11, f"{page}: all 11 nav items need micro-icons"
         assert 'class="top-bar"' in text, f"{page}: breadcrumb top-bar missing"
         assert 'class="sitenav' not in text, f"{page}: old link strip must be gone"
     index = (CONSOLE / "index.html").read_text()
     assert 'nav-item active" href="index.html"' in index
+    kiro = (CONSOLE / "kiro.html").read_text()
+    assert 'nav-item active" href="kiro.html"' in kiro
     console = (CONSOLE / "console.html").read_text()
     assert 'nav-item active" href="console.html"' in console
     assert 'class="console-tabs"' in console  # surface tabs moved into content
