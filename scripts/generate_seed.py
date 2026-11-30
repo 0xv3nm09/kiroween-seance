@@ -41,7 +41,12 @@ def _divergence(div) -> dict:
 
 def _snapshot(result) -> dict:
     """Same shape as GET /api/runs/{id} — the UI renders it unchanged — plus
-    the Proof Explorer depth: gate inputs and the divergence split."""
+    the Proof Explorer depth (gate inputs, divergence split) and the run's
+    hash-chained ledger facts for the Proof & Logs page. The ledger is read
+    back from the run dir, so direct runs and graph nodes look identical."""
+    from seance.provenance import Ledger
+
+    ledger = Ledger.for_run(result.run_dir)
     cards = []
     for name, card in result.scorecards.items():
         cards.append({
@@ -60,6 +65,7 @@ def _snapshot(result) -> dict:
             "divergences": [_divergence(d) for d in card.divergences[:12]],
             "intended_fixes": [_divergence(d) for d in card.intended_fixes[:12]],
         })
+    entries = ledger.entries()
     return {
         "run_id": result.run_id,
         "target": result.ref.key(),
@@ -67,6 +73,15 @@ def _snapshot(result) -> dict:
         "consent_pending": False,
         "result": result.as_dict(),
         "scorecards": cards,
+        "ledger": {
+            "entries": len(entries),
+            "verified": ledger.verify(),
+            "head": entries[-1]["hash"][:16] if entries else None,
+            "tail": [
+                {"seq": e["seq"], "ts": e["ts"], "kind": e["kind"], "actor": e["actor"]}
+                for e in entries[-8:]
+            ],
+        },
     }
 
 

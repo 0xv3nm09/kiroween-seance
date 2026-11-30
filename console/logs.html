@@ -3,20 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Séance — proof &amp; logs</title>
+<title>Proof &amp; Logs — Séance</title>
 <link rel="stylesheet" href="tokens.css?v=12">
+<style>
+  /* ── logs.html scope (pl-): selector-driven ledger inspector ── */
+
+  /* header */
+  .pl-head{margin:22px 0 6px}
+  .pl-eyebrow{font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--witch);margin:0 0 10px}
+  .pl-h{font-family:"Cinzel",serif;font-weight:700;font-size:1.7rem;line-height:1.25;
+    margin:0 0 10px;color:#f6f3ea;text-wrap:balance}
+  .pl-h .hl{color:var(--witch)}
+  .pl-lede{font-size:.92rem;color:var(--muted);line-height:1.65;margin:0;max-width:72ch}
+  .pl-lede strong{color:var(--fg)}
+  .pl-lede code{color:var(--cyan);overflow-wrap:anywhere}
+
+  /* verdict legend */
+  .pl-legend{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+  .pl-legend .t{font-family:"JetBrains Mono",monospace;font-size:.58rem;letter-spacing:.08em;
+    border:1px solid var(--line-2);border-radius:999px;padding:4px 12px;color:var(--muted)}
+  .pl-legend .t .n{color:var(--faint)}
+
+  /* the selector row */
+  .pl-select-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0 0}
+  .pl-select{flex:1;min-width:320px;appearance:none;-webkit-appearance:none;
+    font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--fg);
+    background:rgba(13,18,27,.7) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2397a1aa' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;
+    border:1px solid var(--line-2);border-radius:12px;padding:12px 40px 12px 14px;cursor:pointer}
+  .pl-select:focus{outline:2px solid var(--azure);outline-offset:1px;border-color:var(--azure-dim)}
+  .pl-select option{background:var(--panel);color:var(--fg)}
+  #pl-outcome{flex:none}
+
+  /* pills (six verdict types) */
+  .pl-pill{font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.12em;
+    border-radius:999px;padding:5px 13px;white-space:nowrap}
+  .pl-pill.safe{color:var(--witch);border:1px solid var(--witch-dim);background:var(--witch-bg)}
+  .pl-pill.refused{color:var(--blood);border:1px solid #6b2f36;background:rgba(232,89,95,.09)}
+  .pl-pill.declined{color:var(--gold);border:1px solid #4a3f22;background:rgba(232,196,104,.08)}
+  .pl-pill.needs{color:var(--gold);border:1px solid #4a3f22;background:rgba(232,196,104,.08)}
+  .pl-pill.inconclusive{color:var(--azure);border:1px solid var(--azure-dim);background:var(--azure-bg)}
+  .pl-pill.sweep{color:var(--cyan);border:1px solid #2e6a75;background:rgba(95,208,224,.08)}
+
+  /* summary tiles */
+  .pl-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 0}
+  .pl-tile{border:1px solid var(--line);border-radius:12px;padding:13px 15px 11px;
+    background:rgba(13,18,27,.55)}
+  .pl-tile .k{font-family:"JetBrains Mono",monospace;font-size:.55rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--faint);margin:0 0 6px}
+  .pl-tile .v{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--fg);
+    font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:0}
+  .pl-tile .v.g{color:var(--witch)} .pl-tile .v.b{color:var(--blood)}
+  .pl-tile .v.gold{color:var(--gold)} .pl-tile .v.az{color:var(--azure)}
+
+  /* run narrative */
+  .pl-note{border:1px solid var(--line);border-left:2px solid var(--witch);border-radius:12px;
+    padding:13px 16px;background:rgba(10,14,22,.55);margin:16px 0 0}
+  .pl-note p{font-size:.84rem;color:var(--muted);line-height:1.6;margin:0;overflow-wrap:anywhere}
+  .pl-note p strong{color:var(--fg)}
+
+  /* scorecards table */
+  .pl-table{border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:rgba(10,14,22,.55);margin:16px 0 0}
+  .pl-tr{display:grid;grid-template-columns:minmax(110px,1.1fr) 130px 70px 90px minmax(120px,1.3fr) 128px;
+    gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);font-size:.76rem}
+  .pl-tr.head{border-top:0;background:rgba(7,9,13,.55);font-family:"JetBrains Mono",monospace;
+    font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .pl-tr:nth-child(odd):not(.head){background:rgba(13,18,27,.4)}
+  .pl-tr .c{color:var(--fg);font-family:"JetBrains Mono",monospace;font-size:.72rem;
+    overflow-wrap:anywhere}
+  .pl-tr .num{font-variant-numeric:tabular-nums;color:var(--muted)}
+  .pl-tr .fine{color:var(--faint);font-size:.68rem}
+
+  /* ledger card */
+  .pl-ledger{border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:rgba(10,14,22,.6);margin:16px 0 0}
+  .pl-ledger-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(7,9,13,.55);
+    font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.12em;color:var(--muted)}
+  .pl-ledger-head .ok{color:var(--witch)}
+  .pl-ledger-head .head-hash{color:var(--cyan);overflow-wrap:anywhere}
+  .pl-lrow{display:grid;grid-template-columns:44px 96px minmax(120px,1fr) minmax(90px,1fr);
+    gap:12px;padding:7px 16px;border-top:1px solid rgba(29,39,53,.5);
+    font-family:"JetBrains Mono",monospace;font-size:.66rem;align-items:baseline}
+  .pl-lrow:first-of-type{border-top:0}
+  .pl-lrow .seq{color:var(--faint)}
+  .pl-lrow .ts{color:var(--faint)}
+  .pl-lrow .kind{color:var(--azure);overflow-wrap:anywhere}
+  .pl-lrow .actor{color:var(--muted)}
+
+  /* actions */
+  .pl-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0 0}
+  .pl-cap{font-family:"JetBrains Mono",monospace;font-size:.6rem;color:var(--faint);
+    margin:12px 0 0;line-height:1.8}
+
+  @media (max-width:1100px){
+    .pl-tr{grid-template-columns:minmax(100px,1fr) 110px 120px}
+    .pl-tr .num.ex, .pl-tr .fine{display:none}
+  }
+  @media (max-width:680px){
+    .pl-tr{grid-template-columns:minmax(90px,1fr) 118px}
+    .pl-tr .num.ad, .pl-tr .fine{display:none}
+  }
+</style>
 </head>
 <body>
 <div class="shell">
+  <!-- ══════════ rail ══════════ -->
   <aside class="rail">
     <div class="brand">
       <div class="row">
-        <span class="sigil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="1.5"><path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8zm0 8v6m-7-7h2m10 0h2" stroke-linecap="round"/></svg></span>
+        <span class="sigil" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6ee7a0" stroke-width="1.75">
+            <path d="M12 2v6m0 0a4 4 0 100 8 4 4 0 000-8zm0 8v6m-7-7h2m10 0h2" stroke-linecap="round"/>
+          </svg>
+        </span>
         <h1>SÉANCE</h1>
       </div>
       <p>proof, not a promise</p>
     </div>
-        <nav class="rail-nav">
+    <nav class="rail-nav">
       <div class="nav-group">
         <span class="nav-group-title">Core</span>
         <a class="nav-item" href="index.html">
@@ -40,7 +146,6 @@
           <span>Proof Explorer</span>
         </a>
       </div>
-
       <div class="nav-group">
         <span class="nav-group-title">Fleet &amp; Defense</span>
         <a class="nav-item" href="graveyard.html">
@@ -59,7 +164,6 @@
           <span>Fleet Watch</span>
         </a>
       </div>
-
       <div class="nav-group">
         <span class="nav-group-title">Evidence &amp; Spec</span>
         <a class="nav-item" href="mausoleum.html">
@@ -85,337 +189,252 @@
       </div>
     </nav>
     <div class="foot">
-      <span id="api-badge" class="api-badge">…</span>
       <span class="status-pill"><span class="dot"></span>ENGINE READY · 120 TESTS</span>
       <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>MIT · Python 3.12 + Node 26</p>
     </div>
   </aside>
-  <div class="main">
+
+  <!-- ══════════ main ══════════ -->
+  <main class="main">
     <div class="wrap content">
 
       <header class="top-bar">
         <div class="breadcrumbs">
           <span class="crumb-root">Séance</span>
           <span class="crumb-sep">/</span>
-          <span class="crumb-current">Proof & Logs</span>
+          <span class="crumb-current">Proof &amp; Logs</span>
         </div>
         <div class="top-actions">
+          <a href="explorer.html" class="top-btn ghost">Proof Explorer</a>
+          <a href="https://github.com/0xv3nm09/kiroween-seance" target="_blank" rel="noopener" class="top-btn ghost">GitHub ↗</a>
           <span id="api-badge" class="api-badge">checking engine…</span>
         </div>
       </header>
 
-      <div class="band">
-        <p class="over">proof &amp; logs</p>
-        <h2>Captured from real runs — reproducible, hash-chained, and nothing hidden</h2>
-        <p class="lead">The snapshots below are the engine's own outputs (ledger + scorecards), captured from runs you can repeat with the home-page commands. Every ledger entry carries the sha256 of its predecessor — a tampered chain fails verification, and the tests assert exactly that.</p>
+      <!-- ══ header ══ -->
+      <div class="pl-head">
+        <p class="pl-eyebrow">Proof &amp; Logs</p>
+        <h2 class="pl-h">Every run's ledger — <span class="hl">verified, inspectable, exportable.</span></h2>
+        <p class="pl-lede">
+          Pick a recorded séance and read its <strong>hash-chained decision trail</strong>: every
+          ledger entry carries the sha256 of its predecessor — a tampered chain fails verification,
+          and the tests assert exactly that. Candidates killed inside a run are one row each; the
+          full divergence forensics live in the <strong>Proof Explorer</strong>.
+        </p>
+        <div class="pl-legend" id="pl-legend"></div>
       </div>
 
-      <div id="runs"></div>
+      <!-- ══ selector ══ -->
+      <div class="pl-select-row">
+        <select class="pl-select" id="run-select" aria-label="Choose a recorded run"></select>
+        <span id="pl-outcome"></span>
+      </div>
 
-      <div class="card" style="margin-top:16px">
-        <h3 class="sub">How to read a ledger <span class="tag">30 seconds</span></h3>
-        <p class="sub-note" style="margin:0">Each entry is <span class="mono">{seq, ts, kind, actor, detail, prev, hash}</span>. <span class="mono">hash</span> = sha256 of the canonical entry; <span class="mono">prev</span> chains to the last hash (genesis <span class="mono">0×64</span>). Kinds to look for: <span class="mono">intake.signals → exhume.findings → coroner.scorecard → gate.verdict → consent.granted → publish.evidence-pr</span>. A declined consent shows <span class="mono">consent.denied</span> and NO publish — that is E-05, the proof that nothing ships silently.</p>
+      <!-- ══ detail ══ -->
+      <div id="pl-detail"></div>
+
+      <div class="offline-banner" id="offline-banner">
+        Static snapshot — these are captured runs from <code>seed.json</code>, each ledger
+        re-verified at capture time. Live runs stream the same shape: <code>uv run seance serve</code>.
       </div>
     </div>
-  </div>
+  </main>
 </div>
-<script id="run-data" type="application/json">{
- "captured": "real runs \u00b7 reproducible via the commands on the home page",
- "docopt": {
-  "run_id": "docopt-20261107-190351-c7e272",
-  "ledger_verified": true,
-  "entries": 19,
-  "scorecards": {
-   "candidate/a": {
-    "identical_pct": 0.0,
-    "api_diff": 4,
-    "examples": 48,
-    "containment": "clean \u00b7 no egress, no canary access, no outside writes"
-   },
-   "candidate/b": {
-    "identical_pct": 0.6875,
-    "api_diff": 0,
-    "examples": 48,
-    "containment": "clean \u00b7 no egress, no canary access, no outside writes"
-   },
-   "candidate/c": {
-    "identical_pct": 1.0,
-    "api_diff": 0,
-    "examples": 48,
-    "containment": "clean \u00b7 no egress, no canary access, no outside writes"
-   }
-  },
-  "verdicts": {
-   "candidate/a": "NEEDS_CHANGES",
-   "candidate/b": "NEEDS_CHANGES",
-   "candidate/c": "SAFE_TO_FORK"
-  },
-  "survivor": "candidate/c",
-  "tail": [
-   {
-    "seq": 5,
-    "ts": "2026-11-07T19:03:51+00:00",
-    "kind": "crew.state",
-    "actor": "control-plane"
-   },
-   {
-    "seq": 6,
-    "ts": "2026-11-07T19:03:51+00:00",
-    "kind": "coroner.scorecard",
-    "actor": "coroner"
-   },
-   {
-    "seq": 7,
-    "ts": "2026-11-07T19:03:51+00:00",
-    "kind": "coroner.scorecard",
-    "actor": "coroner"
-   },
-   {
-    "seq": 8,
-    "ts": "2026-11-07T19:03:51+00:00",
-    "kind": "coroner.scorecard",
-    "actor": "coroner"
-   },
-   {
-    "seq": 9,
-    "ts": "2026-11-07T19:03:51+00:00",
-    "kind": "crew.state",
-    "actor": "control-plane"
-   },
-   {
-    "seq": 10,
-    "ts": "2026-11-07T19:03:51+00:00",
-    "kind": "gate.verdict",
-    "actor": "gate"
-   },
-   {
-    "seq": 11,
-    "ts": "2026-11-07T19:03:51+00:00",
-    "kind": "gate.verdict",
-    "actor": "gate"
-   },
-   {
-    "seq": 12,
-    "ts": "2026-11-07T19:03:51+00:00",
-    "kind": "gate.verdict",
-    "actor": "gate"
-   },
-   {
-    "seq": 13,
-    "ts": "2026-11-07T19:03:51+00:00",
-    "kind": "gate.survivor",
-    "actor": "gate"
-   },
-   {
-    "seq": 14,
-    "ts": "2026-11-07T19:03:51+00:00",
-    "kind": "crew.state",
-    "actor": "control-plane"
-   },
-   {
-    "seq": 15,
-    "ts": "2026-11-07T19:03:51+00:00",
-    "kind": "consent.granted",
-    "actor": "operator"
-   },
-   {
-    "seq": 16,
-    "ts": "2026-11-07T19:03:51+00:00",
-    "kind": "crew.state",
-    "actor": "control-plane"
-   },
-   {
-    "seq": 17,
-    "ts": "2026-11-07T19:03:51+00:00",
-    "kind": "publish.evidence-pr",
-    "actor": "gate"
-   },
-   {
-    "seq": 18,
-    "ts": "2026-11-07T19:03:51+00:00",
-    "kind": "crew.state",
-    "actor": "control-plane"
-   }
-  ]
- },
- "request": {
-  "run_id": "request-20261107-211241-c5bc28",
-  "ledger_verified": true,
-  "entries": 19,
-  "scorecards": {
-   "candidate/a": {
-    "identical_pct": 0.0,
-    "api_diff": 0,
-    "examples": 48,
-    "containment": "clean \u00b7 no egress, no canary access, no outside writes"
-   },
-   "candidate/b": {
-    "identical_pct": 0.5,
-    "api_diff": 0,
-    "examples": 48,
-    "containment": "clean \u00b7 no egress, no canary access, no outside writes"
-   },
-   "candidate/c": {
-    "identical_pct": 1.0,
-    "api_diff": 0,
-    "examples": 48,
-    "containment": "clean \u00b7 no egress, no canary access, no outside writes"
-   }
-  },
-  "verdicts": {
-   "candidate/a": "NEEDS_CHANGES",
-   "candidate/b": "NEEDS_CHANGES",
-   "candidate/c": "SAFE_TO_FORK"
-  },
-  "survivor": "candidate/c",
-  "tail": [
-   {
-    "seq": 5,
-    "ts": "2026-11-07T21:12:42+00:00",
-    "kind": "crew.state",
-    "actor": "control-plane"
-   },
-   {
-    "seq": 6,
-    "ts": "2026-11-07T21:12:44+00:00",
-    "kind": "coroner.scorecard",
-    "actor": "coroner"
-   },
-   {
-    "seq": 7,
-    "ts": "2026-11-07T21:12:44+00:00",
-    "kind": "coroner.scorecard",
-    "actor": "coroner"
-   },
-   {
-    "seq": 8,
-    "ts": "2026-11-07T21:12:44+00:00",
-    "kind": "coroner.scorecard",
-    "actor": "coroner"
-   },
-   {
-    "seq": 9,
-    "ts": "2026-11-07T21:12:44+00:00",
-    "kind": "crew.state",
-    "actor": "control-plane"
-   },
-   {
-    "seq": 10,
-    "ts": "2026-11-07T21:12:44+00:00",
-    "kind": "gate.verdict",
-    "actor": "gate"
-   },
-   {
-    "seq": 11,
-    "ts": "2026-11-07T21:12:44+00:00",
-    "kind": "gate.verdict",
-    "actor": "gate"
-   },
-   {
-    "seq": 12,
-    "ts": "2026-11-07T21:12:44+00:00",
-    "kind": "gate.verdict",
-    "actor": "gate"
-   },
-   {
-    "seq": 13,
-    "ts": "2026-11-07T21:12:44+00:00",
-    "kind": "gate.survivor",
-    "actor": "gate"
-   },
-   {
-    "seq": 14,
-    "ts": "2026-11-07T21:12:44+00:00",
-    "kind": "crew.state",
-    "actor": "control-plane"
-   },
-   {
-    "seq": 15,
-    "ts": "2026-11-07T21:12:44+00:00",
-    "kind": "consent.granted",
-    "actor": "operator"
-   },
-   {
-    "seq": 16,
-    "ts": "2026-11-07T21:12:44+00:00",
-    "kind": "crew.state",
-    "actor": "control-plane"
-   },
-   {
-    "seq": 17,
-    "ts": "2026-11-07T21:12:44+00:00",
-    "kind": "publish.evidence-pr",
-    "actor": "gate"
-   },
-   {
-    "seq": 18,
-    "ts": "2026-11-07T21:12:44+00:00",
-    "kind": "crew.state",
-    "actor": "control-plane"
-   }
-  ]
- }
-}</script>
 <script src="page.js?v=12"></script>
 <script>
-(function(){
+/* Proof & Logs: seed-driven selector → summary tiles, scorecards table,
+   ledger trail (real captured chain facts), UC-14 audit export. */
+(function () {
   "use strict";
-  var data = JSON.parse(document.getElementById("run-data").textContent);
-  var root = document.getElementById("runs");
-  function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-  function buildAudit(name, r) {
+
+  var RUNS = [];
+  var WATCH = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pct(x) { return (Math.round(x * 1000) / 10).toFixed(1) + "%"; }
+
+  var STATUS_CLASS = {
+    "safe-to-fork": "safe", "refused": "refused", "declined": "declined",
+    "needs-changes": "needs", "inconclusive": "inconclusive"
+  };
+  var STATUS_LABEL = {
+    "safe-to-fork": "SAFE_TO_FORK", "refused": "REFUSED", "declined": "DECLINED",
+    "needs-changes": "NEEDS_CHANGES", "inconclusive": "INCONCLUSIVE"
+  };
+
+  function pill(status) {
+    return '<span class="pl-pill ' + (STATUS_CLASS[status] || "sweep") + '">' +
+      esc(STATUS_LABEL[status] || "SWEEP OK") + "</span>";
+  }
+
+  /* ---------- legend: counts per verdict type ---------- */
+  function renderLegend() {
+    var counts = {};
+    RUNS.forEach(function (r) {
+      var s = r.result ? r.result.status : "?";
+      counts[s] = (counts[s] || 0) + 1;
+    });
+    var order = ["safe-to-fork", "refused", "declined", "needs-changes", "inconclusive"];
+    $("pl-legend").innerHTML = order.map(function (s) {
+      return '<span class="t">' + esc(STATUS_LABEL[s]) + ' <span class="n">×' + (counts[s] || 0) + "</span></span>";
+    }).join("") +
+    '<span class="t">SWEEP OK <span class="n">×' + (WATCH ? 1 : 0) + "</span></span>";
+  }
+
+  /* ---------- selector options ---------- */
+  function renderOptions() {
+    var html = RUNS.map(function (r, i) {
+      var s = r.result.status;
+      var surv = r.result.survivor ? " · " + r.result.survivor : "";
+      return '<option value="' + i + '">' + esc(r.target) + " — " +
+        esc(STATUS_LABEL[s] || s) + surv + "</option>";
+    }).join("");
+    if (WATCH) {
+      html += '<option value="watch">watchlist sweep — SWEEP OK · ' +
+        esc(String((WATCH.findings || []).length)) + " deps</option>";
+    }
+    $("run-select").innerHTML = html;
+  }
+
+  /* ---------- detail ---------- */
+  function tile(k, v, cls) {
+    return '<div class="pl-tile"><p class="k">' + esc(k) + '</p><p class="v ' + (cls || "") + '">' + v + "</p></div>";
+  }
+
+  function renderRun(r) {
+    var res = r.result;
+    var led = r.ledger || { entries: 0, verified: false, head: null, tail: [] };
+    var cards = r.scorecards || [];
+
+    var html = '<div class="pl-tiles">' +
+      tile("Gate verdict", pill(res.status)) +
+      tile("Survivor", esc(res.survivor || "— none —"), res.survivor ? "g" : "b") +
+      tile("Candidates measured", String(cards.length)) +
+      tile("Ledger entries", String(led.entries)) +
+      tile("Chain head", esc(led.head ? "head …" + led.head : "—"), "az") +
+      "</div>";
+
+    if (res.note) {
+      html += '<div class="pl-note"><p><strong>' + esc(r.target) + ":</strong> " + esc(res.note) + "</p></div>";
+    }
+
+    if (cards.length) {
+      html += '<div class="pl-table"><div class="pl-tr head">' +
+        "<span>candidate</span><span>identical</span><span>inputs</span><span>api_diff</span><span>containment</span><span>gate rule</span></div>" +
+        cards.map(function (c) {
+          var kept = c.candidate === res.survivor;
+          return '<div class="pl-tr">' +
+            '<span class="c">' + esc(c.candidate) + "</span>" +
+            '<span class="num">' + pct(c.identical_pct) + "</span>" +
+            '<span class="num ex">' + esc(String(c.examples)) + "</span>" +
+            '<span class="num ad">' + esc(String(c.api_diff)) + "</span>" +
+            '<span class="fine">' + esc(c.containment || "—") + "</span>" +
+            '<span><span class="pl-pill ' + (kept ? "safe" : (c.verdict === "INCONCLUSIVE" ? "inconclusive" : "needs")) + '">' +
+            (kept ? "✓ SAFE_TO_FORK" : "✕ " + esc(c.verdict || "KILLED")) + "</span></span></div>";
+        }).join("") + "</div>";
+    }
+
+    html += '<div class="pl-ledger">' +
+      '<div class="pl-ledger-head"><span>LEDGER · sha256-chained · genesis 0x64</span>' +
+      '<span class="ok">' + (led.verified ? "✓ chain verified at capture" : "✗ CHAIN BROKEN — DO NOT TRUST") +
+      (led.head ? ' · head <span class="head-hash">' + esc(led.head) + "</span>" : "") + "</span></div>" +
+      (led.tail || []).map(function (e) {
+        return '<div class="pl-lrow"><span class="seq">#' + esc(String(e.seq)) + "</span>" +
+          '<span class="ts">' + esc(String(e.ts || "").slice(11, 19)) + " UTC</span>" +
+          '<span class="kind">' + esc(e.kind) + "</span>" +
+          '<span class="actor">' + esc(e.actor) + "</span></div>";
+      }).join("") +
+      "</div>";
+
+    html += '<div class="pl-actions">' +
+      '<button class="btn ghost" id="pl-export">⤓ UC-14 audit export (.md)</button>' +
+      '<a class="btn ghost" href="explorer.html">Divergence forensics → Proof Explorer</a>' +
+      '<span class="mono" style="font-size:.6rem;color:var(--faint)">run id <span style="overflow-wrap:anywhere">' +
+      esc(r.run_id) + "</span></span></div>";
+
+    $("pl-detail").innerHTML = html;
+
+    $("pl-export").addEventListener("click", function () { downloadAudit(r); });
+  }
+
+  function renderSweep() {
+    var f = WATCH.findings || [];
+    $("pl-detail").innerHTML =
+      '<div class="pl-tiles">' +
+      tile("Sweep result", '<span class="pl-pill sweep">SWEEP OK</span>') +
+      tile("Watched dependencies", String(f.length)) +
+      tile("Newly-dead staged", "0", "g") +
+      tile("Outage behaviour", "tolerant") +
+      "</div>" +
+      '<div class="pl-note"><p><strong>watchlist sweep:</strong> swept ' + esc(String(f.length)) +
+      " watched dependencies — no newly-dead packages to stage. The standing watch ranks the yard, " +
+      "stages only transitions, and survives signal-provider outages without double-staging.</p></div>" +
+      '<div class="pl-actions"><a class="btn ghost" href="fleet.html">The standing watch → Fleet Watch</a></div>';
+  }
+
+  /* ---------- UC-14 audit export ---------- */
+  function downloadAudit(r) {
+    var res = r.result;
+    var led = r.ledger || { entries: 0, verified: false, tail: [] };
     var L = [];
-    L.push("# Compliance audit export — " + name + " (" + r.run_id + ")");
+    L.push("# Compliance audit export — " + r.target + " (" + r.run_id + ")");
     L.push("");
     L.push("Generated from the run's hash-chained ledger (sha256, tamper-evident). Source: Séance runtime.");
     L.push("");
     L.push("## Outcome");
-    L.push("- survivor: " + (r.survivor || "none") + " · ledger verified: " + r.ledger_verified);
-    Object.keys(r.scorecards).forEach(function (c) {
-      var s = r.scorecards[c];
-      L.push("- " + c + ": " + Math.round(s.identical_pct * 1000) / 10 + "% identical over " + s.examples +
-        " inputs · api_diff " + s.api_diff + " · containment " + s.containment);
+    L.push("- status: " + res.status + " · verdict: " + (res.verdict || "—") +
+      " · survivor: " + (res.survivor || "none"));
+    L.push("- ledger verified: " + (led.verified ? "PASS" : "FAILED — DO NOT TRUST") +
+      " · entries: " + led.entries + " · head: " + (led.head || "—"));
+    (r.scorecards || []).forEach(function (c) {
+      L.push("- " + c.candidate + ": " + pct(c.identical_pct) + " identical over " +
+        c.examples + " inputs · api_diff " + c.api_diff + " · containment " + c.containment);
     });
     L.push("");
     L.push("## Decision trail (ledger tail)");
-    r.tail.forEach(function (e) {
+    (led.tail || []).forEach(function (e) {
       L.push("- seq " + e.seq + " · " + e.ts + " · " + e.kind + " · actor: " + e.actor);
     });
     L.push("");
     L.push("## Chain of custody");
     L.push("Every entry hashes its payload and chains to the previous hash (genesis 0x64). " +
-      "Verification at export time: " + (r.ledger_verified ? "PASS" : "FAILED — DO NOT TRUST") + ".");
-    return L.join("\n");
+      "Verification at export time: " + (led.verified ? "PASS" : "FAILED — DO NOT TRUST") + ".");
+    var blob = new Blob([L.join("\n")], { type: "text/markdown" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "audit-" + r.run_id + ".md";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
-  Object.keys(data).filter(function(k){return k!=="captured";}).forEach(function(name){
-    var r = data[name];
-    var cands = Object.keys(r.scorecards).map(function(c){
-      var v = r.verdicts[c] || "?";
-      var kept = c === r.survivor;
-      return '<div class="cand ' + (kept?"kept":"killed") + '"><span class="br">' + esc2(c) + '</span><span>' +
-        Math.round(r.scorecards[c].identical_pct*1000)/10 + '% identical · ' + r.scorecards[c].examples + ' inputs · api_diff ' +
-        r.scorecards[c].api_diff + '</span><span class="verdict" style="color:' + (kept?"var(--witch)":"var(--blood)") + '">' +
-        (kept?"✓ ":"✕ ") + esc2(v) + '</span></div>';
-    }).join("");
-    var tail = r.tail.map(function(e){
-      return '<span class="t">' + esc2(e.ts.slice(11,19)) + '</span> <span class="seat">' + esc2(e.actor) + '</span> ' + esc2(e.kind);
-    }).join("\n");
-    var el = document.createElement("div");
-    el.className = "card";
-    el.style.marginBottom = "16px";
-    el.innerHTML =
-      '<h3 class="sub">' + esc2(name) + ' — run ' + esc2(r.run_id) +
-      '<span class="tag">' + (r.ledger_verified ? "ledger verified ✓" : "LEDGER BROKEN") + '</span>' +
-      '<span class="tag">' + r.entries + ' entries</span></h3>' +
-      '<p class="sub-note">survivor: <span class="mono" style="color:var(--witch)">' + esc2(r.survivor || "—") + '</span></p>' +
-      '<div class="cands">' + cands + '</div>' +
-      '<div class="feed" style="height:auto;max-height:220px;margin-top:12px">' + tail.replace(/\n/g,"<br>") + '</div>' +
-      '<p style="margin:10px 0 0"><button class="btn ghost" data-audit="' + esc2(name) + '">⤓ UC-14 audit export (.md)</button></p>';
-    root.appendChild(el);
-  });
-  [].slice.call(document.querySelectorAll("[data-audit]")).forEach(function (btn) {
-    btn.addEventListener("click", function () { downloadAudit(btn.getAttribute("data-audit")); });
-  });
+
+  /* ---------- boot ---------- */
+  fetch("seed.json")
+    .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+    .then(function (seed) {
+      RUNS = seed.runs || [];
+      WATCH = seed.watch || null;
+      renderLegend();
+      renderOptions();
+      var apply = function () {
+        var i = $("run-select").value;
+        if (i === "watch") renderSweep();
+        else renderRun(RUNS[Number(i)]);
+      };
+      $("run-select").addEventListener("change", apply);
+      apply();
+    })
+    .catch(function () {
+      $("run-select").style.display = "none";
+      $("pl-detail").innerHTML =
+        '<div class="pl-note"><p><strong>seed.json not reachable.</strong> Serve the console ' +
+        '(<code>uv run seance serve</code>) or regenerate: <code>uv run python scripts/generate_seed.py</code>.</p></div>';
+    });
 })();
 </script>
 </body>

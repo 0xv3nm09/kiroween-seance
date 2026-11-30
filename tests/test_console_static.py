@@ -58,18 +58,21 @@ def test_live_console_page_keeps_its_wiring():
     assert 'src="app.js?v=12"' in text
 
 
-def test_logs_embedded_snapshots_are_real_and_verified():
+def test_logs_page_is_selector_driven_and_seed_ledgers_verify():
+    """Proof & Logs is a selector over seed.json's captured runs; the ledger
+    facts live in the seed, so the page stays honest on Pages AND live."""
     text = (CONSOLE / "logs.html").read_text()
-    match = re.search(
-        r'<script id="run-data" type="application/json">(.*?)</script>', text, re.S
-    )
-    assert match, "the embedded run-data blob must exist"
-    data = json.loads(match.group(1))
-    for target in ("docopt", "request"):
-        run = data[target]
-        assert run["ledger_verified"] is True, f"{target}'s snapshot ledger must verify"
-        assert run["survivor"] == "candidate/c"
-        assert run["scorecards"], "scorecards must be embedded"
+    assert 'id="run-select"' in text, "the dropdown selector must exist"
+    assert "seed.json" in text and "downloadAudit" in text
+    seed = json.loads((CONSOLE / "seed.json").read_text())
+    assert len(seed["runs"]) == 8
+    for run in seed["runs"]:
+        led = run.get("ledger")
+        assert led and led["verified"] is True, f"{run['target']}: ledger must verify"
+        assert led["entries"] > 0 and led["head"]
+        assert run["result"]["status"] in (
+            "safe-to-fork", "declined", "needs-changes", "inconclusive", "refused")
+    assert seed["runs"][0]["result"]["status"] == "refused"
 
 
 def test_stack_page_maps_every_requirement():
@@ -171,7 +174,7 @@ def test_window_two_pages_and_seed_depth():
 
 def test_uc14_audit_export_wired():
     text = (CONSOLE / "logs.html").read_text()
-    assert "buildAudit" in text and "data-audit" in text
+    assert "downloadAudit" in text and "UC-14 audit export" in text
 
 
 def test_navigation_unified():

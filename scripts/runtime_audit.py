@@ -85,7 +85,7 @@ def main() -> int:
             "index.html": "The proof decides",
             "console.html": 'id="b-revive"',
             "use-cases.html": "UC-8",
-            "logs.html": 'id="run-data"',
+            "logs.html": 'id="run-select"',
             "stack.html": 'class="frmap"',
             "graveyard.html": 'id="grid"',
             "explorer.html": 'id="explorer"',
@@ -206,12 +206,14 @@ def main() -> int:
 
     # --------------------------------------------------- statics & JS sanity
     section("9 · Statics — embedded proof snapshots + JS syntax")
-    logs_html = (CONSOLE / "logs.html").read_text()
-    blob = json.loads(re.search(r'<script id="run-data" type="application/json">(.*?)</script>',
-                                logs_html, re.S).group(1))
-    call("logs.html embedded JSON parses", True, f"targets: {[k for k in blob if k != 'captured']}")
-    call("  both snapshot ledgers verify",
-         blob["docopt"]["ledger_verified"] is True and blob["request"]["ledger_verified"] is True, "")
+    r = client.get("/seed.json")
+    seed = r.json() if r.status_code == 200 else {}
+    runs = seed.get("runs", [])
+    call("seed.json serves and parses", r.status_code == 200 and len(runs) == 8,
+         f"{len(runs)} captured runs")
+    call("  every captured ledger verifies",
+         bool(runs) and all(run.get("ledger", {}).get("verified") is True for run in runs),
+         f"{sum(1 for run in runs if run.get('ledger', {}).get('verified'))}/{len(runs)} chains verified")
     for js in ("app.js", "page.js"):
         proc_rc = _node_check(CONSOLE / js)
         call(f"node --check {js}", proc_rc == 0, f"exit {proc_rc}")

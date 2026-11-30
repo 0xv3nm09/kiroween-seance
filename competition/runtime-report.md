@@ -1,6 +1,6 @@
 # Séance — runtime verification report
 
-Generated **2026-11-30T10:47:39+00:00** by `scripts/runtime_audit.py` — real ASGI transport, live engine worker, no mocks. Every page, endpoint, asset, and runtime flow called against the running app; JSON responses logged; errors scanned. Re-run to regenerate.
+Generated **2026-11-30T10:57:44+00:00** by `scripts/runtime_audit.py` — real ASGI transport, live engine worker, no mocks. Every page, endpoint, asset, and runtime flow called against the running app; JSON responses logged; errors scanned. Re-run to regenerate.
 
 | call | verdict | detail |
 |---|---|---|
@@ -13,7 +13,7 @@ Generated **2026-11-30T10:47:39+00:00** by `scripts/runtime_audit.py` — real A
 | `  console.html: relative links only` | PASS | offenders: none |
 | `GET /use-cases.html` | PASS | 200, anchor `UC-8` present |
 | `  use-cases.html: relative links only` | PASS | offenders: none |
-| `GET /logs.html` | PASS | 200, anchor `id="run-data"` present |
+| `GET /logs.html` | PASS | 200, anchor `id="run-select"` present |
 | `  logs.html: relative links only` | PASS | offenders: none |
 | `GET /stack.html` | PASS | 200, anchor `class="frmap"` present |
 | `  stack.html: relative links only` | PASS | offenders: none |
@@ -40,7 +40,7 @@ Generated **2026-11-30T10:47:39+00:00** by `scripts/runtime_audit.py` — real A
 ## 3 · Runtime flow — cold open (eco-less): refused before any execution
 
 | `POST /api/revive evil-leftpad (no ecosystem)` | PASS | status=refused |
-  *json log:* `{"run_id": "evil-leftpad-20261130-104739-7966ce", "target": "npm:evil-leftpad", "status": "refused", "verdict": "SUSPICIOUS", "survivor": null, "scorecards": {}, "pr": null, "note": "5 exhume findings: canary-read, egress-raw, osv-mal, outside-write-js \u2014 the corpse was never executed (empty san …`
+  *json log:* `{"run_id": "evil-leftpad-20261130-105744-145d93", "target": "npm:evil-leftpad", "status": "refused", "verdict": "SUSPICIOUS", "survivor": null, "scorecards": {}, "pr": null, "note": "5 exhume findings: canary-read, egress-raw, osv-mal, outside-write-js \u2014 the corpse was never executed (empty san …`
 | `  verdict SUSPICIOUS` | PASS | SUSPICIOUS |
 | `  note carries findings` | PASS | 5 exhume findings: canary-read, egress-raw, osv-mal, outside-write-js — the corpse was never executed (empty sandbox log |
 | `  corpse never executed (empty log)` | PASS | 0 executions |
@@ -50,19 +50,19 @@ Generated **2026-11-30T10:47:39+00:00** by `scripts/runtime_audit.py` — real A
 | `  consent gate reached (engine paused)` | PASS | FR-10 pause observed |
 | `  POST consent approve` | PASS | 200 |
 | `  safe-to-fork + survivor candidate/c` | PASS | safe-to-fork / candidate/c |
-  *json log:* `{"run_id": "docopt-20261130-104739-63b422", "target": "pypi:docopt", "status": "safe-to-fork", "verdict": "SAFE_TO_FORK", "survivor": "candidate/c", "scorecards": {"candidate/a": 0.0, "candidate/b": 0.5, "candidate/c": 1.0}, "pr": "/Users/v3nm/Desktop/kiroween/scripts/.runtime-audit-runs/docopt-2026 …`
+  *json log:* `{"run_id": "docopt-20261130-105744-b6af37", "target": "pypi:docopt", "status": "safe-to-fork", "verdict": "SAFE_TO_FORK", "survivor": "candidate/c", "scorecards": {"candidate/a": 0.0, "candidate/b": 0.5, "candidate/c": 1.0}, "pr": "/Users/v3nm/Desktop/kiroween/scripts/.runtime-audit-runs/docopt-2026 …`
 | `  evidence PR serves with all four artifacts` | PASS | 200; missing: none |
-| `  hash-chained ledger verifies` | PASS | runs/docopt-20261130-104739-63b422 |
+| `  hash-chained ledger verifies` | PASS | runs/docopt-20261130-105744-b6af37 |
 
 ## 5 · Runtime flow — consent DECLINED ships nothing
 
 | `  declined, no PR, note explains` | PASS | declined |
-  *json log:* `{"run_id": "docopt-20261130-104740-f05723", "target": "pypi:docopt", "status": "declined", "verdict": "SAFE_TO_FORK", "survivor": "candidate/c", "scorecards": {"candidate/a": 0.0, "candidate/b": 0.5, "candidate/c": 1.0}, "pr": null, "note": "the proof passed, but consent was declined \u2014 no exter …`
+  *json log:* `{"run_id": "docopt-20261130-105745-6b8a21", "target": "pypi:docopt", "status": "declined", "verdict": "SAFE_TO_FORK", "survivor": "candidate/c", "scorecards": {"candidate/a": 0.0, "candidate/b": 0.5, "candidate/c": 1.0}, "pr": null, "note": "the proof passed, but consent was declined \u2014 no exter …`
 
 ## 6 · Runtime flow — unlisted package → dependency-down (pause, no fake)
 
 | `  unavailable + reason on the record` | PASS | unavailable |
-  *json log:* `{"run_id": "definitely-not-vendored-20261130-104740-6ea9d2", "target": "pypi:definitely-not-vendored", "status": "unavailable", "verdict": null, "survivor": null, "scorecards": {}, "pr": null, "note": "registry/OSV unavailable after the retry budget: no fixture for pypi:definitely-not-vendored \u201 …`
+  *json log:* `{"run_id": "definitely-not-vendored-20261130-105746-5937b7", "target": "pypi:definitely-not-vendored", "status": "unavailable", "verdict": null, "survivor": null, "scorecards": {}, "pr": null, "note": "registry/OSV unavailable after the retry budget: no fixture for pypi:definitely-not-vendored \u201 …`
 
 ## 7 · Error paths — every failure mode answers, none silent
 
@@ -81,8 +81,8 @@ Generated **2026-11-30T10:47:39+00:00** by `scripts/runtime_audit.py` — real A
 
 ## 9 · Statics — embedded proof snapshots + JS syntax
 
-| `logs.html embedded JSON parses` | PASS | targets: ['docopt', 'request'] |
-| `  both snapshot ledgers verify` | PASS |  |
+| `seed.json serves and parses` | PASS | 8 captured runs |
+| `  every captured ledger verifies` | PASS | 8/8 chains verified |
 | `node --check app.js` | PASS | exit 0 |
 | `node --check page.js` | PASS | exit 0 |
 
