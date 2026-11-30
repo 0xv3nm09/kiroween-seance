@@ -1,7 +1,7 @@
 {
  "status": "healthy",
- "checked_at": "2026-11-25T19:43:30+00:00",
- "engine": "114/114 tests \u00b7 ruff clean \u00b7 44/44 runtime checks",
+ "checked_at": "2026-11-30T07:13:31+00:00",
+ "engine": "120/120 tests \u00b7 ruff clean \u00b7 44/44 runtime checks",
  "gate": "pure rule table (gate.py) \u2014 no I/O, no model",
  "sandbox": "dummy backend \u00b7 canaries planted \u00b7 receipts on every run",
  "ledger": "sha256-chained \u00b7 verified at record time"

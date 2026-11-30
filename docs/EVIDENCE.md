@@ -86,7 +86,7 @@ Being precise about this is the point of the project.
 |---|---|---|
 | Séance results | every identical %, verdict, divergence, ledger | — |
 | Graveyard ranking | the formula, the ordering | dependents / CVE counts / months-dead per package |
-| Corpses | `docopt` (real sdist), `request` (real npm tree) | `mathbox`, `mathbox-cli`, `evil-leftpad` (authored fixtures) |
+| Corpses | `docopt` (real sdist), `request` (real npm tree) | `mathbox`, `mathbox-cli`, `evil-leftpad` (authored fixtures) · `mathbox-nonfix`, `chronos` (authored fixture harnesses for the NEEDS_CHANGES / INCONCLUSIVE records) |
 
 The graveyard's dependents and CVE counts are illustrative numbers that drive
 the ranking demo. The console says so under the grid. The revivals themselves

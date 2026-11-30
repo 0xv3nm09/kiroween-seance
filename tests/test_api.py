@@ -34,11 +34,14 @@ def _wait_for(client: TestClient, run_id: str, predicate, timeout_s: float = 90.
 
 def test_catalog_ranked_and_honest(client):
     rows = client.get("/api/catalog").json()
-    assert len(rows) == 11
+    assert len(rows) == 13
     assert rows[0]["name"] == "request" and rows[0]["blast_radius"] > 0
     by_name = {r["name"]: r for r in rows}
     assert by_name["docopt"]["vendored"] is True
     assert by_name["evil-leftpad"]["mal"] is True
+    # the two honest-failure fixture harnesses are tracked corpses too
+    assert by_name["mathbox-nonfix"]["vendored"] is True
+    assert by_name["chronos"]["months_dead"] > 0
 
 
 def test_page_routes_serve_and_404_cleanly(client):

@@ -10,7 +10,7 @@
    "status": "safe-to-fork",
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
-   "duration_s": 0.43,
+   "duration_s": 0.29,
    "ledger_verified": true
   },
   {
@@ -19,7 +19,7 @@
    "status": "safe-to-fork",
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
-   "duration_s": 3.18,
+   "duration_s": 1.94,
    "ledger_verified": true
   }
  ]

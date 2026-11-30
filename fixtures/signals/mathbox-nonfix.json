@@ -1,0 +1,15 @@
+{
+  "name": "mathbox-nonfix",
+  "ecosystem": "pypi",
+  "latest_version": "0.4.1-nf",
+  "license": "MIT",
+  "summary": "Fixture harness variant of the mathbox corpse (same code, same fixture CVE-2026-00042) whose candidate pool holds only the two failing drafts — the recorded NEEDS_CHANGES run. Authored fixture, labeled as such everywhere.",
+  "last_release": "2020-03-14",
+  "deprecation_notice": "Unmaintained since 2020; eval() sandbox escape open, and no drafted revival closes it.",
+  "dependents": 410,
+  "open_cves": 1,
+  "cve_ids": ["CVE-2026-00042"],
+  "months_dead": 80,
+  "mal_advisories": [],
+  "fixture_cve": true
+}

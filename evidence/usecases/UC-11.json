@@ -1,6 +1,6 @@
 {
  "id": "UC-11",
- "runId": "docopt-20261125-194329-e923c1",
+ "runId": "docopt-20261130-071330-2c134a",
  "title": "Security-triage revive",
  "outcome": "ok",
  "headline": "Blast-radius-ranked target revived \u2014 triage to proof in one command",
@@ -10,7 +10,7 @@
    "status": "safe-to-fork",
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
-   "duration_s": 0.43,
+   "duration_s": 0.37,
    "examples": 16,
    "ledger_verified": true,
    "sandbox_executions": 7

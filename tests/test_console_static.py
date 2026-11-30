@@ -96,18 +96,25 @@ def test_engine_live_badge_endpoint_backs_the_pages(tmp_path):
 def test_seed_snapshot_exists_and_is_real():
     """The static fallback (GitHub Pages / cold-start judges): the Console's
     seed.json must exist, parse, and carry REAL captured runs — the cold-open
-    refusal, a declined consent, and two revivals — so the interactive page
-    tells the whole story with the engine absent."""
+    refusal, a declined consent, two revivals, a NEEDS_CHANGES run and an
+    INCONCLUSIVE run — so the interactive page tells the whole story (every
+    verdict type) with the engine absent."""
     seed = json.loads((CONSOLE / "seed.json").read_text())
-    assert len(seed["catalog"]) == 11
+    assert len(seed["catalog"]) == 13
     statuses = [r["result"]["status"] for r in seed["runs"]]
     assert "refused" in statuses and "declined" in statuses
+    assert "needs-changes" in statuses and "inconclusive" in statuses
     assert statuses.count("safe-to-fork") == 4  # docopt + request + both graph nodes
     for run in seed["runs"]:
         assert set(run) >= {"run_id", "target", "result", "scorecards"}
         if run["result"]["status"] == "refused":
             assert "never executed" in run["result"]["note"]
             assert run["result"]["verdict"] == "SUSPICIOUS"
+        if run["result"]["status"] == "needs-changes":
+            assert run["result"]["verdict"] == "NEEDS_CHANGES"
+            assert run["result"]["survivor"] is None
+        if run["result"]["status"] == "inconclusive":
+            assert run["result"]["verdict"] == "INCONCLUSIVE"
         if run["result"]["survivor"]:
             assert run["result"]["survivor"] == "candidate/c"
 

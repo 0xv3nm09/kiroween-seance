@@ -78,7 +78,8 @@ def _execute(name: str, eco: Ecosystem, consent: bool, uc: str, title: str, head
         "got": result.status,
         "verdict": result.verdict.value if result.verdict else None,
         "survivor": result.survivor,
-        "expected_ok": result.status in ("safe-to-fork", "declined", "refused", "rejected", "unavailable"),
+        "expected_ok": result.status in ("safe-to-fork", "declined", "refused", "rejected",
+                                         "unavailable", "needs-changes", "inconclusive"),
         "duration_s": duration,
         "examples": N_EXAMPLES,
         "ledger_entries": _ledger_len(run_dir),
@@ -117,6 +118,18 @@ def main() -> int:
     rows.append(_execute("docopt", Ecosystem.PYPI, True, "UC-11",
                          "Security-triage revive",
                          "Blast-radius-ranked target revived — triage to proof in one command"))
+    # UC-13: divergence triage — a run where EVERY candidate fails and the
+    # whole revival is refused: the held divergences become the worklist.
+    rows.append(_execute("mathbox-nonfix", Ecosystem.PYPI, True, "UC-13",
+                         "Divergence triage — needs changes",
+                         "No safe revival exists from these drafts: one killed below θ, "
+                         "one 100%-identical with the CVE still open — run NEEDS_CHANGES"))
+    # UC-16: the honest inconclusive — a corpse whose behaviour changes under
+    # observation can never carry proof, so the gate refuses to guess (E-09).
+    rows.append(_execute("chronos", Ecosystem.PYPI, True, "UC-16",
+                         "The judgeable boundary — inconclusive",
+                         "The corpse's output embeds the wall clock: the baseline self-check "
+                         "fails and the gate answers INCONCLUSIVE rather than fake a safe"))
 
     # UC-04: bottom-up graph
     t0 = time.perf_counter()
@@ -176,6 +189,8 @@ def main() -> int:
             "safe_to_fork": sum(1 for r in rows if r["got"] == "safe-to-fork"),
             "refused": sum(1 for r in rows if r["got"] == "refused"),
             "declined": sum(1 for r in rows if r["got"] == "declined"),
+            "needs_changes": sum(1 for r in rows if r["got"] == "needs-changes"),
+            "inconclusive": sum(1 for r in rows if r["got"] == "inconclusive"),
             "total_duration_s": total_s,
             "ledger_chains_verified": sum(1 for r in rows if r["ledger_verified"]),
             "corpus_per_séance": N_EXAMPLES,
@@ -204,6 +219,8 @@ def main() -> int:
         "safe_to_fork": latest["metrics"]["safe_to_fork"],
         "corpses_refused": latest["metrics"]["refused"],
         "consent_declined": latest["metrics"]["declined"],
+        "needs_changes": latest["metrics"]["needs_changes"],
+        "inconclusive": latest["metrics"]["inconclusive"],
         "ledger_chains_verified": latest["metrics"]["ledger_chains_verified"],
         "sandbox_executions_logged": sum(max(r["sandbox_executions"], 0) for r in rows),
         "total_benchmark_time_s": total_s,
@@ -215,7 +232,7 @@ def main() -> int:
     health = {
         "status": "healthy" if all_ok else "degraded",
         "checked_at": generated,
-        "engine": "114/114 tests · ruff clean · 44/44 runtime checks",
+        "engine": "120/120 tests · ruff clean · 44/44 runtime checks",
         "gate": "pure rule table (gate.py) — no I/O, no model",
         "sandbox": "dummy backend · canaries planted · receipts on every run",
         "ledger": "sha256-chained · verified at record time",

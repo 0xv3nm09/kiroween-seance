@@ -2,33 +2,35 @@
 
 Every number on this page is read from [`benchmarks/latest.json`](../benchmarks/latest.json), which `scripts/record_benchmarks.py` writes by running the engine live. This document is rendered by `scripts/render_results_md.py` — it is not edited by hand.
 
-Recorded **2026-11-25** · mode `dummy/dummy (offline demo)` · all_ok = **true**
+Recorded **2026-11-30** · mode `dummy/dummy (offline demo)` · all_ok = **true**
 
 ## At a glance
 
 | Metric | Value |
 |---|---|
-| Recorded runs | 9 |
+| Recorded runs | 11 |
 | Safe to fork | 6 |
 | Corpses refused | 1 |
 | Consent declined | 1 |
-| Ledger chains verified | 9/9 |
+| Ledger chains verified | 11/11 |
 | Corpus size per séance | 16 inputs |
-| Total benchmark time | 5.4s |
+| Total benchmark time | 3.94s |
 
 ## Every recorded run
 
 | # | Target | Outcome | Verdict | Survivor | Time | Ledger | Sandbox runs |
 |---|---|---|---|---|---|---|---|
-| 1 | `npm:evil-leftpad` | REFUSED | SUSPICIOUS | — | 0.01s | verified ✓ | 0 |
-| 2 | `pypi:docopt` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.43s | verified ✓ | 7 |
-| 3 | `pypi:docopt` | declined (nothing shipped) | SAFE_TO_FORK | candidate/c | 0.41s | verified ✓ | 7 |
-| 4 | `pypi:mathbox` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.33s | verified ✓ | 7 |
-| 5 | `npm:request` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 3.18s | verified ✓ | 7 |
-| 6 | `pypi:docopt` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.43s | verified ✓ | 7 |
-| 7 | `pypi:mathbox` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.3s | verified ✓ | — |
-| 8 | `pypi:mathbox-cli` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.3s | verified ✓ | — |
-| 9 | `watchlist-sweep` | ok | — | — | 0.001s | verified ✓ | 0 |
+| 1 | `npm:evil-leftpad` | REFUSED | SUSPICIOUS | — | 0.0s | verified ✓ | 0 |
+| 2 | `pypi:docopt` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.29s | verified ✓ | 7 |
+| 3 | `pypi:docopt` | declined (nothing shipped) | SAFE_TO_FORK | candidate/c | 0.26s | verified ✓ | 7 |
+| 4 | `pypi:mathbox` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.21s | verified ✓ | 7 |
+| 5 | `npm:request` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 1.94s | verified ✓ | 7 |
+| 6 | `pypi:docopt` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.37s | verified ✓ | 7 |
+| 7 | `pypi:mathbox-nonfix` | needs-changes | NEEDS_CHANGES | — | 0.33s | verified ✓ | 13 |
+| 8 | `pypi:chronos` | inconclusive | INCONCLUSIVE | — | 0.18s | verified ✓ | 7 |
+| 9 | `pypi:mathbox` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.18s | verified ✓ | — |
+| 10 | `pypi:mathbox-cli` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.18s | verified ✓ | — |
+| 11 | `watchlist-sweep` | ok | — | — | 0.001s | verified ✓ | 0 |
 
 ## What each run shows
 
@@ -38,6 +40,8 @@ Recorded **2026-11-25** · mode `dummy/dummy (offline demo)` · all_ok = **true*
 - **`pypi:mathbox`** · UC-02 — eval() sandbox escape — the vulnerable path closed with proof. _Vulnerable path closed with proof; a 100%-identical non-fix is refused_
 - **`npm:request`** · UC-03 — request@2.88.2 on Node 26 — the era shim retired. _request@2.88.2 proven on Node 26 — era shim retired, bytes frozen_
 - **`pypi:docopt`** · UC-11 — real PyPI sdist, dead since 2014 — revived with proof. _Blast-radius-ranked target revived — triage to proof in one command_
+- **`pypi:mathbox-nonfix`** · UC-13 — . _No safe revival exists from these drafts: one killed below θ, one 100%-identical with the CVE still open — run NEEDS_CHANGES_
+- **`pypi:chronos`** · UC-16 — . _The corpse's output embeds the wall clock: the baseline self-check fails and the gate answers INCONCLUSIVE rather than fake a safe_
 - **`pypi:mathbox`** · UC-04 — eval() sandbox escape — the vulnerable path closed with proof. _mathbox proven before its dependents (inherited fixes flow up)_
 - **`pypi:mathbox-cli`** · UC-04 — dead because its dependency died — revived on the proven child. _mathbox-cli proven before its dependents (inherited fixes flow up)_
 - **`watchlist-sweep`** · UC-12 — standing-watch sweep over the watchlist. _swept 5 watched deps — 0 newly-dead staged_
@@ -69,4 +73,4 @@ uv run python scripts/render_results_md.py    # re-renders this page
 uv run pytest                                   # 120 tests, offline
 ```
 
-_Rendered 2026-11-29T18:13:49+00:00 from `benchmarks/latest.json`._
+_Rendered 2026-11-30T07:14:09+00:00 from `benchmarks/latest.json`._

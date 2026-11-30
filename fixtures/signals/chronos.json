@@ -1,0 +1,14 @@
+{
+  "name": "chronos",
+  "ecosystem": "pypi",
+  "latest_version": "0.9.2",
+  "license": "MIT",
+  "summary": "Tiny clock-string library whose output embeds the wall clock — the oracle cannot pin it down, so the gate answers INCONCLUSIVE. Authored fixture for the honest-failure record; fixture code, not real history.",
+  "last_release": "2018-05-19",
+  "deprecation_notice": "Unmaintained since 2018; behaviour changes under observation, so no revival can carry proof.",
+  "dependents": 2900,
+  "open_cves": 0,
+  "cve_ids": [],
+  "months_dead": 96,
+  "mal_advisories": []
+}

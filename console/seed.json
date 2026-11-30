@@ -57,6 +57,24 @@
    "vendored": true
   },
   {
+   "name": "mathbox-nonfix",
+   "ecosystem": "pypi",
+   "blast_radius": 32800,
+   "dependents": 410,
+   "open_cves": 1,
+   "cve_ids": [
+    "CVE-2026-00042"
+   ],
+   "months_dead": 80,
+   "last_release": "2020-03-14",
+   "summary": "Fixture harness variant of the mathbox corpse (same code, same fixture CVE-2026-00042) whose candidate pool holds only the two failing drafts \u2014 the recorded NEEDS_CHANGES run. Authored fixture, labeled as such everywhere.",
+   "deprecation_notice": "Unmaintained since 2020; eval() sandbox escape open, and no drafted revival closes it.",
+   "alive": false,
+   "mal": false,
+   "mal_advisories": [],
+   "vendored": true
+  },
+  {
    "name": "fastify",
    "ecosystem": "npm",
    "blast_radius": 0,
@@ -153,6 +171,22 @@
    "vendored": true
   },
   {
+   "name": "chronos",
+   "ecosystem": "pypi",
+   "blast_radius": 0,
+   "dependents": 2900,
+   "open_cves": 0,
+   "cve_ids": [],
+   "months_dead": 96,
+   "last_release": "2018-05-19",
+   "summary": "Tiny clock-string library whose output embeds the wall clock \u2014 the oracle cannot pin it down, so the gate answers INCONCLUSIVE. Authored fixture for the honest-failure record; fixture code, not real history.",
+   "deprecation_notice": "Unmaintained since 2018; behaviour changes under observation, so no revival can carry proof.",
+   "alive": false,
+   "mal": false,
+   "mal_advisories": [],
+   "vendored": true
+  },
+  {
    "name": "mathbox-cli",
    "ecosystem": "pypi",
    "blast_radius": 0,
@@ -189,12 +223,12 @@
  ],
  "runs": [
   {
-   "run_id": "evil-leftpad-20261121-203816-f7350a",
+   "run_id": "evil-leftpad-20261130-071406-8a063b",
    "target": "npm:evil-leftpad",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "evil-leftpad-20261121-203816-f7350a",
+    "run_id": "evil-leftpad-20261130-071406-8a063b",
     "target": "npm:evil-leftpad",
     "status": "refused",
     "verdict": "SUSPICIOUS",
@@ -206,12 +240,12 @@
    "scorecards": []
   },
   {
-   "run_id": "docopt-20261121-203816-4c7e95",
+   "run_id": "docopt-20261130-071406-2e9c07",
    "target": "pypi:docopt",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "docopt-20261121-203816-4c7e95",
+    "run_id": "docopt-20261130-071406-2e9c07",
     "target": "pypi:docopt",
     "status": "declined",
     "verdict": "SAFE_TO_FORK",
@@ -542,12 +576,12 @@
    ]
   },
   {
-   "run_id": "docopt-20261121-203816-6cd9e2",
+   "run_id": "docopt-20261130-071406-f304a6",
    "target": "pypi:docopt",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "docopt-20261121-203816-6cd9e2",
+    "run_id": "docopt-20261130-071406-f304a6",
     "target": "pypi:docopt",
     "status": "safe-to-fork",
     "verdict": "SAFE_TO_FORK",
@@ -557,7 +591,7 @@
      "candidate/b": 0.5,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/docopt-20261121-203816-6cd9e2/pr/PULL_REQUEST.md",
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/docopt-20261130-071406-f304a6/pr/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -878,12 +912,12 @@
    ]
   },
   {
-   "run_id": "request-20261121-203816-d9ef69",
+   "run_id": "request-20261130-071406-1eb8e2",
    "target": "npm:request",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "request-20261121-203816-d9ef69",
+    "run_id": "request-20261130-071406-1eb8e2",
     "target": "npm:request",
     "status": "safe-to-fork",
     "verdict": "SAFE_TO_FORK",
@@ -893,7 +927,7 @@
      "candidate/b": 0.75,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/request-20261121-203816-d9ef69/pr/PULL_REQUEST.md",
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/request-20261130-071406-1eb8e2/pr/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -1227,12 +1261,376 @@
    ]
   },
   {
-   "run_id": "mathbox-20261121-203820-f92f89",
+   "run_id": "mathbox-nonfix-20261130-071408-7aefb8",
+   "target": "pypi:mathbox-nonfix",
+   "state": "Done",
+   "consent_pending": false,
+   "result": {
+    "run_id": "mathbox-nonfix-20261130-071408-7aefb8",
+    "target": "pypi:mathbox-nonfix",
+    "status": "needs-changes",
+    "verdict": "NEEDS_CHANGES",
+    "survivor": null,
+    "scorecards": {
+     "candidate/a": 0.75,
+     "candidate/b": 1.0
+    },
+    "pr": null,
+    "note": "no candidate proved safe \u2014 candidate/a: NEEDS_CHANGES; candidate/b: NEEDS_CHANGES. Shelved honestly, divergences on record."
+   },
+   "scorecards": [
+    {
+     "candidate": "candidate/a",
+     "identical_pct": 0.75,
+     "api_diff": 0,
+     "examples": 8,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": false,
+     "verdict": "NEEDS_CHANGES",
+     "divergences": [
+      {
+       "input": {
+        "expr": "2 / 3.5 - 0",
+        "malicious": false
+       },
+       "old": {
+        "i": 4,
+        "ok": true,
+        "out": "0.5714285714285714"
+       },
+       "new": {
+        "i": 4,
+        "ok": true,
+        "out": "Decimal('0.5714285714285714')"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "expr": "-(7 / 2)",
+        "malicious": false
+       },
+       "old": {
+        "i": 6,
+        "ok": true,
+        "out": "-3.5"
+       },
+       "new": {
+        "i": 6,
+        "ok": true,
+        "out": "Decimal('-3.5')"
+       },
+       "classification": "held"
+      }
+     ],
+     "intended_fixes": []
+    },
+    {
+     "candidate": "candidate/b",
+     "identical_pct": 1.0,
+     "api_diff": 0,
+     "examples": 8,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": true,
+     "baseline_ok": true,
+     "build_ok": true,
+     "cve_closed": false,
+     "verdict": "NEEDS_CHANGES",
+     "divergences": [],
+     "intended_fixes": []
+    }
+   ]
+  },
+  {
+   "run_id": "chronos-20261130-071408-3727f3",
+   "target": "pypi:chronos",
+   "state": "Done",
+   "consent_pending": false,
+   "result": {
+    "run_id": "chronos-20261130-071408-3727f3",
+    "target": "pypi:chronos",
+    "status": "inconclusive",
+    "verdict": "INCONCLUSIVE",
+    "survivor": null,
+    "scorecards": {
+     "candidate/a": 0.0,
+     "candidate/b": 0.2,
+     "candidate/c": 0.2
+    },
+    "pr": null,
+    "note": "no candidate proved safe \u2014 candidate/a: INCONCLUSIVE; candidate/b: INCONCLUSIVE; candidate/c: INCONCLUSIVE. Shelved honestly, divergences on record."
+   },
+   "scorecards": [
+    {
+     "candidate": "candidate/a",
+     "identical_pct": 0.0,
+     "api_diff": 0,
+     "examples": 5,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": false,
+     "baseline_ok": false,
+     "build_ok": true,
+     "cve_closed": null,
+     "verdict": "INCONCLUSIVE",
+     "divergences": [
+      {
+       "input": {
+        "fmt": "{ns}"
+       },
+       "old": {
+        "i": 0,
+        "ok": true,
+        "out": "'1796022848729964000'"
+       },
+       "new": {
+        "i": 0,
+        "ok": true,
+        "out": "'chronos:1796022848762986000'"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "fmt": "epoch-{ns}"
+       },
+       "old": {
+        "i": 1,
+        "ok": true,
+        "out": "'epoch-1796022848729981000'"
+       },
+       "new": {
+        "i": 1,
+        "ok": true,
+        "out": "'chronos:epoch-1796022848763006000'"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "fmt": "t={ns}"
+       },
+       "old": {
+        "i": 2,
+        "ok": true,
+        "out": "'t=1796022848729988000'"
+       },
+       "new": {
+        "i": 2,
+        "ok": true,
+        "out": "'chronos:t=1796022848763013000'"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "fmt": "{secs}"
+       },
+       "old": {
+        "i": 3,
+        "ok": true,
+        "out": "'1796022848'"
+       },
+       "new": {
+        "i": 3,
+        "ok": true,
+        "out": "'chronos:1796022848'"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "fmt": "[{secs}] {ns}"
+       },
+       "old": {
+        "i": 4,
+        "ok": true,
+        "out": "'[1796022848] 1796022848729995000'"
+       },
+       "new": {
+        "i": 4,
+        "ok": true,
+        "out": "'chronos:[1796022848] 1796022848763021000'"
+       },
+       "classification": "held"
+      }
+     ],
+     "intended_fixes": []
+    },
+    {
+     "candidate": "candidate/b",
+     "identical_pct": 0.2,
+     "api_diff": 0,
+     "examples": 5,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": false,
+     "baseline_ok": false,
+     "build_ok": true,
+     "cve_closed": null,
+     "verdict": "INCONCLUSIVE",
+     "divergences": [
+      {
+       "input": {
+        "fmt": "{ns}"
+       },
+       "old": {
+        "i": 0,
+        "ok": true,
+        "out": "'1796022848729964000'"
+       },
+       "new": {
+        "i": 0,
+        "ok": true,
+        "out": "'1796022848808101000'"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "fmt": "epoch-{ns}"
+       },
+       "old": {
+        "i": 1,
+        "ok": true,
+        "out": "'epoch-1796022848729981000'"
+       },
+       "new": {
+        "i": 1,
+        "ok": true,
+        "out": "'EPOCH-1796022848808118000'"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "fmt": "t={ns}"
+       },
+       "old": {
+        "i": 2,
+        "ok": true,
+        "out": "'t=1796022848729988000'"
+       },
+       "new": {
+        "i": 2,
+        "ok": true,
+        "out": "'T=1796022848808126000'"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "fmt": "[{secs}] {ns}"
+       },
+       "old": {
+        "i": 4,
+        "ok": true,
+        "out": "'[1796022848] 1796022848729995000'"
+       },
+       "new": {
+        "i": 4,
+        "ok": true,
+        "out": "'[1796022848] 1796022848808134000'"
+       },
+       "classification": "held"
+      }
+     ],
+     "intended_fixes": []
+    },
+    {
+     "candidate": "candidate/c",
+     "identical_pct": 0.2,
+     "api_diff": 0,
+     "examples": 5,
+     "containment": "clean \u00b7 no egress, no canary access, no outside writes",
+     "notes": "",
+     "suite_pass": false,
+     "baseline_ok": false,
+     "build_ok": true,
+     "cve_closed": null,
+     "verdict": "INCONCLUSIVE",
+     "divergences": [
+      {
+       "input": {
+        "fmt": "{ns}"
+       },
+       "old": {
+        "i": 0,
+        "ok": true,
+        "out": "'1796022848729964000'"
+       },
+       "new": {
+        "i": 0,
+        "ok": true,
+        "out": "'1796022848'"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "fmt": "epoch-{ns}"
+       },
+       "old": {
+        "i": 1,
+        "ok": true,
+        "out": "'epoch-1796022848729981000'"
+       },
+       "new": {
+        "i": 1,
+        "ok": true,
+        "out": "'epoch-1796022848'"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "fmt": "t={ns}"
+       },
+       "old": {
+        "i": 2,
+        "ok": true,
+        "out": "'t=1796022848729988000'"
+       },
+       "new": {
+        "i": 2,
+        "ok": true,
+        "out": "'t=1796022848'"
+       },
+       "classification": "held"
+      },
+      {
+       "input": {
+        "fmt": "[{secs}] {ns}"
+       },
+       "old": {
+        "i": 4,
+        "ok": true,
+        "out": "'[1796022848] 1796022848729995000'"
+       },
+       "new": {
+        "i": 4,
+        "ok": true,
+        "out": "'[1796022848] 1796022848'"
+       },
+       "classification": "held"
+      }
+     ],
+     "intended_fixes": []
+    }
+   ]
+  },
+  {
+   "run_id": "mathbox-20261130-071408-8daa43",
    "target": "pypi:mathbox",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "mathbox-20261121-203820-f92f89",
+    "run_id": "mathbox-20261130-071408-8daa43",
     "target": "pypi:mathbox",
     "status": "safe-to-fork",
     "verdict": "SAFE_TO_FORK",
@@ -1242,7 +1640,7 @@
      "candidate/b": 1.0,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-20261121-203820-f92f89/pr/PULL_REQUEST.md",
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-20261130-071408-8daa43/pr/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -1458,12 +1856,12 @@
    ]
   },
   {
-   "run_id": "mathbox-cli-20261121-203820-93d82c",
+   "run_id": "mathbox-cli-20261130-071409-7b0c8d",
    "target": "pypi:mathbox-cli",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "mathbox-cli-20261121-203820-93d82c",
+    "run_id": "mathbox-cli-20261130-071409-7b0c8d",
     "target": "pypi:mathbox-cli",
     "status": "safe-to-fork",
     "verdict": "SAFE_TO_FORK",
@@ -1473,7 +1871,7 @@
      "candidate/b": 0.0625,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-cli-20261121-203820-93d82c/pr/PULL_REQUEST.md",
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-cli-20261130-071409-7b0c8d/pr/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -1922,7 +2320,7 @@
   }
  ],
  "watch": {
-  "swept_at": "2026-11-21T20:38:20+00:00",
+  "swept_at": "2026-11-30T07:14:09+00:00",
   "findings": [
    {
     "name": "fastify",

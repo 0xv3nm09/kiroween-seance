@@ -1,0 +1,7 @@
+{
+  "candidate": "candidate/c",
+  "branch": "candidate/c-secs-only",
+  "strategy": "secs-only",
+  "claim": "Drop sub-second precision: render seconds only.",
+  "intended_fixes": []
+}

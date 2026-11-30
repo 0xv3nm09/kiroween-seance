@@ -34,9 +34,10 @@ the use case is demonstrated by the product, not a JSON pack.
 | UC-10 | Deep / transitive stacks | SHOWN — engine supports it (UC-04 proves the mechanism); deeper stacks need vendored corpses |
 | UC-11 | Security-triage revive | [UC-11.json](usecases/UC-11.json) |
 | UC-12 | Fleet / batch + watch | [UC-12.json](usecases/UC-12.json) — the sweep |
-| UC-13 | Divergence triage | Surface: [Proof Explorer](../explorer.html) — HELD divergences as a worklist |
+| UC-13 | Divergence triage | benchmark row (`pypi:mathbox-nonfix`, NEEDS_CHANGES — [runs-summary.json](runs-summary.json)) + the HELD divergences in [Proof Explorer](../explorer.html); the fixture harness holds only failing drafts |
 | UC-14 | Compliance / audit export | Surface: the ⤓ audit export on [Proof & Logs](../logs.html); every pack here is the same format |
 | UC-15 | The Mausoleum | Surface: [Mausoleum page](../mausoleum.html) + every pack here seeds it |
+| UC-16 | The judgeable boundary | benchmark row (`pypi:chronos`, INCONCLUSIVE — [runs-summary.json](runs-summary.json)): a corpse that changes under observation can't carry proof, and the gate says so instead of guessing |
 
 ## Related
 

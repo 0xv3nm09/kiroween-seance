@@ -1,0 +1,39 @@
+{
+  "name": "mathbox-nonfix",
+  "ecosystem": "pypi",
+  "kind": "target-harness",
+  "corpse_dir": ".",
+  "module": "mathbox",
+  "public_modules": ["mathbox.py"],
+  "entry": "evaluate(expr)",
+  "runner": "runner.py",
+  "strategy": "strategy.py",
+  "language": "python",
+  "note": "Fixture harness — a deliberate variant of the mathbox fixture corpse (same code, same CVE-2026-00042) with the exorcist candidate REMOVED, so every candidate fails the gate: candidate/a diverges on Decimal reprs, candidate/b is 100% identical but leaves the vulnerable path open (FR-07). The run-level outcome is NEEDS_CHANGES — the honest 'no safe revival exists from these drafts' verdict. Fixture CVE and fixture code, not real history.",
+  "security": {
+    "advisory": "CVE-2026-00042",
+    "fixture_cve": true,
+    "malicious_key": "malicious",
+    "claim": "With no closing candidate drafted, the gate must refuse the whole run: NEEDS_CHANGES is a real outcome, not an error."
+  },
+  "candidates": [
+    {
+      "name": "candidate/a",
+      "strategy": "decimal-precision",
+      "dir": "candidates/a_decimal_precision",
+      "claim": "Upgrade correctness: return Decimal for non-integral results. 'More precise, same API.' — diverges on reprs, killed below θ."
+    },
+    {
+      "name": "candidate/b",
+      "strategy": "blacklist-filter",
+      "dir": "candidates/b_blacklist_filter",
+      "claim": "Minimal security patch: block the '__import__' pattern. Keeps eval, 'so nothing else changes'. — 100% identical, CVE still open: refused by FR-07."
+    }
+  ],
+  "intended_fixes": [
+    {
+      "when_input": { "malicious": true },
+      "note": "CVE-2026-00042: sandbox-escape payloads are now rejected instead of evaluated"
+    }
+  ]
+}

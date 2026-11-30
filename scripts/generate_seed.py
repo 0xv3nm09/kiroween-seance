@@ -2,9 +2,10 @@
 """Generate console/data/seed.json — the static-snapshot the Console falls
 back to when no live engine is present (GitHub Pages / cold-start judges).
 
-The seed is REAL data: it runs four fresh headless séances (cold-open refusal,
-declined consent, docopt revival, request runtime-jump) plus the graveyard
-catalog, and snapshots them in the exact API shape the UI already renders.
+The seed is REAL data: it runs six fresh headless séances (cold-open refusal,
+declined consent, docopt revival, request runtime-jump, the mathbox-nonfix
+NEEDS_CHANGES run, the chronos INCONCLUSIVE run) plus the graveyard catalog,
+and snapshots them in the exact API shape the UI already renders.
 Regenerate:  uv run python scripts/generate_seed.py
 """
 
@@ -107,6 +108,8 @@ def main() -> int:
         _run("docopt", Ecosystem.PYPI, consent=False),        # declined — nothing ships
         _run("docopt", Ecosystem.PYPI, consent=True),         # revived with proof
         _run("request", Ecosystem.NPM, consent=True),         # runtime jump on Node 26
+        _run("mathbox-nonfix", Ecosystem.PYPI, consent=True),  # needs-changes — no safe draft
+        _run("chronos", Ecosystem.PYPI, consent=True),         # inconclusive — unjudgeable corpse
         *_graph(),                                            # UC-4: bottom-up stack (child, then parent)
     ]
     # the standing watch, swept for real (FR-12): state file in a temp dir so
@@ -131,7 +134,8 @@ def main() -> int:
     statuses = [r["result"]["status"] for r in runs]
     print(f"seed written: {OUT}")
     print(f"runs: {list(zip([r['result']['target'] for r in runs], statuses, strict=True))}")
-    expected = ["refused", "declined", "safe-to-fork", "safe-to-fork", "safe-to-fork", "safe-to-fork"]
+    expected = ["refused", "declined", "safe-to-fork", "safe-to-fork",
+                "needs-changes", "inconclusive", "safe-to-fork", "safe-to-fork"]
     if statuses != expected:
         print(f"UNEXPECTED statuses: {statuses} != {expected}")
         return 1

@@ -1,0 +1,7 @@
+{
+  "candidate": "candidate/a",
+  "branch": "candidate/a-decimal-precision",
+  "strategy": "decimal-precision",
+  "claim": "Upgrade correctness: non-integral results become Decimal. 'More precise, same API, nothing can break.'",
+  "intended_fixes": []
+}

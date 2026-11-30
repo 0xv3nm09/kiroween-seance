@@ -1,0 +1,7 @@
+{
+  "candidate": "candidate/a",
+  "branch": "candidate/a-prefix-tagger",
+  "strategy": "prefix-tagger",
+  "claim": "Tag every stamp with a chronos- prefix for grep-ability.",
+  "intended_fixes": []
+}

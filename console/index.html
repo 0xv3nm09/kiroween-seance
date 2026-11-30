@@ -305,7 +305,7 @@
       <!-- ══ HERO — the model proposes; the proof decides ══ -->
       <section class="m-hero" aria-label="Overview">
         <div class="m-hero-top">
-          <span class="l"><span class="dot"></span>RECORDED ENGINE · 9 SÉANCES · DETERMINISTIC REPLAY</span>
+          <span class="l"><span class="dot"></span>RECORDED ENGINE · 11 SÉANCES · EVERY VERDICT TYPE · DETERMINISTIC REPLAY</span>
           <span class="m-hero-chip">Kiroween 2026 · Resurrection</span>
         </div>
         <div class="m-hero-body">
@@ -325,7 +325,7 @@
             </p>
             <div class="m-chips">
               <span class="m-chip hl"><span class="ok">✔</span> 0 tokens in the verdict path</span>
-              <span class="m-chip"><span class="ok">✔</span> 923,122 dependents in the yard</span>
+              <span class="m-chip"><span class="ok">✔</span> 926,432 dependents in the yard</span>
               <span class="m-chip"><span class="ok">✔</span> fully offline · zero credits</span>
             </div>
             <div class="m-ctas">
@@ -361,8 +361,8 @@
             </div>
             <div class="m-nums">
               <div class="m-num"><p class="v g">6</p><p class="k">packages revived</p></div>
-              <div class="m-num"><p class="v g">9/9</p><p class="k">ledger chains verified</p></div>
-              <div class="m-num"><p class="v">35</p><p class="k">sandbox executions</p></div>
+              <div class="m-num"><p class="v g">11/11</p><p class="k">ledger chains verified</p></div>
+              <div class="m-num"><p class="v">55</p><p class="k">sandbox executions</p></div>
               <div class="m-num"><p class="v">0</p><p class="k">divergences shipped</p></div>
             </div>
             <div class="m-spec-tags">
@@ -372,8 +372,8 @@
               <span class="t">sha256-chained ledger</span>
             </div>
             <p class="m-spec-foot">
-              <span class="g">● recorded</span> 2026-11-25 · benchmarks/latest.json ·
-              total engine time 5.4s · replays identically on your machine
+              <span class="g">● recorded</span> 2026-11-30 · benchmarks/latest.json ·
+              total engine time 3.94s · replays identically on your machine
             </p>
           </div>
         </div>
@@ -385,16 +385,16 @@
           <p class="m-sec-eyebrow" style="color:var(--gold)">The problem, measured — not hypothetical</p>
           <h2 class="m-sec-h">Abandoned code still runs the world. <span class="hl">Nobody vouches for it.</span></h2>
           <p class="m-sec-p">
-            The console's graveyard tracks <strong>11 real corpses</strong> — packages the ecosystem
+            The console's graveyard tracks <strong>13 real corpses</strong> — packages the ecosystem
             still depends on but nobody maintains. Their combined blast radius is
-            <strong>923,122 dependents</strong>. When one of them breaks or is compromised, the
+            <strong>926,432 dependents</strong>. When one of them breaks or is compromised, the
             people holding the bag are the ones who never chose to depend on a corpse.
           </p>
           <div class="m-yard">
-            <div class="cell"><p class="v">11</p><p class="k">corpses tracked · 6 npm / 5 PyPI</p></div>
-            <div class="cell"><p class="v w">923,122</p><p class="k">dependents downstream</p></div>
+            <div class="cell"><p class="v">13</p><p class="k">corpses tracked · 6 npm / 7 PyPI</p></div>
+            <div class="cell"><p class="v w">926,432</p><p class="k">dependents downstream</p></div>
             <div class="cell"><p class="v">149 mo</p><p class="k">longest dead — docopt, since 2014</p></div>
-            <div class="cell"><p class="v">85 mo</p><p class="k">average dormancy</p></div>
+            <div class="cell"><p class="v">101 mo</p><p class="k">average dormancy</p></div>
             <div class="cell"><p class="v b">4</p><p class="k">open CVEs across the yard</p></div>
             <div class="cell"><p class="v a">36.1M</p><p class="k">monthly installs — request's blast radius</p></div>
           </div>
@@ -513,8 +513,9 @@
         <p class="m-sec-eyebrow">The record — not a demo</p>
         <h2 class="m-sec-h">Real corpses. Real revivals. <span class="hl">Real refusals.</span></h2>
         <p class="m-sec-p">
-          Nine recorded séances from the November 2026 benchmark — <strong>5.4 seconds of total
+          Eleven recorded séances from the November 2026 benchmark — <strong>3.94 seconds of total
           engine time</strong>, every outcome chained to a ledger and reproducible with one command.
+          Every verdict type the gate can produce has a recorded run.
         </p>
         <div class="m-rows">
           <div class="m-row"><span class="uc">UC-08</span><span class="tgt">evil-leftpad</span><span class="m-pill refuse">REFUSED</span><span class="what">Booby-trapped corpse refused on 5 exhume findings — never executed</span></div>
@@ -522,12 +523,14 @@
           <div class="m-row"><span class="uc">UC-05</span><span class="tgt">docopt</span><span class="m-pill warn">DECLINED</span><span class="what">Proof passed, consent declined — nothing shipped, decline on the ledger</span></div>
           <div class="m-row"><span class="uc">UC-02</span><span class="tgt">mathbox</span><span class="m-pill pass">SAFE_TO_FORK</span><span class="what">Vulnerable path closed with proof; a 100%-identical non-fix is refused</span></div>
           <div class="m-row"><span class="uc">UC-03</span><span class="tgt">request · Node 26</span><span class="m-pill pass">SAFE_TO_FORK</span><span class="what">Runtime jump proven — era shim retired across 4 sites, bytes frozen</span></div>
+          <div class="m-row"><span class="uc">UC-13</span><span class="tgt">mathbox-nonfix</span><span class="m-pill warn">NEEDS_CHANGES</span><span class="what">No safe revival exists from these drafts — one killed below θ, one 100% identical with the CVE still open (fixture harness)</span></div>
+          <div class="m-row"><span class="uc">UC-16</span><span class="tgt">chronos</span><span class="m-pill info">INCONCLUSIVE</span><span class="what">The corpse's output embeds the wall clock — the baseline self-check fails and the gate refuses to guess (fixture)</span></div>
           <div class="m-row"><span class="uc">UC-11</span><span class="tgt">docopt (ranked)</span><span class="m-pill pass">SAFE_TO_FORK</span><span class="what">Blast-radius-ranked target revived — triage to proof in one command</span></div>
           <div class="m-row"><span class="uc">UC-04</span><span class="tgt">mathbox · mathbox-cli</span><span class="m-pill pass">SAFE_TO_FORK ×2</span><span class="what">Stack proven bottom-up — child before parent, inherited fixes flow up</span></div>
           <div class="m-row"><span class="uc">UC-12</span><span class="tgt">watchlist sweep</span><span class="m-pill info">SWEEP OK</span><span class="what">5 watched dependencies swept — 0 newly-dead to stage, outage-tolerant</span></div>
         </div>
         <p class="m-rows-cap">
-          every pill above is a recorded outcome (Nov 2026 benchmark) · candidates killed by the gate: 68.8% and 50.0% identical ·
+          every pill above is a recorded outcome (Nov 2026 benchmark) · candidate kills inside runs: 68.8% and 50.0% identical ·
           full table on <a href="use-cases.html">Use Cases</a> and <a href="logs.html">Proof &amp; Logs</a>
         </p>
       </section>
@@ -542,7 +545,7 @@
           <div class="m-stat"><p class="v">120</p><p class="k">tests green</p><p class="c">mirroring eval scenarios E-01…E-09 + API, CLI and sandbox suites — offline</p></div>
           <div class="m-stat"><p class="v">44/44</p><p class="k">runtime audit checks</p><p class="c">every page, endpoint and flow exercised against the running app</p></div>
           <div class="m-stat"><p class="v">14/14</p><p class="k">EARS requirements proven</p><p class="c">spec-first: every FR-01…FR-14 has a named test</p></div>
-          <div class="m-stat"><p class="v">9/9</p><p class="k">ledger chains verified</p><p class="c">sha256-chained, tamper-evident, checked at record time</p></div>
+          <div class="m-stat"><p class="v">11/11</p><p class="k">ledger chains verified</p><p class="c">sha256-chained, tamper-evident, checked at record time</p></div>
           <div class="m-stat"><p class="v">0</p><p class="k">CVEs in our own dependencies</p><p class="c">OSV + npm-audit scanned; licenses audited across the vendored tree</p></div>
         </div>
       </section>

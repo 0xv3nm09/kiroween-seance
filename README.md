@@ -121,6 +121,8 @@ Generated from live executions — see
 | request `candidate/b` | **killed at 50.0%** | array params silently flattened |
 | `mathbox` CVE | **CLOSED by proof** | a 100%-identical non-fix is refused |
 | `mathbox-stack` | **SAFE_TO_FORK ×2** | child proven before parent; fix inherited |
+| `mathbox-nonfix` | **NEEDS_CHANGES** | no safe draft exists: one killed below θ, one 100%-identical with the CVE open (fixture harness) |
+| `chronos` | **INCONCLUSIVE** | corpse output embeds the wall clock — oracle can't pin it, gate refuses to guess (fixture) |
 | consent declined | nothing shipped | decline logged, no PR (E-05) |
 | watch sweep | transitions staged | newly-dead only; outage-tolerant |
 
@@ -132,10 +134,13 @@ Generated from live executions — see
   execution log empty; the class of attack xz nearly shipped, caught on the slab
 - ✅ **Consent enforced** — a declined consent ships nothing; the decline itself
   is on the ledger, so "we looked and said no" is auditable
+- ✅ **Every verdict type has a recorded run** — SAFE_TO_FORK · REFUSED ·
+  DECLINED · NEEDS_CHANGES (no safe draft exists) · INCONCLUSIVE (unjudgeable
+  corpse) · watch sweep — the honest failures are demonstrated, not just unit-tested
 - ✅ **Offline and deterministic** — 0 API credits, **0 model tokens in the
-  verdict path**; all 9 recorded séances cost 5.4 s of engine time, and they
+  verdict path**; all 11 recorded séances cost 3.94 s of engine time, and they
   replay identically on any machine
-- ✅ **9/9 ledger chains verified** · 120 tests · 44/44 runtime checks ·
+- ✅ **11/11 ledger chains verified** · 120 tests · 44/44 runtime checks ·
   0 vulnerabilities in our own dependencies (OSV-scanned —
   [audit](competition/dependency-audit.md))
 - ⚠️ **One tracked corpse has no harness yet** — istanbul is ranked and traced
@@ -146,11 +151,13 @@ Generated from live executions — see
   tree of that depth vendored ([UC-INDEX](evidence/UC-INDEX.md))
 
 ```
-verdict mix (9 recorded runs, Nov 2026)
+verdict mix (11 recorded runs, Nov 2026)
 
   Safe-to-fork  ████████████   6   survivors at 100.0% identical · CVE closed with proof
   Refused       ██             1   booby-trapped corpse — never executed
   Declined      ██             1   proof passed, human said no — nothing shipped
+  Needs-changes ██             1   no safe revival drafted — the run itself is refused
+  Inconclusive  ██             1   unjudgeable corpse — the gate refuses to guess
   Watch sweep   ██             1   5 deps swept · 0 newly-dead staged
 ```
 

@@ -1,0 +1,33 @@
+{
+  "name": "chronos",
+  "ecosystem": "pypi",
+  "kind": "target-harness",
+  "corpse_dir": ".",
+  "module": "chronos",
+  "public_modules": ["chronos.py"],
+  "entry": "stamp(fmt)",
+  "runner": "runner.py",
+  "strategy": "strategy.py",
+  "language": "python",
+  "note": "Fixture corpse: a tiny unmaintained clock-string library whose output embeds the wall clock (time.time_ns renders in every observation). Two consecutive oracle batches of the SAME inputs never agree, so the baseline self-check fails and the gate answers INCONCLUSIVE — E-09's 'refuse rather than fake a safe' rule, run-level. Fixture code, not real history.",
+  "candidates": [
+    {
+      "name": "candidate/a",
+      "strategy": "prefix-tagger",
+      "dir": "candidates/a_prefix_tagger",
+      "claim": "Tag every stamp with a chronos- prefix for grep-ability."
+    },
+    {
+      "name": "candidate/b",
+      "strategy": "upper-shape",
+      "dir": "candidates/b_upper_shape",
+      "claim": "Render shapes in uppercase — 'a friendlier clock'."
+    },
+    {
+      "name": "candidate/c",
+      "strategy": "secs-only",
+      "dir": "candidates/c_secs_only",
+      "claim": "Drop sub-second precision: render seconds only."
+    }
+  ]
+}

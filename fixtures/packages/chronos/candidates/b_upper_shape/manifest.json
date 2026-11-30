@@ -1,0 +1,7 @@
+{
+  "candidate": "candidate/b",
+  "branch": "candidate/b-upper-shape",
+  "strategy": "upper-shape",
+  "claim": "Render shapes in uppercase — a friendlier clock.",
+  "intended_fixes": []
+}
