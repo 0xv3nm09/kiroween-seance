@@ -29,7 +29,8 @@ from fastapi.testclient import TestClient
 REPO = Path(__file__).resolve().parents[1]
 CONSOLE = REPO / "console"
 PAGES = ["index.html", "console.html", "use-cases.html", "logs.html", "stack.html",
-         "graveyard.html", "explorer.html", "mausoleum.html", "security.html", "fleet.html"]
+         "graveyard.html", "explorer.html", "mausoleum.html", "security.html", "fleet.html",
+         "kiro.html"]
 
 sys.path.insert(0, str(REPO / "src"))
 from seance.api import create_app  # noqa: E402
@@ -81,7 +82,7 @@ def main() -> int:
         r = client.get(route)
         text = r.text
         anchors = {
-            "index.html": "Verified Achievements",
+            "index.html": "The proof decides",
             "console.html": 'id="b-revive"',
             "use-cases.html": "UC-8",
             "logs.html": 'id="run-data"',
@@ -91,6 +92,7 @@ def main() -> int:
             "mausoleum.html": 'id="wall"',
             "security.html": 'id="board"',
             "fleet.html": 'id="board"',
+            "kiro.html": 'id="kw-timeline"',
         }[page]
         ok = r.status_code == 200 and anchors in text
         call(f"GET {route}", ok, f"{r.status_code}, anchor `{anchors}` present")
@@ -114,7 +116,7 @@ def main() -> int:
     section("2 · Signals — the graveyard catalog")
     r = client.get("/api/catalog")
     rows = r.json()
-    ok = (r.status_code == 200 and isinstance(rows, list) and len(rows) == 11
+    ok = (r.status_code == 200 and isinstance(rows, list) and len(rows) == 13
           and all(set(rows[0]) == set(row) for row in rows)
           and [x["blast_radius"] for x in rows] == sorted((x["blast_radius"] for x in rows), reverse=True))
     call("GET /api/catalog", ok, f"{len(rows)} rows, uniform shape, blast-radius sorted",

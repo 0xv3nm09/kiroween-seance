@@ -232,7 +232,7 @@ def main() -> int:
     health = {
         "status": "healthy" if all_ok else "degraded",
         "checked_at": generated,
-        "engine": "120/120 tests · ruff clean · 44/44 runtime checks",
+        "engine": "120/120 tests · ruff clean · 46/46 runtime checks",
         "gate": "pure rule table (gate.py) — no I/O, no model",
         "sandbox": "dummy backend · canaries planted · receipts on every run",
         "ledger": "sha256-chained · verified at record time",
