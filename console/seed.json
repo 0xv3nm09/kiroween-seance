@@ -27,11 +27,11 @@
    "dependents": 210000,
    "open_cves": 1,
    "cve_ids": [
-    "CVE-2022-25860"
+    "CVE-2026-00077"
    ],
    "months_dead": 130,
    "last_release": "2016-01-18",
-   "summary": "The original JS code coverage tool. Superseded by nyc, which still carries its corpse inside.",
+   "summary": "The original JS code coverage tool. Superseded by nyc, which still carries its corpse inside. Catalog entry with illustrative security metadata (fixture CVE, labeled); real dead-ness: last release Jan 2016.",
    "deprecation_notice": "istanbul is unmaintained; use nyc.",
    "alive": false,
    "mal": false,
@@ -223,12 +223,12 @@
  ],
  "runs": [
   {
-   "run_id": "evil-leftpad-20261130-105329-89e502",
+   "run_id": "evil-leftpad-20261201-164704-f3fa2c",
    "target": "npm:evil-leftpad",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "evil-leftpad-20261130-105329-89e502",
+    "run_id": "evil-leftpad-20261201-164704-f3fa2c",
     "target": "npm:evil-leftpad",
     "status": "refused",
     "verdict": "SUSPICIOUS",
@@ -241,53 +241,53 @@
    "ledger": {
     "entries": 11,
     "verified": true,
-    "head": "2fe4577da6d8888f",
+    "head": "ab266396ee835d3a",
     "tail": [
      {
       "seq": 3,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:04+00:00",
       "kind": "exhume.findings",
       "actor": "control-plane"
      },
      {
       "seq": 4,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:04+00:00",
       "kind": "exhume.finding",
       "actor": "control-plane"
      },
      {
       "seq": 5,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:04+00:00",
       "kind": "exhume.finding",
       "actor": "control-plane"
      },
      {
       "seq": 6,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:04+00:00",
       "kind": "exhume.finding",
       "actor": "control-plane"
      },
      {
       "seq": 7,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:04+00:00",
       "kind": "exhume.finding",
       "actor": "control-plane"
      },
      {
       "seq": 8,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:04+00:00",
       "kind": "exhume.finding",
       "actor": "control-plane"
      },
      {
       "seq": 9,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:04+00:00",
       "kind": "exhume.refused",
       "actor": "control-plane"
      },
      {
       "seq": 10,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:04+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      }
@@ -295,12 +295,12 @@
    }
   },
   {
-   "run_id": "docopt-20261130-105329-dfc1eb",
+   "run_id": "docopt-20261201-164704-1f56a3",
    "target": "pypi:docopt",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "docopt-20261130-105329-dfc1eb",
+    "run_id": "docopt-20261201-164704-1f56a3",
     "target": "pypi:docopt",
     "status": "declined",
     "verdict": "SAFE_TO_FORK",
@@ -632,53 +632,53 @@
    "ledger": {
     "entries": 18,
     "verified": true,
-    "head": "68df6c17864f0938",
+    "head": "623d9ef8b0cdc52e",
     "tail": [
      {
       "seq": 10,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 11,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 12,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 13,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "gate.survivor",
       "actor": "gate"
      },
      {
       "seq": 14,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      },
      {
       "seq": 15,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "consent.requested",
       "actor": "operator"
      },
      {
       "seq": 16,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "consent.denied",
       "actor": "operator"
      },
      {
       "seq": 17,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      }
@@ -686,12 +686,12 @@
    }
   },
   {
-   "run_id": "docopt-20261130-105329-97b10f",
+   "run_id": "docopt-20261201-164705-69f459",
    "target": "pypi:docopt",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "docopt-20261130-105329-97b10f",
+    "run_id": "docopt-20261201-164705-69f459",
     "target": "pypi:docopt",
     "status": "safe-to-fork",
     "verdict": "SAFE_TO_FORK",
@@ -701,7 +701,7 @@
      "candidate/b": 0.5,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/docopt-20261130-105329-97b10f/pr/PULL_REQUEST.md",
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/docopt-20261201-164705-69f459/pr/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -1023,53 +1023,53 @@
    "ledger": {
     "entries": 19,
     "verified": true,
-    "head": "fa4514918758ae64",
+    "head": "35722346c3362d7c",
     "tail": [
      {
       "seq": 11,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 12,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 13,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "gate.survivor",
       "actor": "gate"
      },
      {
       "seq": 14,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      },
      {
       "seq": 15,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "consent.granted",
       "actor": "operator"
      },
      {
       "seq": 16,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      },
      {
       "seq": 17,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "publish.evidence-pr",
       "actor": "gate"
      },
      {
       "seq": 18,
-      "ts": "2026-11-30T10:53:29+00:00",
+      "ts": "2026-12-01T16:47:05+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      }
@@ -1077,12 +1077,12 @@
    }
   },
   {
-   "run_id": "request-20261130-105329-8917b0",
+   "run_id": "request-20261201-164705-91e747",
    "target": "npm:request",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "request-20261130-105329-8917b0",
+    "run_id": "request-20261201-164705-91e747",
     "target": "npm:request",
     "status": "safe-to-fork",
     "verdict": "SAFE_TO_FORK",
@@ -1092,7 +1092,7 @@
      "candidate/b": 0.75,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/request-20261130-105329-8917b0/pr/PULL_REQUEST.md",
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/request-20261201-164705-91e747/pr/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -1427,53 +1427,53 @@
    "ledger": {
     "entries": 19,
     "verified": true,
-    "head": "b86b1631c3a14a8e",
+    "head": "68746ed80d37ed47",
     "tail": [
      {
       "seq": 11,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:08+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 12,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:08+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 13,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:08+00:00",
       "kind": "gate.survivor",
       "actor": "gate"
      },
      {
       "seq": 14,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:08+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      },
      {
       "seq": 15,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:08+00:00",
       "kind": "consent.granted",
       "actor": "operator"
      },
      {
       "seq": 16,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:08+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      },
      {
       "seq": 17,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:08+00:00",
       "kind": "publish.evidence-pr",
       "actor": "gate"
      },
      {
       "seq": 18,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:08+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      }
@@ -1481,12 +1481,12 @@
    }
   },
   {
-   "run_id": "mathbox-nonfix-20261130-105331-0a92b3",
+   "run_id": "mathbox-nonfix-20261201-164708-f3b8fa",
    "target": "pypi:mathbox-nonfix",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "mathbox-nonfix-20261130-105331-0a92b3",
+    "run_id": "mathbox-nonfix-20261201-164708-f3b8fa",
     "target": "pypi:mathbox-nonfix",
     "status": "needs-changes",
     "verdict": "NEEDS_CHANGES",
@@ -1568,53 +1568,53 @@
    "ledger": {
     "entries": 29,
     "verified": true,
-    "head": "d36bfc91b36410eb",
+    "head": "f7bc9379de521d9b",
     "tail": [
      {
       "seq": 21,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      },
      {
       "seq": 22,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "coroner.scorecard",
       "actor": "coroner"
      },
      {
       "seq": 23,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "coroner.scorecard",
       "actor": "coroner"
      },
      {
       "seq": 24,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      },
      {
       "seq": 25,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 26,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 27,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "gate.shelved",
       "actor": "gate"
      },
      {
       "seq": 28,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      }
@@ -1622,12 +1622,12 @@
    }
   },
   {
-   "run_id": "chronos-20261130-105331-ecd7c7",
+   "run_id": "chronos-20261201-164709-58f4a7",
    "target": "pypi:chronos",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "chronos-20261130-105331-ecd7c7",
+    "run_id": "chronos-20261201-164709-58f4a7",
     "target": "pypi:chronos",
     "status": "inconclusive",
     "verdict": "INCONCLUSIVE",
@@ -1661,12 +1661,12 @@
        "old": {
         "i": 0,
         "ok": true,
-        "out": "'1796036011620743000'"
+        "out": "'1796143629355856000'"
        },
        "new": {
         "i": 0,
         "ok": true,
-        "out": "'chronos:1796036011652699000'"
+        "out": "'chronos:1796143629412507000'"
        },
        "classification": "held"
       },
@@ -1677,12 +1677,12 @@
        "old": {
         "i": 1,
         "ok": true,
-        "out": "'epoch-1796036011620759000'"
+        "out": "'epoch-1796143629355893000'"
        },
        "new": {
         "i": 1,
         "ok": true,
-        "out": "'chronos:epoch-1796036011652716000'"
+        "out": "'chronos:epoch-1796143629412547000'"
        },
        "classification": "held"
       },
@@ -1693,12 +1693,12 @@
        "old": {
         "i": 2,
         "ok": true,
-        "out": "'t=1796036011620768000'"
+        "out": "'t=1796143629355907000'"
        },
        "new": {
         "i": 2,
         "ok": true,
-        "out": "'chronos:t=1796036011652723000'"
+        "out": "'chronos:t=1796143629412562000'"
        },
        "classification": "held"
       },
@@ -1709,12 +1709,12 @@
        "old": {
         "i": 3,
         "ok": true,
-        "out": "'1796036011'"
+        "out": "'1796143629'"
        },
        "new": {
         "i": 3,
         "ok": true,
-        "out": "'chronos:1796036011'"
+        "out": "'chronos:1796143629'"
        },
        "classification": "held"
       },
@@ -1725,12 +1725,12 @@
        "old": {
         "i": 4,
         "ok": true,
-        "out": "'[1796036011] 1796036011620775000'"
+        "out": "'[1796143629] 1796143629355921000'"
        },
        "new": {
         "i": 4,
         "ok": true,
-        "out": "'chronos:[1796036011] 1796036011652730000'"
+        "out": "'chronos:[1796143629] 1796143629412576000'"
        },
        "classification": "held"
       }
@@ -1757,12 +1757,12 @@
        "old": {
         "i": 0,
         "ok": true,
-        "out": "'1796036011620743000'"
+        "out": "'1796143629355856000'"
        },
        "new": {
         "i": 0,
         "ok": true,
-        "out": "'1796036011693804000'"
+        "out": "'1796143629489799000'"
        },
        "classification": "held"
       },
@@ -1773,12 +1773,12 @@
        "old": {
         "i": 1,
         "ok": true,
-        "out": "'epoch-1796036011620759000'"
+        "out": "'epoch-1796143629355893000'"
        },
        "new": {
         "i": 1,
         "ok": true,
-        "out": "'EPOCH-1796036011693820000'"
+        "out": "'EPOCH-1796143629489829000'"
        },
        "classification": "held"
       },
@@ -1789,12 +1789,12 @@
        "old": {
         "i": 2,
         "ok": true,
-        "out": "'t=1796036011620768000'"
+        "out": "'t=1796143629355907000'"
        },
        "new": {
         "i": 2,
         "ok": true,
-        "out": "'T=1796036011693827000'"
+        "out": "'T=1796143629489844000'"
        },
        "classification": "held"
       },
@@ -1805,12 +1805,12 @@
        "old": {
         "i": 4,
         "ok": true,
-        "out": "'[1796036011] 1796036011620775000'"
+        "out": "'[1796143629] 1796143629355921000'"
        },
        "new": {
         "i": 4,
         "ok": true,
-        "out": "'[1796036011] 1796036011693835000'"
+        "out": "'[1796143629] 1796143629489859000'"
        },
        "classification": "held"
       }
@@ -1837,12 +1837,12 @@
        "old": {
         "i": 0,
         "ok": true,
-        "out": "'1796036011620743000'"
+        "out": "'1796143629355856000'"
        },
        "new": {
         "i": 0,
         "ok": true,
-        "out": "'1796036011'"
+        "out": "'1796143629'"
        },
        "classification": "held"
       },
@@ -1853,12 +1853,12 @@
        "old": {
         "i": 1,
         "ok": true,
-        "out": "'epoch-1796036011620759000'"
+        "out": "'epoch-1796143629355893000'"
        },
        "new": {
         "i": 1,
         "ok": true,
-        "out": "'epoch-1796036011'"
+        "out": "'epoch-1796143629'"
        },
        "classification": "held"
       },
@@ -1869,12 +1869,12 @@
        "old": {
         "i": 2,
         "ok": true,
-        "out": "'t=1796036011620768000'"
+        "out": "'t=1796143629355907000'"
        },
        "new": {
         "i": 2,
         "ok": true,
-        "out": "'t=1796036011'"
+        "out": "'t=1796143629'"
        },
        "classification": "held"
       },
@@ -1885,12 +1885,12 @@
        "old": {
         "i": 4,
         "ok": true,
-        "out": "'[1796036011] 1796036011620775000'"
+        "out": "'[1796143629] 1796143629355921000'"
        },
        "new": {
         "i": 4,
         "ok": true,
-        "out": "'[1796036011] 1796036011'"
+        "out": "'[1796143629] 1796143629'"
        },
        "classification": "held"
       }
@@ -1901,53 +1901,53 @@
    "ledger": {
     "entries": 15,
     "verified": true,
-    "head": "0772efbff02a6be4",
+    "head": "56d42675da7fb939",
     "tail": [
      {
       "seq": 7,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "coroner.scorecard",
       "actor": "coroner"
      },
      {
       "seq": 8,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "coroner.scorecard",
       "actor": "coroner"
      },
      {
       "seq": 9,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      },
      {
       "seq": 10,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 11,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 12,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 13,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "gate.shelved",
       "actor": "gate"
      },
      {
       "seq": 14,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      }
@@ -1955,12 +1955,12 @@
    }
   },
   {
-   "run_id": "mathbox-20261130-105331-72c6aa",
+   "run_id": "mathbox-20261201-164709-5a9255",
    "target": "pypi:mathbox",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "mathbox-20261130-105331-72c6aa",
+    "run_id": "mathbox-20261201-164709-5a9255",
     "target": "pypi:mathbox",
     "status": "safe-to-fork",
     "verdict": "SAFE_TO_FORK",
@@ -1970,7 +1970,7 @@
      "candidate/b": 1.0,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-20261130-105331-72c6aa/pr/PULL_REQUEST.md",
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-20261201-164709-5a9255/pr/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -2187,53 +2187,53 @@
    "ledger": {
     "entries": 19,
     "verified": true,
-    "head": "fd85276345622e56",
+    "head": "746a9e93723fd285",
     "tail": [
      {
       "seq": 11,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 12,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 13,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "gate.survivor",
       "actor": "gate"
      },
      {
       "seq": 14,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      },
      {
       "seq": 15,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "consent.granted",
       "actor": "operator"
      },
      {
       "seq": 16,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      },
      {
       "seq": 17,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "publish.evidence-pr",
       "actor": "gate"
      },
      {
       "seq": 18,
-      "ts": "2026-11-30T10:53:31+00:00",
+      "ts": "2026-12-01T16:47:09+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      }
@@ -2241,12 +2241,12 @@
    }
   },
   {
-   "run_id": "mathbox-cli-20261130-105331-03134f",
+   "run_id": "mathbox-cli-20261201-164709-9ba7ee",
    "target": "pypi:mathbox-cli",
    "state": "Done",
    "consent_pending": false,
    "result": {
-    "run_id": "mathbox-cli-20261130-105331-03134f",
+    "run_id": "mathbox-cli-20261201-164709-9ba7ee",
     "target": "pypi:mathbox-cli",
     "status": "safe-to-fork",
     "verdict": "SAFE_TO_FORK",
@@ -2256,7 +2256,7 @@
      "candidate/b": 0.0625,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-cli-20261130-105331-03134f/pr/PULL_REQUEST.md",
+    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-cli-20261201-164709-9ba7ee/pr/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -2705,53 +2705,53 @@
    "ledger": {
     "entries": 19,
     "verified": true,
-    "head": "8d29e2a36e2f22b3",
+    "head": "b236436503655058",
     "tail": [
      {
       "seq": 11,
-      "ts": "2026-11-30T10:53:32+00:00",
+      "ts": "2026-12-01T16:47:10+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 12,
-      "ts": "2026-11-30T10:53:32+00:00",
+      "ts": "2026-12-01T16:47:10+00:00",
       "kind": "gate.verdict",
       "actor": "gate"
      },
      {
       "seq": 13,
-      "ts": "2026-11-30T10:53:32+00:00",
+      "ts": "2026-12-01T16:47:10+00:00",
       "kind": "gate.survivor",
       "actor": "gate"
      },
      {
       "seq": 14,
-      "ts": "2026-11-30T10:53:32+00:00",
+      "ts": "2026-12-01T16:47:10+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      },
      {
       "seq": 15,
-      "ts": "2026-11-30T10:53:32+00:00",
+      "ts": "2026-12-01T16:47:10+00:00",
       "kind": "consent.granted",
       "actor": "operator"
      },
      {
       "seq": 16,
-      "ts": "2026-11-30T10:53:32+00:00",
+      "ts": "2026-12-01T16:47:10+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      },
      {
       "seq": 17,
-      "ts": "2026-11-30T10:53:32+00:00",
+      "ts": "2026-12-01T16:47:10+00:00",
       "kind": "publish.evidence-pr",
       "actor": "gate"
      },
      {
       "seq": 18,
-      "ts": "2026-11-30T10:53:32+00:00",
+      "ts": "2026-12-01T16:47:10+00:00",
       "kind": "crew.state",
       "actor": "control-plane"
      }
@@ -2760,7 +2760,7 @@
   }
  ],
  "watch": {
-  "swept_at": "2026-11-30T10:53:32+00:00",
+  "swept_at": "2026-12-01T16:47:10+00:00",
   "findings": [
    {
     "name": "fastify",

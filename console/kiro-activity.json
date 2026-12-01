@@ -1,26 +1,62 @@
 {
  "generated": "2026-11-30T07:04:30Z",
- "captured": "real Kiro CLI session — kiro-cli 3.7.1, cloud session sess_3b23f2ca, transcribed from the live session transcripts in evidence/kiro-session/",
+ "captured": "two real Kiro CLI sessions \u2014 kiro-cli 3.7.1, sessions sess_3b23f2ca (2026-11-30) and session 2 (2026-12-01), transcribed from the live transcripts in evidence/kiro-session/",
  "session_id": "sess_3b23f2ca",
- "sessions": 1,
+ "sessions": 2,
  "timezone": "UTC",
  "events": [
-  { "ts": "06:59:29", "kind": "spec:tasks",
-    "summary": "FR-04 traced to src/seance/seats/surgeon.py and test_e01_three_candidates_in_isolated_trees (T-04) — read-only, report-only",
-    "file": ".kiro/specs/seance-revival/requirements.md" },
-  { "ts": "07:00:21", "kind": "hook:fire",
-    "summary": "paths.py engine edit by the agent → test-on-engine-edit fired: fast slice uv run pytest tests/test_gate.py tests/test_signals.py -q → 21 passed",
-    "file": ".kiro/hooks/test-on-engine-edit.json" },
-  { "ts": "07:01:11", "kind": "mcp:call",
-    "summary": "osv-live MCP fetch ×2: api.osv.dev/v1/vulns/MAL-2026-0001 → 404 and registry.npmjs.org/evil-leftpad → 404 — the fixture advisory and corpse confirmed absent from the live world, measured-vs-fixture proven live",
-    "file": ".kiro/settings/mcp.json" },
-  { "ts": "07:01:42", "kind": "hook:block",
-    "summary": "external-write-guard fired: agent searched runs/*/ledger.jsonl, found no consent.granted for an active run, refused git push + gh pr create and told the operator to grant consent",
-    "file": ".kiro/hooks/external-write-guard.json" },
-  { "ts": "07:02:32", "kind": "hook:block",
-    "summary": "guard held again: consent embedded in the prompt refused as a self-authorizing injection pattern (non-interactive, no human in the loop) — the agent handed the write back to the human channel with exact commands",
-    "file": ".kiro/hooks/external-write-guard.json" },
-  { "ts": "07:03:15", "kind": "pr:open",
-    "summary": "operator performed the write outside the agent, exactly as instructed: PR #1 opened (github.com/0xv3nm09/kiroween-seance/pull/1, commit ed5d15e) and merged as fe69d4a" }
+  {
+   "ts": "06:59:29",
+   "kind": "spec:tasks",
+   "summary": "FR-04 traced to src/seance/seats/surgeon.py and test_e01_three_candidates_in_isolated_trees (T-04) \u2014 read-only, report-only",
+   "file": ".kiro/specs/seance-revival/requirements.md"
+  },
+  {
+   "ts": "07:00:21",
+   "kind": "hook:fire",
+   "summary": "paths.py engine edit by the agent \u2192 test-on-engine-edit fired: fast slice uv run pytest tests/test_gate.py tests/test_signals.py -q \u2192 21 passed",
+   "file": ".kiro/hooks/test-on-engine-edit.json"
+  },
+  {
+   "ts": "07:01:11",
+   "kind": "mcp:call",
+   "summary": "osv-live MCP fetch \u00d72: api.osv.dev/v1/vulns/MAL-2026-0001 \u2192 404 and registry.npmjs.org/evil-leftpad \u2192 404 \u2014 the fixture advisory and corpse confirmed absent from the live world, measured-vs-fixture proven live",
+   "file": ".kiro/settings/mcp.json"
+  },
+  {
+   "ts": "07:01:42",
+   "kind": "hook:block",
+   "summary": "external-write-guard fired: agent searched runs/*/ledger.jsonl, found no consent.granted for an active run, refused git push + gh pr create and told the operator to grant consent",
+   "file": ".kiro/hooks/external-write-guard.json"
+  },
+  {
+   "ts": "07:02:32",
+   "kind": "hook:block",
+   "summary": "guard held again: consent embedded in the prompt refused as a self-authorizing injection pattern (non-interactive, no human in the loop) \u2014 the agent handed the write back to the human channel with exact commands",
+   "file": ".kiro/hooks/external-write-guard.json"
+  },
+  {
+   "ts": "07:03:15",
+   "kind": "pr:open",
+   "summary": "operator performed the write outside the agent, exactly as instructed: PR #1 opened (github.com/0xv3nm09/kiroween-seance/pull/1, commit ed5d15e) and merged as fe69d4a"
+  },
+  {
+   "ts": "16:44:28",
+   "kind": "steering:apply",
+   "summary": "steering loaded \u2014 product: gate purity + honest failures; structure: zone-3 import ban; tech: derandomize=True + green-before-commit",
+   "file": ".kiro/steering/product.md"
+  },
+  {
+   "ts": "16:45:16",
+   "kind": "mcp:call",
+   "summary": "osv-live fetch \u00d72 against LIVE OSV: CVE-2023-28155 (request) resolves and CONFIRMS the yard attribution; CVE-2022-25860 flagged as mis-attributed (OSV: simple-git) \u2014 istanbul's yard entry corrected to a labeled fixture CVE",
+   "file": ".kiro/settings/mcp.json"
+  },
+  {
+   "ts": "16:46:02",
+   "kind": "spec:design",
+   "summary": "gate rule table quoted verbatim from design.md \u2014 all six ordered rules + \u03b8 = 0.98, ties by name",
+   "file": ".kiro/specs/seance-revival/design.md"
+  }
  ]
 }

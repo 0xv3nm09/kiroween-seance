@@ -3,12 +3,16 @@
   "ecosystem": "npm",
   "latest_version": "0.4.5",
   "license": "BSD-3-Clause",
-  "summary": "The original JS code coverage tool. Superseded by nyc, which still carries its corpse inside.",
+  "summary": "The original JS code coverage tool. Superseded by nyc, which still carries its corpse inside. Catalog entry with illustrative security metadata (fixture CVE, labeled); real dead-ness: last release Jan 2016.",
   "last_release": "2016-01-18",
   "deprecation_notice": "istanbul is unmaintained; use nyc.",
   "dependents": 210000,
   "open_cves": 1,
-  "cve_ids": ["CVE-2022-25860"],
+  "cve_ids": [
+    "CVE-2026-00077"
+  ],
   "months_dead": 130,
-  "mal_advisories": []
+  "mal_advisories": [],
+  "fixture_cve": true,
+  "correction": "2026-12-01: a Kiro agent auditing the yard against live OSV flagged the previous attribution (CVE-2022-25860) as wrong \u2014 OSV maps that id to simple-git, not istanbul. Replaced with a clearly-labeled fixture CVE per the measured-vs-fixture convention."
 }
