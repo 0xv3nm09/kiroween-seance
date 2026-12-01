@@ -414,6 +414,35 @@
   }
 
   /* ── feature map cards ── */
+  /* ---------- event trace: the event's own evidence, not just the file ---------- */
+  function eventTrace(ev) {
+    var sections = [];
+    var raw = { ts: ev.ts, kind: ev.kind, summary: ev.summary,
+                file: ev.file || null, session: ev.session || null,
+                window: ev.window || null, transcript: ev.transcript || null };
+    sections.push({ heading: "recorded event — raw", json: raw });
+    if (ev.log && ev.log.length) {
+      sections.push({ heading: "kiro cli transcript — verbatim lines",
+                      body: '<pre class="codebox">' + esc(ev.log.join("\n")) + "</pre>" });
+    }
+    if (ev.file && byPath[ev.file] && byPath[ev.file].content != null) {
+      sections.push({ heading: "the .kiro file behind this event — " + ev.file,
+                      body: '<pre class="codebox">' + esc(byPath[ev.file].content) + "</pre>" });
+    }
+    sections.push({ heading: "provenance", body:
+      "<p>session: <strong>" + esc(ev.session || "—") + "</strong> · captured window: " +
+      esc(ev.window ? ev.window.start + " → " + ev.window.end + " UTC" : "—") +
+      " · raw transcript: <span class='mono'>" + esc(ev.transcript || "operator action") +
+      "</span><br>the page renders only what the transcript contains — if an event didn't happen, " +
+      "it isn't in the file, so it can't be on the page.</p>" });
+    window.SeanceTrace.open({
+      title: ev.kind + " · " + (ev.ts || ""),
+      kicker: ev.summary,
+      evidenceId: "kiro-ev:" + ev.ts + ":" + ev.kind,
+      sections: sections
+    });
+  }
+
   var CAP_TARGETS = {
     crew: { title: "Crew · 3 seats", paths: ["src/seance/crew/", "src/seance/seats/"],
              note: "The seats are language-only: they draft candidates. Oracle, gate, ledger and sandbox are deterministic code the seats cannot influence except through measured artifacts." },
@@ -527,15 +556,16 @@
       row.className = "kw-ev";
       row.style.animationDelay = (i * 0.12) + "s";
       var fileLine = ev.file ? '<span class="file">' + esc(ev.file) + "</span>" : "";
-      var trace = (ev.file && byPath[ev.file]) || (ev.ref && byPath[ev.ref])
-        ? '<button class="trace-btn" data-kw-path="' + esc(ev.file || ev.ref) + '">trace →</button>'
-        : "";
+      var trace = '<button class="trace-btn" data-kw-ev="' + i + '">trace ⤢</button>';
       row.innerHTML =
         '<span class="ts">' + esc(ev.ts || "") + "</span>" +
         '<span class="kind ' + (KIND_CLASS[ev.kind] || "k-spec") + '">' + esc(ev.kind || "event") + "</span>" +
         '<span class="sum">' + esc(ev.summary || "") + fileLine + "</span>" +
         trace;
       tl.appendChild(row);
+      row.querySelector(".trace-btn").addEventListener("click", function () {
+        eventTrace(events[+this.getAttribute("data-kw-ev")]);
+      });
     });
   }
 
@@ -548,7 +578,7 @@
       document.getElementById("kw-tree-counts").textContent =
         doc.file_count + " files, " + doc.total_bytes + " bytes of committed Kiro artifacts:";
       renderTree(doc.files);
-      return fetch("kiro-activity.json").then(function (r) {
+      return fetch("kiro-activity.json?t=" + Date.now()).then(function (r) {
         return r.ok ? r.json() : null;
       }).catch(function () { return null; });
     })

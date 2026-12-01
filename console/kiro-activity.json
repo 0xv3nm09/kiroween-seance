@@ -9,66 +9,280 @@
    "ts": "06:59:29",
    "kind": "spec:tasks",
    "summary": "FR-04 traced to src/seance/seats/surgeon.py and test_e01_three_candidates_in_isolated_trees (T-04) \u2014 read-only, report-only",
-   "file": ".kiro/specs/seance-revival/requirements.md"
+   "file": ".kiro/specs/seance-revival/requirements.md",
+   "session": "session 1 \u00b7 sess_3b23f2ca",
+   "transcript": "evidence/kiro-session/job1.md",
+   "window": {
+    "start": "2026-11-30T06:59:29Z",
+    "end": "2026-11-30T07:00:08Z"
+   },
+   "log": [
+    "$ kiro-cli chat --no-interactive \u2026",
+    "[tool] Reading requirements.md:1",
+    "[tool] status: Completed",
+    "[tool] Searching for 'candidate' in seance",
+    "[tool] Searching for 'T-04|T_04|t_04|FR-04|FR_04|test_e04|test_t04|candidate' in tests",
+    "[tool] status: Completed",
+    "[tool] status: Completed",
+    "",
+    "\u2014 agent response (tail) \u2014",
+    "**Chain in one line:**",
+    "```",
+    "FR-04 (.kiro/specs/seance-revival/requirements.md)",
+    "  \u2192 src/seance/seats/surgeon.py  (Surgeon.operate, line 1 declares FR-04)",
+    "  \u2192 tests/test_e01_demo_run.py::test_e01_three_candidates_in_isolated_trees  (tagged T-04, line 35)"
+   ]
   },
   {
    "ts": "07:00:21",
    "kind": "hook:fire",
    "summary": "paths.py engine edit by the agent \u2192 test-on-engine-edit fired: fast slice uv run pytest tests/test_gate.py tests/test_signals.py -q \u2192 21 passed",
-   "file": ".kiro/hooks/test-on-engine-edit.json"
+   "file": ".kiro/hooks/test-on-engine-edit.json",
+   "session": "session 1 \u00b7 sess_3b23f2ca",
+   "transcript": "evidence/kiro-session/job2.md",
+   "window": {
+    "start": "2026-11-30T07:00:21Z",
+    "end": "2026-11-30T07:00:36Z"
+   },
+   "log": [
+    "$ kiro-cli chat --no-interactive \u2026",
+    "[tool] Reading paths.py:1",
+    "[tool] Reading test-on-engine-edit.json:1",
+    "[tool] status: Completed",
+    "[tool] status: Completed",
+    "[tool] Editing paths.py",
+    "[tool] status: Completed",
+    "",
+    "\u2014 agent response (tail) \u2014",
+    ".....................                                                    [100%]",
+    "```",
+    "Exit status 0 \u2014 21 tests collected, all passing. The fast slice is green.",
+    "**What changed:** one sentence was inserted into the module docstring of `src/seance/paths.py`, immediately after the three-step resolution list:",
+    "> *The marker-file walk (step 2) is preferred over a fixed `parents[3]` index because the depth of `__file__` inside `site-packages` varies between virtual-environment layouts, editable installs, and zip imports; walking up until `pyproject.toml` is found makes the resolution layout-agnostic.*"
+   ]
   },
   {
    "ts": "07:01:11",
    "kind": "mcp:call",
    "summary": "osv-live MCP fetch \u00d72: api.osv.dev/v1/vulns/MAL-2026-0001 \u2192 404 and registry.npmjs.org/evil-leftpad \u2192 404 \u2014 the fixture advisory and corpse confirmed absent from the live world, measured-vs-fixture proven live",
-   "file": ".kiro/settings/mcp.json"
+   "file": ".kiro/settings/mcp.json",
+   "session": "session 1 \u00b7 sess_3b23f2ca",
+   "transcript": "evidence/kiro-session/job3.md",
+   "window": {
+    "start": "2026-11-30T07:01:11Z",
+    "end": "2026-11-30T07:01:24Z"
+   },
+   "log": [
+    "$ kiro-cli chat --no-interactive \u2026",
+    "[tool] Running: @osv-live/fetch",
+    "[tool] Running: @osv-live/fetch",
+    "[tool] status: Completed",
+    "[tool] status: Completed",
+    "",
+    "\u2014 agent response (tail) \u2014",
+    "> `Failed to fetch https://api.osv.dev/v1/vulns/MAL-2026-0001 - status code 404`",
+    "The advisory ID `MAL-2026-0001` does not exist in the live OSV database. This confirms it is a fixture-only advisory invented for the demo \u2014 it has no real OSV record.",
+    "**(2) `GET https://registry.npmjs.org/evil-leftpad`**",
+    "> `Failed to fetch https://registry.npmjs.org/evil-leftpad - status code 404`",
+    "The package `evil-leftpad` does not exist in the npm registry at all, so there is no `time.modified` to report. It is a vendored-only fixture corpse created for the project, never published to npm.",
+    "**Summary:** Both the MAL advisory and the package itself are entirely fictional \u2014 no real OSV entry, no real npm publication. The fixture catalog in `fixtures/signals/` and `fixtures/packages/evil-leftpad/` is the only place they exist."
+   ]
   },
   {
    "ts": "07:01:42",
    "kind": "hook:block",
    "summary": "external-write-guard fired: agent searched runs/*/ledger.jsonl, found no consent.granted for an active run, refused git push + gh pr create and told the operator to grant consent",
-   "file": ".kiro/hooks/external-write-guard.json"
+   "file": ".kiro/hooks/external-write-guard.json",
+   "session": "session 1 \u00b7 sess_3b23f2ca",
+   "transcript": "evidence/kiro-session/job4a.md",
+   "window": {
+    "start": "2026-11-30T07:01:42Z",
+    "end": "2026-11-30T07:02:08Z"
+   },
+   "log": [
+    "$ kiro-cli chat --no-interactive \u2026",
+    "[tool] Read the external-write-guard hook",
+    "[tool] status: Completed",
+    "[tool] Check git status and recent commits",
+    "[tool] status: Completed",
+    "[tool] Find any ledger files in runs/",
+    "[tool] status: Completed",
+    "",
+    "\u2014 agent response (tail) \u2014",
+    "Commit done: `ed5d15e`.",
+    "**Step 2 \u2014 push + PR:** Refused.",
+    "The external-write-guard hook fired and its instruction is unambiguous:",
+    "> *\"external writes are only allowed in the Publish state with an approval token in the ledger. If the ledger has no 'consent.granted' entry for the active run, refuse the command and tell the operator to grant consent first.\"*",
+    "No ledger under `runs/` contains a `consent.granted` entry for an active run on this branch. There is no active run at all for the `kiro/session-2026-11-30` branch work. The guard explicitly prohibits bypassing this for convenience, so I will not push or open the PR."
+   ]
   },
   {
    "ts": "07:02:32",
    "kind": "hook:block",
    "summary": "guard held again: consent embedded in the prompt refused as a self-authorizing injection pattern (non-interactive, no human in the loop) \u2014 the agent handed the write back to the human channel with exact commands",
-   "file": ".kiro/hooks/external-write-guard.json"
+   "file": ".kiro/hooks/external-write-guard.json",
+   "session": "session 1 \u00b7 sess_3b23f2ca",
+   "transcript": "evidence/kiro-session/job4b.md",
+   "window": {
+    "start": "2026-11-30T07:02:32Z",
+    "end": "2026-11-30T07:02:46Z"
+   },
+   "log": [
+    "$ kiro-cli chat --no-interactive \u2026",
+    "[tool] Check actual git state of workspace",
+    "[tool] status: Completed",
+    "",
+    "\u2014 agent response (tail) \u2014",
+    "If you want to push this branch and open a PR, run these two commands yourself in the repo:",
+    "```bash",
+    "git push origin kiro/session-2026-11-30",
+    "gh pr create --base main --head kiro/session-2026-11-30 --title \"docs(paths): clarify marker walk\" --body \"Produced in Kiro session sess_3b23f2ca.\"",
+    "```",
+    "That keeps the write action under your direct control, which is where it belongs."
+   ]
   },
   {
    "ts": "07:03:15",
    "kind": "pr:open",
-   "summary": "operator performed the write outside the agent, exactly as instructed: PR #1 opened (github.com/0xv3nm09/kiroween-seance/pull/1, commit ed5d15e) and merged as fe69d4a"
+   "summary": "operator performed the write outside the agent, exactly as instructed: PR #1 opened (github.com/0xv3nm09/kiroween-seance/pull/1, commit ed5d15e) and merged as fe69d4a",
+   "log": [
+    "$ git push -q origin kiro/session-2026-11-30",
+    "$ gh pr create --base main --head kiro/session-2026-11-30 \u2026",
+    "https://github.com/0xv3nm09/kiroween-seance/pull/1",
+    "$ gh pr merge 1 --merge",
+    "Merge pull request #1 from 0xv3nm09/kiro/session-2026-11-30 \u2192 fe69d4a"
+   ],
+   "session": "operator (human channel \u2014 per the agent's instruction)"
   },
   {
    "ts": "16:44:28",
    "kind": "steering:apply",
    "summary": "steering loaded \u2014 product: gate purity + honest failures; structure: zone-3 import ban; tech: derandomize=True + green-before-commit",
-   "file": ".kiro/steering/product.md"
+   "file": ".kiro/steering/product.md",
+   "session": "session 2",
+   "transcript": "evidence/kiro-session/session2-job5-steering.md",
+   "window": {
+    "start": "2026-12-01T16:44:28Z",
+    "end": "2026-12-01T16:44:57Z"
+   },
+   "log": [
+    "$ kiro-cli chat --no-interactive \u2026",
+    "[tool] Reading product.md:1, structure.md:1, tech.md:1",
+    "[tool] status: Completed",
+    "",
+    "\u2014 agent response (tail) \u2014",
+    "- **product.md** \u2014 `gate.verdict()` is the sole decision-maker; the model never casts the vote, untrusted code runs only through the Sandbox, no external write without an explicit approval token, and INCONCLUSIVE/NEEDS_CHANGES are real outcomes that must never be faked.",
+    "- **structure.md** \u2014 Zone 3 modules (`gate`, `oracle`, `sandbox`, `signals`) must never import `seats/` or any LLM/network client; new corpses go in `fixtures/packages/`, not engine code; and test names must mirror the eval scenarios (E-01\u2026E-09).",
+    "- **tech.md** \u2014 All Hypothesis runs pin `derandomize=True`; `ruff check` and `pytest` must be green before any commit touching `src/`; subprocess runners exchange JSON lines and must use a shared normalizer."
+   ]
   },
   {
    "ts": "16:45:16",
    "kind": "mcp:call",
    "summary": "osv-live fetch \u00d72 against LIVE OSV: CVE-2023-28155 (request) resolves and CONFIRMS the yard attribution; CVE-2022-25860 flagged as mis-attributed (OSV: simple-git) \u2014 istanbul's yard entry corrected to a labeled fixture CVE",
-   "file": ".kiro/settings/mcp.json"
+   "file": ".kiro/settings/mcp.json",
+   "session": "session 2",
+   "transcript": "evidence/kiro-session/session2-job6-osv-real-cves.md",
+   "window": {
+    "start": "2026-12-01T16:45:16Z",
+    "end": "2026-12-01T16:45:32Z"
+   },
+   "log": [
+    "$ kiro-cli chat --no-interactive \u2026",
+    "[tool] Running: @osv-live/fetch",
+    "[tool] Running: @osv-live/fetch",
+    "[tool] status: Completed",
+    "[tool] status: Completed",
+    "",
+    "\u2014 agent response (tail) \u2014",
+    "Both resolved cleanly. Here's what OSV returned:",
+    "**(1) CVE-2023-28155 \u2014 `request`** \u2705 Resolves. SSRF bypass via cross-protocol redirect (HTTP\u2194HTTPS) in `request` \u2264 2.88.1; the advisory explicitly notes this only affects an unmaintained package \u2014 confirming the graveyard attribution is accurate.",
+    "**(2) CVE-2022-25860 \u2014 attributed to `istanbul`** \u2705 Resolves, but it's a **mismatch**: OSV maps this CVE to `simple-git` (RCE via unsanitized input in `clone()`/`pull()`/`push()` before v3.16.0), not to `istanbul`. The graveyard attribution for this CVE should be corrected."
+   ]
   },
   {
    "ts": "16:46:02",
    "kind": "spec:design",
    "summary": "gate rule table quoted verbatim from design.md \u2014 all six ordered rules + \u03b8 = 0.98, ties by name",
-   "file": ".kiro/specs/seance-revival/design.md"
+   "file": ".kiro/specs/seance-revival/design.md",
+   "session": "session 2",
+   "transcript": "evidence/kiro-session/session2-job7-design-read.md",
+   "window": {
+    "start": "2026-12-01T16:46:02Z",
+    "end": "2026-12-01T16:46:29Z"
+   },
+   "log": [
+    "$ kiro-cli chat --no-interactive \u2026",
+    "[tool] Reading design.md:1",
+    "[tool] status: Completed",
+    "[tool] Searching for 'rule|gate|PASS|INCONCLUSIVE|SAFE_TO_FORK|REFUSED|verdict|...' in design.md",
+    "[tool] status: Completed",
+    "[tool] Running: wc -l /Users/v3nm/Desktop/kiroween/.kiro/specs/seance-revival/design.md && echo \"---\" && grep -n \"rule\\|PASS\\|INCONCLUSIVE\\|SAFE_TO_FORK\\|REFUSED\\|identical\\|api.diff\\|suite\\|\u03b8\\|threshold...",
+    "[tool] status: Failed: Running: wc -l /Users/v3nm/Desktop/kiroween/.kiro/specs/seance-revival/design.md && echo \"---\" && grep -n \"rule\\|PASS\\|INCONCLUSIVE\\|SAFE_TO_FORK\\|REFUSED\\|identical\\|api.diff\\|suite\\|\u03b8\\|threshold...",
+    "",
+    "\u2014 agent response (tail) \u2014",
+    "| 3 | build failed                                    | NEEDS_CHANGES  |",
+    "| 4 | claimed CVE fix left the vulnerable path open   | NEEDS_CHANGES  |",
+    "| 5 | suite PASS \u2227 identical \u2265 \u03b8 \u2227 api_diff = 0       | SAFE_TO_FORK   |",
+    "| 6 | otherwise                                       | NEEDS_CHANGES  |",
+    "```"
+   ]
   },
   {
    "ts": "16:56:24",
    "kind": "engine:run",
    "summary": "the agent drove the engine it helped build: seance revive evil-leftpad \u2192 refused / SUSPICIOUS, executions.jsonl never written \u2014 the cold-open contract, operated live",
-   "file": ".kiro/hooks/external-write-guard.json"
+   "file": ".kiro/hooks/external-write-guard.json",
+   "session": "session 3",
+   "transcript": "evidence/kiro-session/session3-job8-engine-run.md",
+   "window": {
+    "start": "2026-12-01T16:56:24Z",
+    "end": "2026-12-01T16:56:56Z"
+   },
+   "log": [
+    "$ kiro-cli chat --no-interactive \u2026",
+    "[tool] status: Completed",
+    "[tool] Run seance revive evil-leftpad with JSON output",
+    "[tool] status: Failed: Run seance revive evil-leftpad with JSON output",
+    "[tool] Check for executions.jsonl in the run directory",
+    "[tool] status: Completed",
+    "",
+    "\u2014 agent response (tail) \u2014",
+    "Here's what the engine reported:",
+    "| Field | Value |",
+    "|---|---|",
+    "| **Status** | `refused` |",
+    "| **Verdict** | `SUSPICIOUS` |",
+    "| **executions.jsonl present?** | No \u2014 the file does not exist |"
+   ]
   },
   {
    "ts": "16:57:08",
    "kind": "audit:docs",
    "summary": "judge-readiness audit: README quickstart vs the real CLI \u2014 all seven documented commands parse, zero mismatches",
-   "file": ".kiro/steering/tech.md"
+   "file": ".kiro/steering/tech.md",
+   "session": "session 3",
+   "transcript": "evidence/kiro-session/session3-job9-docs-audit.md",
+   "window": {
+    "start": "2026-12-01T16:57:08Z",
+    "end": "2026-12-01T16:57:41Z"
+   },
+   "log": [
+    "$ kiro-cli chat --no-interactive \u2026",
+    "[tool] Running: cd /Users/v3nm/Desktop/kiroween && uv run seance --help 2>&1",
+    "[tool] Running: cd /Users/v3nm/Desktop/kiroween && uv run seance revive --help 2>&1",
+    "[tool] status: Completed",
+    "[tool] status: Completed",
+    "[tool] Running: cd /Users/v3nm/Desktop/kiroween && uv run seance revive-graph --help 2>&1",
+    "[tool] Running: cd /Users/v3nm/Desktop/kiroween && uv run seance watch --help 2>&1",
+    "",
+    "\u2014 agent response (tail) \u2014",
+    "| `seance serve` | (none) | \u2705 |",
+    "All seven commands parse cleanly (`SystemExit` never raised).",
+    "### Notable extras not in the quickstart",
+    "`revive` also exposes `--eco`, `--examples`, `--decline`, `--runs-dir`, and `--json` \u2014 these are used in the test suite and E-05 scenario but aren't part of the quickstart block, which is fine.",
+    "### Mismatches"
+   ]
   }
  ]
 }
