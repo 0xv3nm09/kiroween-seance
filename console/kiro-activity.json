@@ -1,8 +1,8 @@
 {
  "generated": "2026-11-30T07:04:30Z",
- "captured": "two real Kiro CLI sessions \u2014 kiro-cli 3.7.1, sessions sess_3b23f2ca (2026-11-30) and session 2 (2026-12-01), transcribed from the live transcripts in evidence/kiro-session/",
+ "captured": "three real Kiro CLI sessions \u2014 kiro-cli 3.7.1: sess_3b23f2ca (2026-11-30), session 2 (2026-12-01 16:44 UTC), session 3 (2026-12-01 16:56 UTC) \u2014 transcribed from the live transcripts in evidence/kiro-session/",
  "session_id": "sess_3b23f2ca",
- "sessions": 2,
+ "sessions": 3,
  "timezone": "UTC",
  "events": [
   {
@@ -57,6 +57,18 @@
    "kind": "spec:design",
    "summary": "gate rule table quoted verbatim from design.md \u2014 all six ordered rules + \u03b8 = 0.98, ties by name",
    "file": ".kiro/specs/seance-revival/design.md"
+  },
+  {
+   "ts": "16:56:24",
+   "kind": "engine:run",
+   "summary": "the agent drove the engine it helped build: seance revive evil-leftpad \u2192 refused / SUSPICIOUS, executions.jsonl never written \u2014 the cold-open contract, operated live",
+   "file": ".kiro/hooks/external-write-guard.json"
+  },
+  {
+   "ts": "16:57:08",
+   "kind": "audit:docs",
+   "summary": "judge-readiness audit: README quickstart vs the real CLI \u2014 all seven documented commands parse, zero mismatches",
+   "file": ".kiro/steering/tech.md"
   }
  ]
 }
