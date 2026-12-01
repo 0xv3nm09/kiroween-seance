@@ -23,3 +23,9 @@ scripts/.seed-runs/
 
 # local-only material (never public): strategy docs, reviews, reminders
 /local/
+
+# runtime-audit scratch + stray tool artifacts (never ship)
+/.audit-snap*.tgz
+/.console-snapshot.tgz
+/.engine-snap.tgz
+/.voicetmp/
