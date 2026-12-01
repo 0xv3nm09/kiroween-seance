@@ -243,18 +243,19 @@
         <span class="kw-crit">Technological Implementation · 20% of the score</span>
       </div>
 
-      <!-- ══ session timeline — replay of a recorded session, or the honest empty state ══ -->
+      <!-- ══ session timeline — replay of the recorded sessions ══ -->
       <section class="kw-sec" id="session" aria-label="Kiro session timeline">
         <p class="kw-sec-eyebrow">The session timeline</p>
-        <h2 class="kw-sec-h">A recorded Kiro session, <span class="hl">replayed.</span></h2>
+        <h2 class="kw-sec-h">Three recorded Kiro sessions, <span class="hl">replayed.</span></h2>
         <p class="kw-sec-p">
-          The same contract as <strong>seed.json</strong>: a capture of real logged events, streamed
-          back on load. Never a live socket — if an event didn't happen in the session, it isn't in
-          the file, so it can't be on the page.
+          The same contract as <strong>seed.json</strong>: captures of real logged events —
+          <strong>three sessions to date, 11 events</strong> — streamed back on load. Never a live
+          socket — if an event didn't happen in a session, it isn't in the file, so it can't be on
+          the page.
         </p>
         <div class="kw-session">
           <div class="kw-session-head">
-            <span class="l"><span class="dot"></span>KIRO SESSION · seance-revival</span>
+            <span class="l"><span class="dot"></span>KIRO SESSIONS · seance-revival · 3 RECORDED</span>
             <span class="kw-session-chip" id="kw-session-status">loading…</span>
           </div>
           <div class="kw-tl" id="kw-timeline"></div>
@@ -343,9 +344,9 @@
           <div class="kw-hcard">
             <span class="t rec">◐ recorded-real</span>
             <p>The <strong>session timeline</strong> — it streams from
-            <strong>kiro-activity.json</strong>, a capture of one real Kiro session's logged events
-            (timestamps included). Until that capture lands, the empty state below is the honest
-            UI.</p>
+            <strong>kiro-activity.json</strong>, captures of real Kiro sessions' logged events
+            (<strong>three sessions · 11 events</strong>, timestamps included; raw transcripts
+            archived in <strong>evidence/kiro-session/</strong>).</p>
           </div>
           <div class="kw-hcard">
             <span class="t never">○ never faked</span>

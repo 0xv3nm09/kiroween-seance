@@ -23,6 +23,7 @@ Kiroween 2026 · Category **Resurrection** · MIT · Python 3.12 + Node 26 ·
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-26-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Kiro](https://img.shields.io/badge/built%20with-Kiro-blueviolet?style=flat-square)
+![Kiro sessions](https://img.shields.io/badge/Kiro%20sessions-3%20recorded%20%C2%B7%2011%20events-2ea44f?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)
 ![Kiroween](https://img.shields.io/badge/Kiroween%202026-Resurrection-orange?style=flat-square)
 
@@ -137,6 +138,10 @@ Generated from live executions — see
 - ✅ **Every verdict type has a recorded run** — SAFE_TO_FORK · REFUSED ·
   DECLINED · NEEDS_CHANGES (no safe draft exists) · INCONCLUSIVE (unjudgeable
   corpse) · watch sweep — the honest failures are demonstrated, not just unit-tested
+- ✅ **Kiro usage is recorded, not claimed** — 3 real Kiro sessions · 11 timeline
+  events (spec · steering · hooks firing and holding · MCP · agent-driven
+  engine run · consent-gated PR), streaming on the console's **Kiro at Work**
+  page; transcripts archived in `evidence/kiro-session/`
 - ✅ **Offline and deterministic** — 0 API credits, **0 model tokens in the
   verdict path**; all 11 recorded séances cost 3.94 s of engine time, and they
   replay identically on any machine
