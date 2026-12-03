@@ -346,7 +346,7 @@
             <p>The <strong>session timeline</strong> — it streams from
             <strong>kiro-activity.json</strong>, captures of real Kiro sessions' logged events
             (<strong>three sessions · 11 events</strong>, timestamps included; raw transcripts
-            archived in <strong>evidence/kiro-session/</strong>).</p>
+            archived in <strong>evidence/kiro-session/</strong>, and served beside this page so every one opens: <a class="mono" href="evidence-kiro/job1.md" target="_blank" rel="noopener">evidence-kiro/</a>).</p>
           </div>
           <div class="kw-hcard">
             <span class="t never">○ never faked</span>
@@ -414,6 +414,13 @@
   }
 
   /* ── feature map cards ── */
+  /* The canonical archive is evidence/kiro-session/ at the repo root, which GitHub
+     Pages does not deploy (only console/ is). The same bytes ship in console/evidence-kiro/
+     so the transcript is reachable from the deployed site; the label keeps the repo path. */
+  function transcriptHref(t) {
+    return "evidence-kiro/" + String(t).split("/").pop();
+  }
+
   /* ---------- event trace: the event's own evidence, not just the file ---------- */
   function eventTrace(ev) {
     var sections = [];
@@ -422,8 +429,13 @@
                 window: ev.window || null, transcript: ev.transcript || null };
     sections.push({ heading: "recorded event — raw", json: raw });
     if (ev.log && ev.log.length) {
-      sections.push({ heading: "kiro cli transcript — verbatim lines",
-                      body: '<pre class="codebox">' + esc(ev.log.join("\n")) + "</pre>" });
+      var full = ev.transcript
+        ? '<p class="sub-note">Excerpt. Full transcript: <a class="mono" href="' +
+          esc(transcriptHref(ev.transcript)) + '" target="_blank" rel="noopener">' +
+          esc(ev.transcript) + '</a></p>'
+        : "";
+      sections.push({ heading: "kiro cli transcript — verbatim excerpt",
+                      body: '<pre class="codebox">' + esc(ev.log.join("\n")) + "</pre>" + full });
     }
     if (ev.file && byPath[ev.file] && byPath[ev.file].content != null) {
       sections.push({ heading: "the .kiro file behind this event — " + ev.file,
@@ -432,8 +444,11 @@
     sections.push({ heading: "provenance", body:
       "<p>session: <strong>" + esc(ev.session || "—") + "</strong> · captured window: " +
       esc(ev.window ? ev.window.start + " → " + ev.window.end + " UTC" : "—") +
-      " · raw transcript: <span class='mono'>" + esc(ev.transcript || "operator action") +
-      "</span><br>the page renders only what the transcript contains — if an event didn't happen, " +
+      " · raw transcript: " + (ev.transcript
+        ? "<a class='mono' href='" + esc(transcriptHref(ev.transcript)) +
+          "' target='_blank' rel='noopener'>" + esc(ev.transcript) + "</a>"
+        : "<span class='mono'>operator action</span>") +
+      "<br>the page renders only what the transcript contains — if an event didn't happen, " +
       "it isn't in the file, so it can't be on the page.</p>" });
     window.SeanceTrace.open({
       title: ev.kind + " · " + (ev.ts || ""),
