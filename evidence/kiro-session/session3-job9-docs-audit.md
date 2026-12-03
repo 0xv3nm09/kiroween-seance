@@ -1,17 +1,17 @@
-[tool] Running: cd /Users/v3nm/Desktop/kiroween && uv run seance --help 2>&1
-[tool] Running: cd /Users/v3nm/Desktop/kiroween && uv run seance revive --help 2>&1
+[tool] Running: cd <repo> && uv run seance --help 2>&1
+[tool] Running: cd <repo> && uv run seance revive --help 2>&1
 [tool] status: Completed
 [tool] status: Completed
-[tool] Running: cd /Users/v3nm/Desktop/kiroween && uv run seance revive-graph --help 2>&1
-[tool] Running: cd /Users/v3nm/Desktop/kiroween && uv run seance watch --help 2>&1
-[tool] Running: cd /Users/v3nm/Desktop/kiroween && uv run seance serve --help 2>&1
+[tool] Running: cd <repo> && uv run seance revive-graph --help 2>&1
+[tool] Running: cd <repo> && uv run seance watch --help 2>&1
+[tool] Running: cd <repo> && uv run seance serve --help 2>&1
 [tool] status: Completed
 [tool] status: Completed
 [tool] status: Completed
 Now let me do a quick dry-run parse of each documented command to verify the argument combinations are accepted (exit-code check only, no actual execution):
-[tool] Running: cd /Users/v3nm/Desktop/kiroween && python -c " import sys sys.argv = ['seance', 'revive', 'evil-leftpad'] from seance.cli import build_parser p = build_parser() ns = p.parse_args(['revive'...
+[tool] Running: cd <repo> && python -c " import sys sys.argv = ['seance', 'revive', 'evil-leftpad'] from seance.cli import build_parser p = build_parser() ns = p.parse_args(['revive'...
 [tool] status: Completed
-[tool] Running: cd /Users/v3nm/Desktop/kiroween && uv run python -c " from seance.cli import build_parser p = build_parser() cmds = [ ['revive', 'evil-leftpad'], ['revive', 'docopt', '--yes'], ['reviv...
+[tool] Running: cd <repo> && uv run python -c " from seance.cli import build_parser p = build_parser() cmds = [ ['revive', 'evil-leftpad'], ['revive', 'docopt', '--yes'], ['reviv...
 [tool] status: Completed
 All seven quickstart commands parse without error. Here's the full picture:
 

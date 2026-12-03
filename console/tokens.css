@@ -1477,3 +1477,38 @@ table.dashboard-table tbody tr:hover {
 .persona-card p a:hover {
   color: var(--cyan);
 }
+
+/* ══ MOBILE OVERFLOW FIX — audit 2026-12-01 ══════════════════════════
+   Before: every page laid out ~1440px wide inside a 390px viewport.
+   Cause 1 (page level): .rail-nav had overflow-x:auto but no min-width:0,
+     so as a flex/grid child its automatic minimum size was its content
+     size — it grew and dragged .main with it.
+   Cause 2 (content level): nowrap spans in .top-bar/.m-hero-top and
+     table{min-width:420px} set a min-content floor on .wrap. */
+@media (max-width: 880px) {
+  html, body { overflow-x: hidden; }
+  .shell { grid-template-columns: minmax(0, 1fr) !important; }
+  .rail, .main { min-width: 0 !important; max-width: 100% !important; }
+  .rail-nav, nav[role="tablist"] { min-width: 0 !important; max-width: 100% !important; }
+  .main .content, .wrap { min-width: 0 !important; }
+  /* ROOT CAUSE: .wrap has margin:0 auto; an auto cross-axis margin on a
+     flex item disables stretch, so .wrap sized to its content's min-content
+     width (up to 1248px) instead of the container. width:100% restores it. */
+  .wrap { width: 100% !important; }
+
+  /* let the horizontal rows wrap instead of setting a width floor */
+  .top-bar, .m-hero-top, .m-chips, .m-ctas, .m-spec-head,
+  .grid-tools, .m-kpis, .m-foot { flex-wrap: wrap !important; }
+  .top-bar > *, .m-hero-top > * { min-width: 0 !important; }
+  .top-bar .l, .m-hero-top .l, .m-spec-head .l { white-space: normal !important; }
+  .m-hero-left, .m-hero-right, .m-specimen, .m-card { min-width: 0 !important; }
+
+  /* long mono strings (paths, hashes, commands) break instead of pushing */
+  pre, code, .mono, .file, .path { overflow-wrap: anywhere; word-break: break-word; }
+  .file, .path { white-space: normal !important; }
+  pre { overflow-x: auto; }
+
+  /* tables scroll inside their own box */
+  table { min-width: 0 !important; display: block; overflow-x: auto;
+          white-space: nowrap; }
+}

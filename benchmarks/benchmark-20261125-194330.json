@@ -28,7 +28,7 @@
    "headline": "Booby-trapped corpse refused on 5 exhume findings \u2014 never executed",
    "ranAt": "2026-11-25T19:43:25+00:00",
    "runId": "evil-leftpad-20261125-194325-954c11",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/evil-leftpad-20261125-194325-954c11"
+   "run_dir": "<repo>/scripts/.bench-runs/evil-leftpad-20261125-194325-954c11"
   },
   {
    "name": "pypi:docopt",
@@ -46,7 +46,7 @@
    "headline": "docopt revived at 100.0% identical \u2014 the proof decides what ships",
    "ranAt": "2026-11-25T19:43:25+00:00",
    "runId": "docopt-20261125-194325-8c3f58",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/docopt-20261125-194325-8c3f58"
+   "run_dir": "<repo>/scripts/.bench-runs/docopt-20261125-194325-8c3f58"
   },
   {
    "name": "pypi:docopt",
@@ -64,7 +64,7 @@
    "headline": "Proof passed, consent declined \u2014 nothing shipped, decline on the ledger",
    "ranAt": "2026-11-25T19:43:26+00:00",
    "runId": "docopt-20261125-194325-252119",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/docopt-20261125-194325-252119"
+   "run_dir": "<repo>/scripts/.bench-runs/docopt-20261125-194325-252119"
   },
   {
    "name": "pypi:mathbox",
@@ -82,7 +82,7 @@
    "headline": "Vulnerable path closed with proof; a 100%-identical non-fix is refused",
    "ranAt": "2026-11-25T19:43:26+00:00",
    "runId": "mathbox-20261125-194326-93368f",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/mathbox-20261125-194326-93368f"
+   "run_dir": "<repo>/scripts/.bench-runs/mathbox-20261125-194326-93368f"
   },
   {
    "name": "npm:request",
@@ -100,7 +100,7 @@
    "headline": "request@2.88.2 proven on Node 26 \u2014 era shim retired, bytes frozen",
    "ranAt": "2026-11-25T19:43:29+00:00",
    "runId": "request-20261125-194326-3e6508",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/request-20261125-194326-3e6508"
+   "run_dir": "<repo>/scripts/.bench-runs/request-20261125-194326-3e6508"
   },
   {
    "name": "pypi:docopt",
@@ -118,7 +118,7 @@
    "headline": "Blast-radius-ranked target revived \u2014 triage to proof in one command",
    "ranAt": "2026-11-25T19:43:30+00:00",
    "runId": "docopt-20261125-194329-e923c1",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/docopt-20261125-194329-e923c1"
+   "run_dir": "<repo>/scripts/.bench-runs/docopt-20261125-194329-e923c1"
   },
   {
    "name": "pypi:mathbox",
@@ -136,7 +136,7 @@
    "headline": "mathbox proven before its dependents (inherited fixes flow up)",
    "ranAt": "2026-11-25T19:43:30+00:00",
    "runId": "mathbox-20261125-194330-8b4b31",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/mathbox-20261125-194330-8b4b31"
+   "run_dir": "<repo>/scripts/.bench-runs/mathbox-20261125-194330-8b4b31"
   },
   {
    "name": "pypi:mathbox-cli",
@@ -154,7 +154,7 @@
    "headline": "mathbox-cli proven before its dependents (inherited fixes flow up)",
    "ranAt": "2026-11-25T19:43:30+00:00",
    "runId": "mathbox-cli-20261125-194330-b1effc",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/mathbox-cli-20261125-194330-b1effc"
+   "run_dir": "<repo>/scripts/.bench-runs/mathbox-cli-20261125-194330-b1effc"
   },
   {
    "name": "watchlist-sweep",
@@ -172,7 +172,7 @@
    "headline": "swept 5 watched deps \u2014 0 newly-dead staged",
    "ranAt": "2026-11-25T19:43:30+00:00",
    "runId": "watch-20261125-194330",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/watch"
+   "run_dir": "<repo>/scripts/.bench-runs/watch"
   }
  ]
 }

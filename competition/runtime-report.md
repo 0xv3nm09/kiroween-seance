@@ -50,7 +50,7 @@ Generated **2026-11-30T10:57:44+00:00** by `scripts/runtime_audit.py` — real A
 | `  consent gate reached (engine paused)` | PASS | FR-10 pause observed |
 | `  POST consent approve` | PASS | 200 |
 | `  safe-to-fork + survivor candidate/c` | PASS | safe-to-fork / candidate/c |
-  *json log:* `{"run_id": "docopt-20261130-105744-b6af37", "target": "pypi:docopt", "status": "safe-to-fork", "verdict": "SAFE_TO_FORK", "survivor": "candidate/c", "scorecards": {"candidate/a": 0.0, "candidate/b": 0.5, "candidate/c": 1.0}, "pr": "/Users/v3nm/Desktop/kiroween/scripts/.runtime-audit-runs/docopt-2026 …`
+  *json log:* `{"run_id": "docopt-20261130-105744-b6af37", "target": "pypi:docopt", "status": "safe-to-fork", "verdict": "SAFE_TO_FORK", "survivor": "candidate/c", "scorecards": {"candidate/a": 0.0, "candidate/b": 0.5, "candidate/c": 1.0}, "pr": "<repo>/scripts/.runtime-audit-runs/docopt-2026 …`
 | `  evidence PR serves with all four artifacts` | PASS | 200; missing: none |
 | `  hash-chained ledger verifies` | PASS | runs/docopt-20261130-105744-b6af37 |
 

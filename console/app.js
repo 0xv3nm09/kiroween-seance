@@ -362,7 +362,7 @@
     var statusLine = result.status
       ? '<p class="sub-note">run status: <span class="mono">' + result.status + "</span>" +
         (result.verdict ? " · gate verdict: <span class='mono'>" + result.verdict + "</span>" : "") +
-        (result.pr ? ' · <a class="mono" style="color:var(--cyan)" href="runs/' + snap.run_id + '/pr/PULL_REQUEST.md">evidence PR</a>' : "") +
+        (result.pr ? ' · <a class="mono" style="color:var(--cyan)" href="' + (/^evidence-pr\//.test(result.pr) ? result.pr : "runs/" + snap.run_id + "/pr/PULL_REQUEST.md") + '">evidence PR</a>' : "") +
         "</p>"
       : '<p class="sub-note">séance in progress …</p>';
     $("autopsy-body").innerHTML =

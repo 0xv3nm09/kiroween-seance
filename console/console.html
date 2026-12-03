@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Séance — Live Console</title>
-<link rel="stylesheet" href="tokens.css?v=12">
+<link rel="stylesheet" href="tokens.css?v=13">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 </head>
@@ -91,7 +91,7 @@
     </nav>
 
     <div class="foot">
-      <span class="status-pill"><span class="dot"></span>ENGINE READY · 120 TESTS</span>
+      <span class="status-pill"><span class="dot"></span>120 TESTS PASSING</span>
       <p class="note">θ = 0.98 · retry budget 2<br>ledger: sha256-chained<br>sandbox: dummy · no-net</p>
     </div>
   </aside>
@@ -177,7 +177,7 @@
         <section role="tabpanel" id="p-map" aria-labelledby="t-map" hidden>
           <p class="lead" style="margin-bottom:16px">Some tools are dead only because their dependencies died first. Séance resurrects the whole graveyard <b>bottom-up</b> — each node revived and proven before the one that leans on it. <b>FR-09 is built</b> — <span class="mono" style="font-size:.72rem;color:var(--cyan)">seance revive-graph mathbox-stack</span> proves the 2-node stack end-to-end; the diagram below is the illustrative multi-node map. Click a node to open its séance.</p>
           <div class="mapbox">
-          <svg class="map-svg" viewBox="0 0 800 360" width="100%" height="auto" role="img" aria-label="Dependency graveyard map: bottom-up recovery flow">
+          <svg class="map-svg" viewBox="0 0 800 360" width="100%" style="height:auto" role="img" aria-label="Dependency graveyard map: bottom-up recovery flow">
   <defs>
     <pattern id="dot-grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="12" cy="12" r="0.8" fill="rgba(255, 255, 255, 0.05)"/>
@@ -320,7 +320,7 @@
   <span><b>LEDGER</b> sha256-chained</span>
 </div>
 
-<script src="page.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="page.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
