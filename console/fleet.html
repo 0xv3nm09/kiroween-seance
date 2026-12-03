@@ -113,6 +113,8 @@
         <span class="spacer"></span>
         <button class="btn ghost" id="csv">export CSV</button>
       </div>
+      <div class="stats" id="fstats"></div>
+
       <div class="scroll">
         <table id="board">
           <thead><tr><th>package</th><th>eco</th><th>state</th><th>blast radius</th><th>staged run</th><th>note</th><th>⤢</th></tr></thead>
@@ -131,11 +133,35 @@
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function fmt(n){ if(n>=1e6) return (n/1e6).toFixed(1)+"M"; if(n>=1e3) return (n/1e3).toFixed(n>=1e5?0:1)+"k"; return String(n); }
   var sweep = null;
+  var yard = [];
 
   function statePill(s) {
     if (s === "newly-dead") return '<span class="vpill susp">⚑ newly-dead — staged</span>';
     if (s === "alive") return '<span class="vpill safe">✓ alive</span>';
     return '<span class="vpill incon">· still-dead</span>';
+  }
+
+
+  function sFmt(n){ n=Number(n)||0;
+    return n>=1e9?(n/1e9).toFixed(1)+"B":n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"k":String(n); }
+  function sTile(k,v,s,tone){ return '<div class="stat'+(tone==="hero"?" hero":"")+'"><p class="k">'+k+
+    '</p><p class="v">'+v+'</p><p class="s '+(tone&&tone!=="hero"?tone:"neu")+'">'+s+'</p></div>'; }
+
+  function fleetStats(){
+    var f = sweep.findings || [], y = yard || [];
+    var alive = f.filter(function(x){ return x.state === "alive"; }).length;
+    var still = f.filter(function(x){ return x.state === "still-dead"; }).length;
+    var fresh = f.filter(function(x){ return x.state === "newly-dead"; }).length;
+    var staged = f.filter(function(x){ return x.staged_run; }).length;
+    var blast = y.reduce(function(a,c){ return a + (c.blast_radius||0); }, 0);
+    document.getElementById("fstats").innerHTML =
+      sTile("Packages under watch", String(f.length), alive+" alive · "+still+" still dead", "hero") +
+      sTile("Transitions this sweep", String(fresh),
+            "staging fires only on alive→dead — T-12 proves the negative", fresh?"warn":"neu") +
+      sTile("Runs staged", String(staged),
+            staged ? "waiting in runs/ for the crew" : "nothing to stage — no transition caught", staged?"up":"neu") +
+      sTile("Yard behind the watch", String(y.length),
+            sFmt(blast)+" combined blast radius if these go unfixed", "warn");
   }
 
   function render() {
@@ -182,7 +208,9 @@
 
   fetch("seed.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (seed) {
     sweep = seed.watch;
+    yard = seed.catalog || [];
     render();
+    fleetStats();
   }).catch(function () {
     document.getElementById("rows").innerHTML = '<tr><td colspan="7">no snapshot data available</td></tr>';
   });

@@ -108,6 +108,8 @@
         <h2>The wall of proven revivals</h2>
         <p class="lead">Every card is a real revival with its receipt: the survivor, the identical-%, what closed. Click a card for its full evidence — scorecards, containment, the hash-chained ledger. (UC-15 vision: a public registry the ecosystem builds on — seeded here with real runs.)</p>
       </div>
+      <div class="stats" id="mstats"></div>
+
       <div class="ucs" id="wall"></div>
     </div>
   </div>
@@ -119,7 +121,32 @@
   "use strict";
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function grade(p){ return p >= 0.999 ? "A+" : p >= 0.99 ? "A" : p >= 0.98 ? "A−" : p >= 0.9 ? "B" : "C"; }
+
+  function sFmt(n){ n=Number(n)||0;
+    return n>=1e9?(n/1e9).toFixed(1)+"B":n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"k":String(n); }
+  function sTile(k,v,s,tone){ return '<div class="stat'+(tone==="hero"?" hero":"")+'"><p class="k">'+k+
+    '</p><p class="v">'+v+'</p><p class="s '+(tone&&tone!=="hero"?tone:"neu")+'">'+s+'</p></div>'; }
+
+  function mausStats(seed){
+    var R = seed.runs || [];
+    function n(st){ return R.filter(function(r){ return r.result.status === st; }).length; }
+    var proven = n("safe-to-fork"), refused = n("refused"),
+        needs = n("needs-changes"), incon = n("inconclusive"), declined = n("declined");
+    var kinds = {};
+    R.forEach(function(r){ if (r.result.verdict) kinds[r.result.verdict] = 1; });
+    document.getElementById("mstats").innerHTML =
+      sTile("Proven revivals", String(proven),
+            "each survivor shipped with its own generated proof", "hero") +
+      sTile("Honest refusals", String(refused+needs+incon),
+            refused+" suspicious · "+needs+" needs-changes · "+incon+" inconclusive", "warn") +
+      sTile("Consent declined", String(declined),
+            declined ? "approved nothing, so nothing was written anywhere" : "no declines recorded", "az") +
+      sTile("Verdict types recorded", Object.keys(kinds).length + "<small> / 4</small>",
+            "every answer the gate can return, including the ones that hurt", "up");
+  }
+
   function load(seed){
+    mausStats(seed);
     var wall = document.getElementById("wall");
     var proven = seed.runs.filter(function(r){ return r.result.status === "safe-to-fork" && r.result.survivor; });
     wall.innerHTML = proven.map(function(run){

@@ -108,6 +108,8 @@
         <h2>Every open CVE in the graveyard — and what closes it</h2>
         <p class="lead">The security engineer's view: dead dependencies with open CVEs, weighted by blast radius. Where a revival exists, the board links the <b>differential proof</b> that only the vulnerable path changed. Click any row: <b>⤢ trace</b>.</p>
       </div>
+      <div class="stats" id="sstats"></div>
+
       <div class="scroll">
         <table id="board">
           <thead><tr><th>CVE</th><th>package</th><th>eco</th><th>dependents</th><th>blast radius</th><th>state</th><th>⤢</th></tr></thead>
@@ -189,8 +191,33 @@
     });
   }
 
+
+  function sFmt(n){ n=Number(n)||0;
+    return n>=1e9?(n/1e9).toFixed(1)+"B":n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"k":String(n); }
+  function sTile(k,v,s,tone){ return '<div class="stat'+(tone==="hero"?" hero":"")+'"><p class="k">'+k+
+    '</p><p class="v">'+v+'</p><p class="s '+(tone&&tone!=="hero"?tone:"neu")+'">'+s+'</p></div>'; }
+
+  function secStats(){
+    var ids = [];
+    catalog.forEach(function(c){ (c.cve_ids||[]).forEach(function(i){ ids.push({id:i, pkg:c}); }); });
+    var affected = catalog.filter(function(c){ return (c.cve_ids||[]).length > 0; });
+    var closed = ids.filter(function(r){ return closeState(r.pkg.name).closed; }).length;
+    var mal = catalog.filter(function(c){ return c.mal; }).length;
+    var top = affected.slice().sort(function(a,b){ return (b.blast_radius||0)-(a.blast_radius||0); })[0];
+    document.getElementById("sstats").innerHTML =
+      sTile("Advisories on the board", String(ids.length),
+            "across "+affected.length+" dead packages", "hero") +
+      sTile("Closed by proof", String(closed),
+            closed ? "differential PBT showed the path changed — not a version bump"
+                   : "none proven closed yet — that is the worklist", closed?"up":"warn") +
+      sTile("Top exposure", top ? sFmt(top.blast_radius) : "—",
+            top ? "▲ "+top.name+" — "+sFmt(top.dependents)+" dependents still importing it" : "—", "warn") +
+      sTile("Malicious, refused", String(mal),
+            "exhumed and refused before anything executed", mal?"crit":"up");
+  }
+
   function loadBoth(cat, runList) {
-    catalog = cat; runs = runList; render();
+    catalog = cat; runs = runList; render(); secStats();
   }
   fetch("seed.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (seed) {
     loadBoth(seed.catalog, seed.runs);
