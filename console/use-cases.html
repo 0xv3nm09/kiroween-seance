@@ -136,6 +136,39 @@
           <p>Some corpses are booby-trapped. The exhume screen (OSV MAL + injection + static risk) refuses them before anything runs — the execution log stays empty.</p>
           <p class="moat"><b>moat:</b> screen-before-execute, proven by the empty-executions assertion. E-08.</p></article>
       </div>
+
+      <div class="band">
+        <p class="over">the horizontal expansion</p>
+        <h2>Eight more the same engine already reaches</h2>
+        <p class="lead">No new machinery: each one is the oracle, the gate and the ledger pointed at a different problem. Three open a recorded run; five open the surface that demonstrates them. Nothing here claims a run that doesn't exist &mdash; the index at <span class="mono">evidence/UC-INDEX.md</span> says which is which.</p>
+      </div>
+
+      <div class="ucs">
+        <article class="uc"><div class="hd"><span class="ix">UC-9</span><h3>Cross-ecosystem breadth</h3></div>
+          <p>The same oracle and the same gate against two package worlds: <span class="mono" style="font-size:.7rem;color:var(--cyan)">docopt</span> on PyPI, <span class="mono" style="font-size:.7rem;color:var(--cyan)">request</span> on npm. One verification contract, no per-ecosystem special case.</p>
+          <p class="moat"><b>moat:</b> the gate reads measured artifacts, not languages — breadth costs no new rules.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-10</span><h3>Deep / transitive stacks</h3></div>
+          <p>A corpse whose dependency is itself dead, further down than one hop: the graph walks topological order and proves every node before the parent that imports it.</p>
+          <p class="moat"><b>moat:</b> UC-4 proves the mechanism end to end; deeper stacks need vendored corpses, so this is shown, not claimed.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-11</span><h3>Security-triage revive</h3></div>
+          <p>Start from the advisory, not the package. The Security Board ranks every open CVE in the yard by blast radius, and each row carries the revival that closes it.</p>
+          <p class="moat"><b>moat:</b> triage and remedy on one surface — the advisory links to the run that fixes it.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-12</span><h3>Fleet / batch + watch</h3></div>
+          <p>Sweep a whole lockfile instead of one package: the watch records every alive&rarr;dead transition and stages the revival before the next CVE lands. <span class="mono" style="font-size:.7rem;color:var(--cyan)">seance watch --once</span></p>
+          <p class="moat"><b>moat:</b> stateful sweeps — only transitions stage, proven by T-12.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-13</span><h3>Divergence triage</h3></div>
+          <p>When behaviour does change, the run doesn't fail silently: each divergence is classified, HELD ones are reverted, and the verdict drops to NEEDS_CHANGES rather than shipping.</p>
+          <p class="moat"><b>moat:</b> <span class="mono">pypi:mathbox-nonfix</span> is the recorded negative — a real run that did not pass.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-14</span><h3>Compliance / audit export</h3></div>
+          <p>Every verdict exports as an audit pack — scorecard, sha256 ledger chain, containment receipt — in the shape a reviewer can file without translation.</p>
+          <p class="moat"><b>moat:</b> the &#10515; export on Proof &amp; Logs; every evidence pack on this page is that same format.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-15</span><h3>The Mausoleum</h3></div>
+          <p>The ones that stayed dead, kept with the reason they were refused. The record is not a highlight reel: refusals are published beside revivals.</p>
+          <p class="moat"><b>moat:</b> a gate that only ever says yes proves nothing — the negatives are first-class evidence.</p></article>
+        <article class="uc"><div class="hd"><span class="ix">UC-16</span><h3>The judgeable boundary</h3></div>
+          <p>Some corpses cannot be judged at all: <span class="mono" style="font-size:.7rem;color:var(--cyan)">chronos</span> changes under observation, so no stable oracle exists. The gate returns INCONCLUSIVE instead of guessing.</p>
+          <p class="moat"><b>moat:</b> the honest third answer — not pass, not fail, <i>cannot prove</i>.</p></article>
+      </div>
     </div>
   </div>
 </div>
@@ -150,7 +183,10 @@
     "UC-3": { target: "npm:request", label: "the runtime-jump run (Node 26)" },
     "UC-4": { target: "pypi:mathbox-cli", label: "the bottom-up graph revival (child proven first)" },
     "UC-5": { target: "pypi:docopt:declined", label: "the declined-consent run (nothing shipped)" },
-    "UC-8": { target: "npm:evil-leftpad", label: "the malware autopsy (never executed)" }
+    "UC-8": { target: "npm:evil-leftpad", label: "the malware autopsy (never executed)" },
+    "UC-9": { target: "npm:request", label: "the npm half of the breadth claim — same gate, other ecosystem" },
+    "UC-13": { target: "pypi:mathbox-nonfix", label: "the recorded negative — divergence held, NEEDS_CHANGES" },
+    "UC-16": { target: "pypi:chronos", label: "the unjudgeable corpse — INCONCLUSIVE, not a guess" }
   };
   var seed = null;
   function loadSeed(cb) {
@@ -195,6 +231,11 @@
             sections: [{ heading: "Where to see it",
               body: uc === "UC-6" ? "Run <span class='mono'>uv run seance watch --once</span> — the watch sweeps a watchlist and stages revivals on the alive→dead transition (T-12 tests the staging)."
               : uc === "UC-7" ? "Every séance emits a containment receipt — visible on the proof explorer and inside every evidence PR."
+              : uc === "UC-10" ? "The mechanism is proven by UC-4 (<span class='mono'>revive-graph mathbox-stack</span>): topological order, each node verified before its parent. Deeper stacks need vendored corpses, so this is shown rather than recorded — <span class='mono'>evidence/UC-INDEX.md</span> states that plainly."
+              : uc === "UC-11" ? "Open the <a href='security.html'>Security Board</a> — every open advisory in the yard, ranked by blast radius, each row carrying the revival that closes it."
+              : uc === "UC-12" ? "Open <a href='fleet.html'>Fleet Watch</a> — the recorded lockfile sweep, with the alive→dead transition each row is in. Pack: <span class='mono'>evidence/usecases/UC-12.json</span>."
+              : uc === "UC-14" ? "Open <a href='logs.html'>Proof &amp; Logs</a> and use the ⤓ audit export — scorecard, ledger chain and containment receipt in one pack. Every evidence pack in <span class='mono'>evidence/usecases/</span> is that format."
+              : uc === "UC-15" ? "Open the <a href='mausoleum.html'>Mausoleum</a> — every corpse that stayed dead, with the reason the gate refused it."
               : "This surface is demonstrated in the recorded demo / roadmap slide." }]
           });
         }
