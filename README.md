@@ -206,6 +206,56 @@ kind note — a catalog entry, real dead-ness metadata, no harness yet.
 ## How it works
 
 Four zones with hard trust boundaries; deterministic code owns the verdict.
+Zone 3 contains no model call and no network call — the seats hand it artifacts
+and it hands back measured results.
+
+```mermaid
+flowchart TB
+  classDef z1 fill:#16222e,stroke:#3a5a7a,color:#e8e4d9
+  classDef z2 fill:#16261d,stroke:#2f6b4c,color:#e8e4d9
+  classDef z3 fill:#241d2e,stroke:#5a4a6a,color:#e8e4d9
+  classDef z4 fill:#26211a,stroke:#6a5a3a,color:#e8e4d9
+  classDef dead fill:#2a1b1b,stroke:#7a3a3a,color:#e8e4d9
+
+  subgraph Z1["ZONE 1 · Operator — owns intent and consent"]
+    U["Operator · CLI / Console"]
+  end
+  subgraph Z4["ZONE 4 · External — read-mostly, never trusted"]
+    SIG["OSV advisories · package registries"]
+  end
+  subgraph Z2["ZONE 2 · Crew seats — language, never the verdict"]
+    ARC["Archaeologist · captures the behaviour oracle"]
+    SUR["Surgeon · drafts 3 candidates in isolated trees"]
+    COR["Coroner · observes each candidate"]
+  end
+  subgraph Z3["ZONE 3 · Control plane — deterministic: no model, no network"]
+    SBX["Sandbox · canaries, limits, egress scan, receipt"]
+    GATE{{"gate.verdict() · pure rule table<br/>suite PASS and identical ≥ 0.98 and api_diff = 0"}}
+    LED[("Ledger · sha256-chained provenance")]
+  end
+  MAUS["Mausoleum · refusal kept with its reason"]
+
+  U -->|target| SIG
+  SIG -->|dead-ness + MAL signals| ARC
+  ARC -->|oracle corpus| SUR
+  SUR -->|3 candidates| COR
+  COR -->|runs each in| SBX
+  SBX -->|measured observations| GATE
+  GATE -->|SAFE_TO_FORK| LED
+  GATE -->|NEEDS_CHANGES · SUSPICIOUS · INCONCLUSIVE| MAUS
+  LED -.->|evidence PR, awaiting consent| U
+
+  class U z1
+  class ARC,SUR,COR z2
+  class SBX,GATE,LED z3
+  class SIG z4
+  class MAUS dead
+```
+
+Nothing crosses a boundary unmeasured: the seats produce artifacts, the control
+plane produces numbers, and `gate.verdict()` reads only those numbers. The
+dotted edge is the consent gate — the ledger drafts the evidence PR, but
+nothing is written anywhere until the operator approves.
 
 - **Zones, data flow, module connection map** —
   [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). The map is extracted from the
