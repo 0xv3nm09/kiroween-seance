@@ -95,7 +95,7 @@ flowchart TB
     wf["crew/workflow.py"]
   end
   subgraph L5["Layer 5 · entry points"]
-    graph["crew/graph.py"]
+    cgraph["crew/graph.py"]
     watch["watch.py"]
     api["api.py"]
     cli["cli.py"]
@@ -123,10 +123,10 @@ flowchart TB
   wf --> sur
   wf --> cor
   wf --> fx
-  graph --> wf
+  cgraph --> wf
   watch --> sig
   api --> wf
-  cli --> graph
+  cli --> cgraph
   cli --> wf
   cli --> watch
   cli --> api
