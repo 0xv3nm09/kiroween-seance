@@ -1,3 +1,5 @@
+![Séance — dead code still runs the world. Nobody vouches for it.](competition/posters/seance-banner.png)
+
 # Séance — proof-carrying resurrection for dead open-source libraries
 
 **A Kiro Crew that resurrects dead open-source libraries — and ships each
