@@ -5,7 +5,7 @@ for the poster.
 
 ## `seance-poster-landscape.png` — the judge one-sheet
 
-4800 × 3440. Dense, technical, scannable: what works, how, and the numbers
+4800 × 3799. Dense, technical, scannable: what works, how, and the numbers
 behind it. The format judges can read in thirty seconds.
 
 | Section | What it shows | Source |
