@@ -89,8 +89,24 @@ git add console/seed.json && git commit -m "seed: refresh recorded runs"
 
 ## 3 · A server — the full product, hosted
 
-One small process plus static pages. No GPU and no inference: the demo is
-deterministic by design, so the smallest instance is enough.
+**Scripted — one command from a cloud key.** On your machine (not the VM):
+
+```bash
+export VULTR_CLOUD_KEY=…   # my.vultr.com/settings/#settingsapi — Account → API.
+                           # NOT a Serverless Inference key (different system).
+uv run bash scripts/deploy_vultr.sh          # REGION=ewr PLAN=vc2-1c-2gb to override
+```
+
+That creates the VM (default Amsterdam, $6/mo billed hourly ≈ $0.22/day,
+Ubuntu 24.04, ssh-key only — password auth disabled by cloud-config), rsyncs
+this tree to `/opt/seance` (no GitHub token needed while the repo is private),
+installs uv + Node 26, enables the systemd unit, verifies `/api/catalog`, and
+prints the URL, the ssh alias, and the destroy command. Destroy when judging
+is done — the cost stops there.
+
+**Manual — do it yourself on any VM.** One small process plus static pages. No
+GPU and no inference: the demo is deterministic by design, so the smallest
+instance is enough.
 
 ```bash
 # on the VM

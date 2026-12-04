@@ -46,10 +46,13 @@ runs; anything that is fixture data is labelled as such.
 
 ## See it four ways
 
-**1 · Live deployment — the full product:** goes live at the flip. One command
-on any VM (see [`docs/DEPLOY.md`](docs/DEPLOY.md) §3): the console at port 8787
-with live séances, streamed over SSE, parked at the consent gate until a human
-approves.
+**1 · Live deployment — the full product:** one command from a Vultr cloud key
+to a verified live URL: `VULTR_CLOUD_KEY=… bash scripts/deploy_vultr.sh` creates
+the VM (Amsterdam, $6/mo billed hourly ≈ $0.22/day — destroy when judging is
+done), installs the engine + Node 26, ships the repo, and serves the console at
+:8787 with live séances streamed over SSE, parked at the consent gate until a
+human approves. Manual path + security notes:
+[`docs/DEPLOY.md`](docs/DEPLOY.md) §3.
 
 **2 · Recorded runs — GitHub Pages, zero backend:** once the repo is public and
 Pages is enabled (Settings → Pages → Source → GitHub Actions), the console also
@@ -298,7 +301,7 @@ benchmarks/       recorded benchmark runs (latest.json + dated snapshots)
 evidence/         runs summary, stats, health, per-use-case packs (UC-01…UC-12)
 docs/             architecture, diagrams, results, evidence, feedback, Kiro, deploy
 competition/      rules records, prize tracks, runtime report, dependency audit
-scripts/          record_benchmarks · generate_seed · render_results_md · runtime_audit
+scripts/          record_benchmarks · generate_seed · render_results_md · runtime_audit · deploy_vultr
 .github/          Pages workflow (skips while the repo is private)
 ```
 
@@ -308,8 +311,10 @@ scripts/          record_benchmarks · generate_seed · render_results_md · run
   (external-write guard, engine-edit tests, determinism check), MCP config.
   Written up in [`docs/KIRO.md`](docs/KIRO.md), including property-based
   testing's role.
-- **Functional demo** — hosted console (at the flip) or the localhost steps
-  above; the app runs offline with zero credentials.
+- **Functional demo** — a hosted console one command away
+  ([`scripts/deploy_vultr.sh`](scripts/deploy_vultr.sh): cloud key in, verified
+  live URL out — VM creation, install, systemd and health-check included), or
+  the localhost steps above; the app runs offline with zero credentials.
 - **Open source + license** — MIT at repo root, detected in the About sidebar;
   permissive licenses across the vendored tree
   ([audit](competition/dependency-audit.md)).
