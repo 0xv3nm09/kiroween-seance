@@ -1,6 +1,6 @@
 {
  "id": "UC-12",
- "runId": "watch-20261130-071331",
+ "runId": "watch-20261204-161333",
  "title": "Standing watch",
  "outcome": "ok",
  "headline": "swept 5 watched deps \u2014 0 newly-dead staged",
@@ -10,7 +10,7 @@
    "status": "ok",
    "verdict": null,
    "survivor": null,
-   "duration_s": 0.001,
+   "duration_s": 0.002,
    "examples": 0,
    "ledger_verified": true,
    "sandbox_executions": 0

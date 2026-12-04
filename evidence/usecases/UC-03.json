@@ -1,6 +1,6 @@
 {
  "id": "UC-03",
- "runId": "request-20261130-071328-458569",
+ "runId": "request-20261204-161327-78e713",
  "title": "Runtime jump",
  "outcome": "ok",
  "headline": "request@2.88.2 proven on Node 26 \u2014 era shim retired, bytes frozen",
@@ -10,7 +10,7 @@
    "status": "safe-to-fork",
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
-   "duration_s": 1.94,
+   "duration_s": 3.14,
    "examples": 16,
    "ledger_verified": true,
    "sandbox_executions": 7

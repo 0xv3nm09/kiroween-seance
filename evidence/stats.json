@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T07:13:31+00:00",
+ "generated_at": "2026-12-04T16:13:33+00:00",
  "seances_recorded": 11,
  "safe_to_fork": 6,
  "corpses_refused": 1,
@@ -8,6 +8,6 @@
  "inconclusive": 1,
  "ledger_chains_verified": 11,
  "sandbox_executions_logged": 55,
- "total_benchmark_time_s": 3.94,
+ "total_benchmark_time_s": 6.44,
  "all_ok": true
 }

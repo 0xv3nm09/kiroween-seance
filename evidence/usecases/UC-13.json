@@ -1,6 +1,6 @@
 {
  "id": "UC-13",
- "runId": "mathbox-nonfix-20261130-071331-1d96c7",
+ "runId": "mathbox-nonfix-20261204-161331-ebf33c",
  "title": "Divergence triage \u2014 needs changes",
  "outcome": "ok",
  "headline": "No safe revival exists from these drafts: one killed below \u03b8, one 100%-identical with the CVE still open \u2014 run NEEDS_CHANGES",
@@ -10,7 +10,7 @@
    "status": "needs-changes",
    "verdict": "NEEDS_CHANGES",
    "survivor": null,
-   "duration_s": 0.33,
+   "duration_s": 0.57,
    "examples": 16,
    "ledger_verified": true,
    "sandbox_executions": 13

@@ -1,6 +1,6 @@
 {
  "id": "UC-05",
- "runId": "docopt-20261130-071328-d41418",
+ "runId": "docopt-20261204-161327-f89605",
  "title": "Consent gate \u2014 declined",
  "outcome": "ok",
  "headline": "Proof passed, consent declined \u2014 nothing shipped, decline on the ledger",
@@ -10,7 +10,7 @@
    "status": "declined",
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
-   "duration_s": 0.26,
+   "duration_s": 0.44,
    "examples": 16,
    "ledger_verified": true,
    "sandbox_executions": 7

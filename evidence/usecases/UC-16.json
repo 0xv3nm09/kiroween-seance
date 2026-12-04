@@ -1,6 +1,6 @@
 {
  "id": "UC-16",
- "runId": "chronos-20261130-071331-8a9ad3",
+ "runId": "chronos-20261204-161332-211f82",
  "title": "The judgeable boundary \u2014 inconclusive",
  "outcome": "ok",
  "headline": "The corpse's output embeds the wall clock: the baseline self-check fails and the gate answers INCONCLUSIVE rather than fake a safe",
@@ -10,7 +10,7 @@
    "status": "inconclusive",
    "verdict": "INCONCLUSIVE",
    "survivor": null,
-   "duration_s": 0.18,
+   "duration_s": 0.31,
    "examples": 16,
    "ledger_verified": true,
    "sandbox_executions": 7

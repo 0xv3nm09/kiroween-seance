@@ -1,6 +1,6 @@
 {
  "id": "UC-02",
- "runId": "mathbox-20261130-071328-e3ee28",
+ "runId": "mathbox-20261204-161327-48535d",
  "title": "CVE exorcism",
  "outcome": "ok",
  "headline": "Vulnerable path closed with proof; a 100%-identical non-fix is refused",
@@ -10,7 +10,7 @@
    "status": "safe-to-fork",
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
-   "duration_s": 0.21,
+   "duration_s": 0.35,
    "examples": 16,
    "ledger_verified": true,
    "sandbox_executions": 7

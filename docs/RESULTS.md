@@ -2,7 +2,7 @@
 
 Every number on this page is read from [`benchmarks/latest.json`](../benchmarks/latest.json), which `scripts/record_benchmarks.py` writes by running the engine live. This document is rendered by `scripts/render_results_md.py` — it is not edited by hand.
 
-Recorded **2026-11-30** · mode `dummy/dummy (offline demo)` · all_ok = **true**
+Recorded **2026-12-04** · mode `dummy/dummy (offline demo)` · all_ok = **true**
 
 ## At a glance
 
@@ -14,23 +14,23 @@ Recorded **2026-11-30** · mode `dummy/dummy (offline demo)` · all_ok = **true*
 | Consent declined | 1 |
 | Ledger chains verified | 11/11 |
 | Corpus size per séance | 16 inputs |
-| Total benchmark time | 3.94s |
+| Total benchmark time | 6.44s |
 
 ## Every recorded run
 
 | # | Target | Outcome | Verdict | Survivor | Time | Ledger | Sandbox runs |
 |---|---|---|---|---|---|---|---|
 | 1 | `npm:evil-leftpad` | REFUSED | SUSPICIOUS | — | 0.0s | verified ✓ | 0 |
-| 2 | `pypi:docopt` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.29s | verified ✓ | 7 |
-| 3 | `pypi:docopt` | declined (nothing shipped) | SAFE_TO_FORK | candidate/c | 0.26s | verified ✓ | 7 |
-| 4 | `pypi:mathbox` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.21s | verified ✓ | 7 |
-| 5 | `npm:request` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 1.94s | verified ✓ | 7 |
-| 6 | `pypi:docopt` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.37s | verified ✓ | 7 |
-| 7 | `pypi:mathbox-nonfix` | needs-changes | NEEDS_CHANGES | — | 0.33s | verified ✓ | 13 |
-| 8 | `pypi:chronos` | inconclusive | INCONCLUSIVE | — | 0.18s | verified ✓ | 7 |
-| 9 | `pypi:mathbox` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.18s | verified ✓ | — |
-| 10 | `pypi:mathbox-cli` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.18s | verified ✓ | — |
-| 11 | `watchlist-sweep` | ok | — | — | 0.001s | verified ✓ | 0 |
+| 2 | `pypi:docopt` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.5s | verified ✓ | 7 |
+| 3 | `pypi:docopt` | declined (nothing shipped) | SAFE_TO_FORK | candidate/c | 0.44s | verified ✓ | 7 |
+| 4 | `pypi:mathbox` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.35s | verified ✓ | 7 |
+| 5 | `npm:request` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 3.14s | verified ✓ | 7 |
+| 6 | `pypi:docopt` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.44s | verified ✓ | 7 |
+| 7 | `pypi:mathbox-nonfix` | needs-changes | NEEDS_CHANGES | — | 0.57s | verified ✓ | 13 |
+| 8 | `pypi:chronos` | inconclusive | INCONCLUSIVE | — | 0.31s | verified ✓ | 7 |
+| 9 | `pypi:mathbox` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.33s | verified ✓ | — |
+| 10 | `pypi:mathbox-cli` | SAFE_TO_FORK | SAFE_TO_FORK | candidate/c | 0.33s | verified ✓ | — |
+| 11 | `watchlist-sweep` | ok | — | — | 0.002s | verified ✓ | 0 |
 
 ## What each run shows
 
@@ -73,4 +73,4 @@ uv run python scripts/render_results_md.py    # re-renders this page
 uv run pytest                                   # 120 tests, offline
 ```
 
-_Rendered 2026-11-30T07:14:09+00:00 from `benchmarks/latest.json`._
+_Rendered 2026-12-04T16:13:38+00:00 from `benchmarks/latest.json`._

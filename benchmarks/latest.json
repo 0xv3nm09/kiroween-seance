@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T07:13:31+00:00",
+ "generated_at": "2026-12-04T16:13:33+00:00",
  "mode": "dummy/dummy (offline demo)",
  "all_ok": true,
  "metrics": {
@@ -9,7 +9,7 @@
   "declined": 1,
   "needs_changes": 1,
   "inconclusive": 1,
-  "total_duration_s": 3.94,
+  "total_duration_s": 6.44,
   "ledger_chains_verified": 11,
   "corpus_per_s\u00e9ance": 16
  },
@@ -28,9 +28,9 @@
    "ucId": "UC-08",
    "ucTitle": "Malware autopsy (the cold open)",
    "headline": "Booby-trapped corpse refused on 5 exhume findings \u2014 never executed",
-   "ranAt": "2026-11-30T07:13:27+00:00",
-   "runId": "evil-leftpad-20261130-071327-08eac4",
-   "run_dir": "<repo>/scripts/.bench-runs/evil-leftpad-20261130-071327-08eac4"
+   "ranAt": "2026-12-04T16:13:26+00:00",
+   "runId": "evil-leftpad-20261204-161326-bc0638",
+   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/evil-leftpad-20261204-161326-bc0638"
   },
   {
    "name": "pypi:docopt",
@@ -38,7 +38,7 @@
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
    "expected_ok": true,
-   "duration_s": 0.29,
+   "duration_s": 0.5,
    "examples": 16,
    "ledger_entries": 19,
    "ledger_verified": true,
@@ -46,9 +46,9 @@
    "ucId": "UC-01",
    "ucTitle": "Proof-carrying revival",
    "headline": "docopt revived at 100.0% identical \u2014 the proof decides what ships",
-   "ranAt": "2026-11-30T07:13:28+00:00",
-   "runId": "docopt-20261130-071327-7954b2",
-   "run_dir": "<repo>/scripts/.bench-runs/docopt-20261130-071327-7954b2"
+   "ranAt": "2026-12-04T16:13:27+00:00",
+   "runId": "docopt-20261204-161326-245243",
+   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/docopt-20261204-161326-245243"
   },
   {
    "name": "pypi:docopt",
@@ -56,7 +56,7 @@
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
    "expected_ok": true,
-   "duration_s": 0.26,
+   "duration_s": 0.44,
    "examples": 16,
    "ledger_entries": 18,
    "ledger_verified": true,
@@ -64,9 +64,9 @@
    "ucId": "UC-05",
    "ucTitle": "Consent gate \u2014 declined",
    "headline": "Proof passed, consent declined \u2014 nothing shipped, decline on the ledger",
-   "ranAt": "2026-11-30T07:13:28+00:00",
-   "runId": "docopt-20261130-071328-d41418",
-   "run_dir": "<repo>/scripts/.bench-runs/docopt-20261130-071328-d41418"
+   "ranAt": "2026-12-04T16:13:27+00:00",
+   "runId": "docopt-20261204-161327-f89605",
+   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/docopt-20261204-161327-f89605"
   },
   {
    "name": "pypi:mathbox",
@@ -74,7 +74,7 @@
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
    "expected_ok": true,
-   "duration_s": 0.21,
+   "duration_s": 0.35,
    "examples": 16,
    "ledger_entries": 19,
    "ledger_verified": true,
@@ -82,9 +82,9 @@
    "ucId": "UC-02",
    "ucTitle": "CVE exorcism",
    "headline": "Vulnerable path closed with proof; a 100%-identical non-fix is refused",
-   "ranAt": "2026-11-30T07:13:28+00:00",
-   "runId": "mathbox-20261130-071328-e3ee28",
-   "run_dir": "<repo>/scripts/.bench-runs/mathbox-20261130-071328-e3ee28"
+   "ranAt": "2026-12-04T16:13:27+00:00",
+   "runId": "mathbox-20261204-161327-48535d",
+   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/mathbox-20261204-161327-48535d"
   },
   {
    "name": "npm:request",
@@ -92,7 +92,7 @@
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
    "expected_ok": true,
-   "duration_s": 1.94,
+   "duration_s": 3.14,
    "examples": 16,
    "ledger_entries": 19,
    "ledger_verified": true,
@@ -100,9 +100,9 @@
    "ucId": "UC-03",
    "ucTitle": "Runtime jump",
    "headline": "request@2.88.2 proven on Node 26 \u2014 era shim retired, bytes frozen",
-   "ranAt": "2026-11-30T07:13:30+00:00",
-   "runId": "request-20261130-071328-458569",
-   "run_dir": "<repo>/scripts/.bench-runs/request-20261130-071328-458569"
+   "ranAt": "2026-12-04T16:13:31+00:00",
+   "runId": "request-20261204-161327-78e713",
+   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/request-20261204-161327-78e713"
   },
   {
    "name": "pypi:docopt",
@@ -110,7 +110,7 @@
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
    "expected_ok": true,
-   "duration_s": 0.37,
+   "duration_s": 0.44,
    "examples": 16,
    "ledger_entries": 19,
    "ledger_verified": true,
@@ -118,9 +118,9 @@
    "ucId": "UC-11",
    "ucTitle": "Security-triage revive",
    "headline": "Blast-radius-ranked target revived \u2014 triage to proof in one command",
-   "ranAt": "2026-11-30T07:13:31+00:00",
-   "runId": "docopt-20261130-071330-2c134a",
-   "run_dir": "<repo>/scripts/.bench-runs/docopt-20261130-071330-2c134a"
+   "ranAt": "2026-12-04T16:13:31+00:00",
+   "runId": "docopt-20261204-161331-ebdbf6",
+   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/docopt-20261204-161331-ebdbf6"
   },
   {
    "name": "pypi:mathbox-nonfix",
@@ -128,7 +128,7 @@
    "verdict": "NEEDS_CHANGES",
    "survivor": null,
    "expected_ok": true,
-   "duration_s": 0.33,
+   "duration_s": 0.57,
    "examples": 16,
    "ledger_entries": 29,
    "ledger_verified": true,
@@ -136,9 +136,9 @@
    "ucId": "UC-13",
    "ucTitle": "Divergence triage \u2014 needs changes",
    "headline": "No safe revival exists from these drafts: one killed below \u03b8, one 100%-identical with the CVE still open \u2014 run NEEDS_CHANGES",
-   "ranAt": "2026-11-30T07:13:31+00:00",
-   "runId": "mathbox-nonfix-20261130-071331-1d96c7",
-   "run_dir": "<repo>/scripts/.bench-runs/mathbox-nonfix-20261130-071331-1d96c7"
+   "ranAt": "2026-12-04T16:13:32+00:00",
+   "runId": "mathbox-nonfix-20261204-161331-ebf33c",
+   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/mathbox-nonfix-20261204-161331-ebf33c"
   },
   {
    "name": "pypi:chronos",
@@ -146,7 +146,7 @@
    "verdict": "INCONCLUSIVE",
    "survivor": null,
    "expected_ok": true,
-   "duration_s": 0.18,
+   "duration_s": 0.31,
    "examples": 16,
    "ledger_entries": 15,
    "ledger_verified": true,
@@ -154,9 +154,9 @@
    "ucId": "UC-16",
    "ucTitle": "The judgeable boundary \u2014 inconclusive",
    "headline": "The corpse's output embeds the wall clock: the baseline self-check fails and the gate answers INCONCLUSIVE rather than fake a safe",
-   "ranAt": "2026-11-30T07:13:31+00:00",
-   "runId": "chronos-20261130-071331-8a9ad3",
-   "run_dir": "<repo>/scripts/.bench-runs/chronos-20261130-071331-8a9ad3"
+   "ranAt": "2026-12-04T16:13:32+00:00",
+   "runId": "chronos-20261204-161332-211f82",
+   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/chronos-20261204-161332-211f82"
   },
   {
    "name": "pypi:mathbox",
@@ -164,7 +164,7 @@
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
    "expected_ok": true,
-   "duration_s": 0.18,
+   "duration_s": 0.33,
    "examples": 16,
    "ledger_entries": 19,
    "ledger_verified": true,
@@ -172,9 +172,9 @@
    "ucId": "UC-04",
    "ucTitle": "Bottom-up graph revival",
    "headline": "mathbox proven before its dependents (inherited fixes flow up)",
-   "ranAt": "2026-11-30T07:13:31+00:00",
-   "runId": "mathbox-20261130-071331-f63f5e",
-   "run_dir": "<repo>/scripts/.bench-runs/mathbox-20261130-071331-f63f5e"
+   "ranAt": "2026-12-04T16:13:33+00:00",
+   "runId": "mathbox-20261204-161332-dc3d5b",
+   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/mathbox-20261204-161332-dc3d5b"
   },
   {
    "name": "pypi:mathbox-cli",
@@ -182,7 +182,7 @@
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
    "expected_ok": true,
-   "duration_s": 0.18,
+   "duration_s": 0.33,
    "examples": 16,
    "ledger_entries": 19,
    "ledger_verified": true,
@@ -190,9 +190,9 @@
    "ucId": "UC-04",
    "ucTitle": "Bottom-up graph revival",
    "headline": "mathbox-cli proven before its dependents (inherited fixes flow up)",
-   "ranAt": "2026-11-30T07:13:31+00:00",
-   "runId": "mathbox-cli-20261130-071331-677e23",
-   "run_dir": "<repo>/scripts/.bench-runs/mathbox-cli-20261130-071331-677e23"
+   "ranAt": "2026-12-04T16:13:33+00:00",
+   "runId": "mathbox-cli-20261204-161332-aa62a1",
+   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/mathbox-cli-20261204-161332-aa62a1"
   },
   {
    "name": "watchlist-sweep",
@@ -200,7 +200,7 @@
    "verdict": null,
    "survivor": null,
    "expected_ok": true,
-   "duration_s": 0.001,
+   "duration_s": 0.002,
    "examples": 0,
    "ledger_entries": 0,
    "ledger_verified": true,
@@ -208,9 +208,9 @@
    "ucId": "UC-12",
    "ucTitle": "Standing watch",
    "headline": "swept 5 watched deps \u2014 0 newly-dead staged",
-   "ranAt": "2026-11-30T07:13:31+00:00",
-   "runId": "watch-20261130-071331",
-   "run_dir": "<repo>/scripts/.bench-runs/watch"
+   "ranAt": "2026-12-04T16:13:33+00:00",
+   "runId": "watch-20261204-161333",
+   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/watch"
   }
  ]
 }

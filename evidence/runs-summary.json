@@ -1,101 +1,101 @@
 [
  {
-  "runId": "evil-leftpad-20261130-071327-08eac4",
+  "runId": "evil-leftpad-20261204-161326-bc0638",
   "ucId": "UC-08",
   "ucTitle": "Malware autopsy (the cold open)",
   "outcome": "ok",
   "headline": "Booby-trapped corpse refused on 5 exhume findings \u2014 never executed",
-  "ranAt": "2026-11-30T07:13:27+00:00",
+  "ranAt": "2026-12-04T16:13:26+00:00",
   "durationMs": 0
  },
  {
-  "runId": "docopt-20261130-071327-7954b2",
+  "runId": "docopt-20261204-161326-245243",
   "ucId": "UC-01",
   "ucTitle": "Proof-carrying revival",
   "outcome": "ok",
   "headline": "docopt revived at 100.0% identical \u2014 the proof decides what ships",
-  "ranAt": "2026-11-30T07:13:28+00:00",
-  "durationMs": 290
+  "ranAt": "2026-12-04T16:13:27+00:00",
+  "durationMs": 500
  },
  {
-  "runId": "docopt-20261130-071328-d41418",
+  "runId": "docopt-20261204-161327-f89605",
   "ucId": "UC-05",
   "ucTitle": "Consent gate \u2014 declined",
   "outcome": "ok",
   "headline": "Proof passed, consent declined \u2014 nothing shipped, decline on the ledger",
-  "ranAt": "2026-11-30T07:13:28+00:00",
-  "durationMs": 260
+  "ranAt": "2026-12-04T16:13:27+00:00",
+  "durationMs": 440
  },
  {
-  "runId": "mathbox-20261130-071328-e3ee28",
+  "runId": "mathbox-20261204-161327-48535d",
   "ucId": "UC-02",
   "ucTitle": "CVE exorcism",
   "outcome": "ok",
   "headline": "Vulnerable path closed with proof; a 100%-identical non-fix is refused",
-  "ranAt": "2026-11-30T07:13:28+00:00",
-  "durationMs": 210
+  "ranAt": "2026-12-04T16:13:27+00:00",
+  "durationMs": 350
  },
  {
-  "runId": "request-20261130-071328-458569",
+  "runId": "request-20261204-161327-78e713",
   "ucId": "UC-03",
   "ucTitle": "Runtime jump",
   "outcome": "ok",
   "headline": "request@2.88.2 proven on Node 26 \u2014 era shim retired, bytes frozen",
-  "ranAt": "2026-11-30T07:13:30+00:00",
-  "durationMs": 1940
+  "ranAt": "2026-12-04T16:13:31+00:00",
+  "durationMs": 3140
  },
  {
-  "runId": "docopt-20261130-071330-2c134a",
+  "runId": "docopt-20261204-161331-ebdbf6",
   "ucId": "UC-11",
   "ucTitle": "Security-triage revive",
   "outcome": "ok",
   "headline": "Blast-radius-ranked target revived \u2014 triage to proof in one command",
-  "ranAt": "2026-11-30T07:13:31+00:00",
-  "durationMs": 370
+  "ranAt": "2026-12-04T16:13:31+00:00",
+  "durationMs": 440
  },
  {
-  "runId": "mathbox-nonfix-20261130-071331-1d96c7",
+  "runId": "mathbox-nonfix-20261204-161331-ebf33c",
   "ucId": "UC-13",
   "ucTitle": "Divergence triage \u2014 needs changes",
   "outcome": "ok",
   "headline": "No safe revival exists from these drafts: one killed below \u03b8, one 100%-identical with the CVE still open \u2014 run NEEDS_CHANGES",
-  "ranAt": "2026-11-30T07:13:31+00:00",
-  "durationMs": 330
+  "ranAt": "2026-12-04T16:13:32+00:00",
+  "durationMs": 570
  },
  {
-  "runId": "chronos-20261130-071331-8a9ad3",
+  "runId": "chronos-20261204-161332-211f82",
   "ucId": "UC-16",
   "ucTitle": "The judgeable boundary \u2014 inconclusive",
   "outcome": "ok",
   "headline": "The corpse's output embeds the wall clock: the baseline self-check fails and the gate answers INCONCLUSIVE rather than fake a safe",
-  "ranAt": "2026-11-30T07:13:31+00:00",
-  "durationMs": 180
+  "ranAt": "2026-12-04T16:13:32+00:00",
+  "durationMs": 310
  },
  {
-  "runId": "mathbox-20261130-071331-f63f5e",
+  "runId": "mathbox-20261204-161332-dc3d5b",
   "ucId": "UC-04",
   "ucTitle": "Bottom-up graph revival",
   "outcome": "ok",
   "headline": "mathbox proven before its dependents (inherited fixes flow up)",
-  "ranAt": "2026-11-30T07:13:31+00:00",
-  "durationMs": 180
+  "ranAt": "2026-12-04T16:13:33+00:00",
+  "durationMs": 330
  },
  {
-  "runId": "mathbox-cli-20261130-071331-677e23",
+  "runId": "mathbox-cli-20261204-161332-aa62a1",
   "ucId": "UC-04",
   "ucTitle": "Bottom-up graph revival",
   "outcome": "ok",
   "headline": "mathbox-cli proven before its dependents (inherited fixes flow up)",
-  "ranAt": "2026-11-30T07:13:31+00:00",
-  "durationMs": 180
+  "ranAt": "2026-12-04T16:13:33+00:00",
+  "durationMs": 330
  },
  {
-  "runId": "watch-20261130-071331",
+  "runId": "watch-20261204-161333",
   "ucId": "UC-12",
   "ucTitle": "Standing watch",
   "outcome": "ok",
   "headline": "swept 5 watched deps \u2014 0 newly-dead staged",
-  "ranAt": "2026-11-30T07:13:31+00:00",
-  "durationMs": 1
+  "ranAt": "2026-12-04T16:13:33+00:00",
+  "durationMs": 2
  }
 ]

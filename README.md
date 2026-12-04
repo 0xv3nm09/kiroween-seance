@@ -115,7 +115,7 @@ seance watch --once            # cron-able: rank the yard, stage the newly-dead
 - **In review** — nothing publishes without a human consent; declines are
   recorded on the ledger too, so "we looked and said no" is auditable.
 
-## Results — the recorded runs (Nov 2026)
+## Results — the recorded runs (Dec 2026)
 
 Generated from live executions — see
 [`docs/RESULTS.md`](docs/RESULTS.md) for the full table rendered from
@@ -151,7 +151,7 @@ Generated from live executions — see
   engine run · consent-gated PR), streaming on the console's **Kiro at Work**
   page; transcripts archived in `evidence/kiro-session/`
 - ✅ **Offline and deterministic** — 0 API credits, **0 model tokens in the
-  verdict path**; all 11 recorded séances cost 3.94 s of engine time, and they
+  verdict path**; all 11 recorded séances cost 6.44 s of engine time, and they
   replay identically on any machine
 - ✅ **11/11 ledger chains verified** · 120 tests · 46/46 runtime checks ·
   0 vulnerabilities in our own dependencies (OSV-scanned —
@@ -164,7 +164,7 @@ Generated from live executions — see
   tree of that depth vendored ([UC-INDEX](evidence/UC-INDEX.md))
 
 ```
-verdict mix (11 recorded runs, Nov 2026)
+verdict mix (11 recorded runs, Dec 2026)
 
   Safe-to-fork  ████████████   6   survivors at 100.0% identical · CVE closed with proof
   Refused       ██             1   booby-trapped corpse — never executed

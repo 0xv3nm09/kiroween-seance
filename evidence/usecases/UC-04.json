@@ -1,6 +1,6 @@
 {
  "id": "UC-04",
- "runId": "mathbox-20261130-071331-f63f5e",
+ "runId": "mathbox-20261204-161332-dc3d5b",
  "title": "Bottom-up graph revival",
  "outcome": "ok",
  "headline": "mathbox proven before its dependents (inherited fixes flow up)",
@@ -10,7 +10,7 @@
    "status": "safe-to-fork",
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
-   "duration_s": 0.18,
+   "duration_s": 0.33,
    "examples": 16,
    "ledger_verified": true,
    "sandbox_executions": -1
@@ -20,7 +20,7 @@
    "status": "safe-to-fork",
    "verdict": "SAFE_TO_FORK",
    "survivor": "candidate/c",
-   "duration_s": 0.18,
+   "duration_s": 0.33,
    "examples": 16,
    "ledger_verified": true,
    "sandbox_executions": -1
