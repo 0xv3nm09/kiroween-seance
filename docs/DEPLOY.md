@@ -89,20 +89,24 @@ git add console/seed.json && git commit -m "seed: refresh recorded runs"
 
 ## 3 · A server — the full product, hosted
 
-**Scripted — one command from a cloud key.** On your machine (not the VM):
+**The VM — created once, no API key needed.** In the Vultr console
+(Products → Compute → Deploy), the same settings as our airlock / mandate /
+loci deployments: region `del` (Delhi NCR) or `ams`, plan `vc2-1c-1gb`
+(≈ $5–6/mo, hourly-billed — destroy when judging is done and the cost stops),
+OS Ubuntu 24.04 LTS x64, and paste `~/.ssh/airlock_deploy.pub` as the SSH key.
+(Alternatively via the API from a network the key's IP allowlist trusts:
+`POST /v2/instances` — see the loci runbook for the exact curl.)
+
+**Deploy — one command from this repo.**
 
 ```bash
-export VULTR_CLOUD_KEY=…   # my.vultr.com/settings/#settingsapi — Account → API.
-                           # NOT a Serverless Inference key (different system).
-uv run bash scripts/deploy_vultr.sh          # REGION=ewr PLAN=vc2-1c-2gb to override
+bash scripts/vultr_deploy.sh root@<vm-ip>
 ```
 
-That creates the VM (default Amsterdam, $6/mo billed hourly ≈ $0.22/day,
-Ubuntu 24.04, ssh-key only — password auth disabled by cloud-config), rsyncs
-this tree to `/opt/seance` (no GitHub token needed while the repo is private),
-installs uv + Node 26, enables the systemd unit, verifies `/api/catalog`, and
-prints the URL, the ssh alias, and the destroy command. Destroy when judging
-is done — the cost stops there.
+Tars the current working tree → scp → installs uv + Node 26 → venv + engine →
+systemd unit (`Restart=always`, `SEANCE_RUNS_DIR=/var/lib/seance`) → ufw
+(22 + 8787 only) → verifies `/api/catalog` and prints the URL. No GitHub token
+needed while the repo is private — the tree travels over SSH.
 
 **Manual — do it yourself on any VM.** One small process plus static pages. No
 GPU and no inference: the demo is deterministic by design, so the smallest
