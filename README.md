@@ -46,13 +46,15 @@ runs; anything that is fixture data is labelled as such.
 
 ## See it four ways
 
-**1 · Live deployment — the full product:** the same two-step pattern as our
-airlock, mandate and loci deployments. Create a VM once in the Vultr console
-(region `del`/`ams`, plan `vc2-1c-1gb` ≈ $5–6/mo hourly-billed, Ubuntu 24.04,
-paste `~/.ssh/airlock_deploy.pub` at creation) — then one command deploys and
-verifies: `bash scripts/vultr_deploy.sh root@<vm-ip>` → the console at :8787
-with live séances streamed over SSE, parked at the consent gate until a human
-approves. Runbook: [`docs/DEPLOY.md`](docs/DEPLOY.md) §3.
+**1 · Live deployment — the full product, LIVE NOW:**
+**<http://139.84.166.142:8787>** — a Vultr VM (Delhi NCR, `vc2-1c-1gb` ≈ $5/mo
+hourly-billed) running the console with live séances streamed over SSE, parked
+at the consent gate until a human approves. Try the cold open there:
+`POST /api/revive {"name":"evil-leftpad"}` → `refused`, execution log empty.
+Re-deploy anywhere with the same two-step pattern as our airlock, mandate and
+loci deployments — VM once in the console, then
+`bash scripts/vultr_deploy.sh root@<vm-ip>`. Runbook:
+[`docs/DEPLOY.md`](docs/DEPLOY.md) §3.
 
 **2 · Recorded runs — GitHub Pages, zero backend:** once the repo is public and
 Pages is enabled (Settings → Pages → Source → GitHub Actions), the console also

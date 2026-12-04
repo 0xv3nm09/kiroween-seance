@@ -18,8 +18,8 @@ HOST="${1:?usage: vultr_deploy.sh [user@]<vm-ip>}"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 
 echo "→ syncing Séance to $HOST (:8787)"
-tar czf /tmp/seance-src.tgz \
-  --exclude=.git --exclude=.venv --exclude=runs \
+COPYFILE_DISABLE=1 tar czf /tmp/seance-src.tgz \
+  --exclude=.git --exclude=.venv --exclude=runs --exclude='._*' --exclude=.DS_Store \
   --exclude='scripts/.bench-runs' --exclude='scripts/.seed-runs' \
   --exclude='scripts/.runtime-audit-runs' \
   --exclude=.voicetmp --exclude='*.tgz' --exclude=__pycache__ \
