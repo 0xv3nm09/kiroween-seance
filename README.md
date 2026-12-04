@@ -7,6 +7,10 @@ revival with machine-generated proof that behaviour is preserved.** The proof,
 not a human and not the model, decides what ships. Booby-trapped corpses are
 refused on the slab.
 
+> 🔴 **LIVE NOW — <https://139-84-166-142.sslip.io>** · the hosted engine on a
+> Vultr VM: real séances, streamed over SSE, the cold open refuses on demand ·
+> recorded-runs mirror on [GitHub Pages](https://0xv3nm09.github.io/kiroween-seance/)
+
 Kiroween 2026 · Category **Resurrection** · MIT · Python 3.12 + Node 26 ·
 [SYSTEM_CARD.md](SYSTEM_CARD.md) · [docs/RESULTS.md](docs/RESULTS.md)
 
@@ -24,6 +28,7 @@ Kiroween 2026 · Category **Resurrection** · MIT · Python 3.12 + Node 26 ·
 ![docs](https://img.shields.io/badge/recorded%20runs-11%20s%C3%A9ances%20%C2%B7%20UC%2001%E2%80%9316-2ea44f?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-26-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![live](https://img.shields.io/badge/LIVE-139--84--166--142.sslip.io-2ea44f?style=flat-square)
 ![Kiro](https://img.shields.io/badge/built%20with-Kiro-blueviolet?style=flat-square)
 ![Kiro sessions](https://img.shields.io/badge/Kiro%20sessions-3%20recorded%20%C2%B7%2011%20events-2ea44f?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)
