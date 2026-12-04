@@ -11,7 +11,7 @@ Kiroween 2026 · Category **Resurrection** · MIT · Python 3.12 + Node 26 ·
 ![tests](https://img.shields.io/badge/tests-120%20passing-2ea44f?style=flat-square)
 ![runtime audit](https://img.shields.io/badge/runtime%20audit-46%2F46-2ea44f?style=flat-square)
 ![EARS requirements](https://img.shields.io/badge/EARS%20requirements-14%20of%2014%20proven-2ea44f?style=flat-square)
-![ledger](https://img.shields.io/badge/ledger-9%2F9%20chains%20verified-2ea44f?style=flat-square)
+![ledger](https://img.shields.io/badge/ledger-11%2F11%20chains%20verified-2ea44f?style=flat-square)
 ![gate](https://img.shields.io/badge/gate-pure%20rule%20table%20%C2%B7%20deterministic-2ea44f?style=flat-square)
 ![verdict tokens](https://img.shields.io/badge/model%20tokens%20in%20verdict-0-2ea44f?style=flat-square)
 ![consent](https://img.shields.io/badge/publishing-consent%20gated-2ea44f?style=flat-square)
