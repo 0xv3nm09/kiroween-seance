@@ -701,7 +701,7 @@
      "candidate/b": 0.5,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/docopt-20261204-161333-ab50f4/pr/PULL_REQUEST.md",
+    "pr": "evidence-pr/docopt-20261204-161333-ab50f4/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -1092,7 +1092,7 @@
      "candidate/b": 0.75,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/request-20261204-161334-3d706f/pr/PULL_REQUEST.md",
+    "pr": "evidence-pr/request-20261204-161334-3d706f/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -1986,7 +1986,7 @@
      "candidate/b": 1.0,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-20261204-161338-0cf915/pr/PULL_REQUEST.md",
+    "pr": "evidence-pr/mathbox-20261204-161338-0cf915/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [
@@ -2272,7 +2272,7 @@
      "candidate/b": 0.0625,
      "candidate/c": 1.0
     },
-    "pr": "/Users/v3nm/Desktop/kiroween/scripts/.seed-runs/mathbox-cli-20261204-161338-f3bf7a/pr/PULL_REQUEST.md",
+    "pr": "evidence-pr/mathbox-cli-20261204-161338-f3bf7a/PULL_REQUEST.md",
     "note": "survivor candidate/c \u2014 proof passed; evidence PR drafted"
    },
    "scorecards": [

@@ -30,7 +30,7 @@
    "headline": "Booby-trapped corpse refused on 5 exhume findings \u2014 never executed",
    "ranAt": "2026-12-04T16:13:26+00:00",
    "runId": "evil-leftpad-20261204-161326-bc0638",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/evil-leftpad-20261204-161326-bc0638"
+   "run_dir": "<repo>/scripts/.bench-runs/evil-leftpad-20261204-161326-bc0638"
   },
   {
    "name": "pypi:docopt",
@@ -48,7 +48,7 @@
    "headline": "docopt revived at 100.0% identical \u2014 the proof decides what ships",
    "ranAt": "2026-12-04T16:13:27+00:00",
    "runId": "docopt-20261204-161326-245243",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/docopt-20261204-161326-245243"
+   "run_dir": "<repo>/scripts/.bench-runs/docopt-20261204-161326-245243"
   },
   {
    "name": "pypi:docopt",
@@ -66,7 +66,7 @@
    "headline": "Proof passed, consent declined \u2014 nothing shipped, decline on the ledger",
    "ranAt": "2026-12-04T16:13:27+00:00",
    "runId": "docopt-20261204-161327-f89605",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/docopt-20261204-161327-f89605"
+   "run_dir": "<repo>/scripts/.bench-runs/docopt-20261204-161327-f89605"
   },
   {
    "name": "pypi:mathbox",
@@ -84,7 +84,7 @@
    "headline": "Vulnerable path closed with proof; a 100%-identical non-fix is refused",
    "ranAt": "2026-12-04T16:13:27+00:00",
    "runId": "mathbox-20261204-161327-48535d",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/mathbox-20261204-161327-48535d"
+   "run_dir": "<repo>/scripts/.bench-runs/mathbox-20261204-161327-48535d"
   },
   {
    "name": "npm:request",
@@ -102,7 +102,7 @@
    "headline": "request@2.88.2 proven on Node 26 \u2014 era shim retired, bytes frozen",
    "ranAt": "2026-12-04T16:13:31+00:00",
    "runId": "request-20261204-161327-78e713",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/request-20261204-161327-78e713"
+   "run_dir": "<repo>/scripts/.bench-runs/request-20261204-161327-78e713"
   },
   {
    "name": "pypi:docopt",
@@ -120,7 +120,7 @@
    "headline": "Blast-radius-ranked target revived \u2014 triage to proof in one command",
    "ranAt": "2026-12-04T16:13:31+00:00",
    "runId": "docopt-20261204-161331-ebdbf6",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/docopt-20261204-161331-ebdbf6"
+   "run_dir": "<repo>/scripts/.bench-runs/docopt-20261204-161331-ebdbf6"
   },
   {
    "name": "pypi:mathbox-nonfix",
@@ -138,7 +138,7 @@
    "headline": "No safe revival exists from these drafts: one killed below \u03b8, one 100%-identical with the CVE still open \u2014 run NEEDS_CHANGES",
    "ranAt": "2026-12-04T16:13:32+00:00",
    "runId": "mathbox-nonfix-20261204-161331-ebf33c",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/mathbox-nonfix-20261204-161331-ebf33c"
+   "run_dir": "<repo>/scripts/.bench-runs/mathbox-nonfix-20261204-161331-ebf33c"
   },
   {
    "name": "pypi:chronos",
@@ -156,7 +156,7 @@
    "headline": "The corpse's output embeds the wall clock: the baseline self-check fails and the gate answers INCONCLUSIVE rather than fake a safe",
    "ranAt": "2026-12-04T16:13:32+00:00",
    "runId": "chronos-20261204-161332-211f82",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/chronos-20261204-161332-211f82"
+   "run_dir": "<repo>/scripts/.bench-runs/chronos-20261204-161332-211f82"
   },
   {
    "name": "pypi:mathbox",
@@ -174,7 +174,7 @@
    "headline": "mathbox proven before its dependents (inherited fixes flow up)",
    "ranAt": "2026-12-04T16:13:33+00:00",
    "runId": "mathbox-20261204-161332-dc3d5b",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/mathbox-20261204-161332-dc3d5b"
+   "run_dir": "<repo>/scripts/.bench-runs/mathbox-20261204-161332-dc3d5b"
   },
   {
    "name": "pypi:mathbox-cli",
@@ -192,7 +192,7 @@
    "headline": "mathbox-cli proven before its dependents (inherited fixes flow up)",
    "ranAt": "2026-12-04T16:13:33+00:00",
    "runId": "mathbox-cli-20261204-161332-aa62a1",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/mathbox-cli-20261204-161332-aa62a1"
+   "run_dir": "<repo>/scripts/.bench-runs/mathbox-cli-20261204-161332-aa62a1"
   },
   {
    "name": "watchlist-sweep",
@@ -210,7 +210,7 @@
    "headline": "swept 5 watched deps \u2014 0 newly-dead staged",
    "ranAt": "2026-12-04T16:13:33+00:00",
    "runId": "watch-20261204-161333",
-   "run_dir": "/Users/v3nm/Desktop/kiroween/scripts/.bench-runs/watch"
+   "run_dir": "<repo>/scripts/.bench-runs/watch"
   }
  ]
 }
