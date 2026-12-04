@@ -155,6 +155,14 @@
               <button class="btn" id="b-revive">open the séance →</button>
               <span class="mono" style="font-size:.62rem;color:var(--faint)">live engine · fixture signals · dummy sandbox</span>
             </div>
+            <p class="mono" style="font-size:.68rem;color:var(--muted);margin:10px 2px 0;line-height:2">
+              new here? try
+              <b class="try" data-p="docopt" style="color:var(--witch);cursor:pointer">docopt</b> — a clean revival ·
+              <b class="try" data-p="evil-leftpad" style="color:var(--ember);cursor:pointer">evil-leftpad</b> — refused on the slab, never runs ·
+              <b class="try" data-p="mathbox-nonfix" style="color:var(--ember);cursor:pointer">mathbox-nonfix</b> — 100% identical, refused anyway ·
+              <b class="try" data-p="chronos" style="color:var(--azure);cursor:pointer">chronos</b> — unjudgeable, returns INCONCLUSIVE ·
+              <b class="try" data-p="request" style="color:var(--witch);cursor:pointer">request</b> — a Node 0.10 → 26 runtime jump
+            </p>
             <div class="consent" id="consent" role="alert" aria-live="polite">
               <h4>✋ Consent required — nothing ships without you</h4>
               <p id="consent-msg"></p>
@@ -323,5 +331,14 @@
 
 <script src="page.js?v=13"></script>
 <script src="app.js?v=13"></script>
+<script>
+/* new-here? names — one click fills the revive form */
+document.querySelectorAll(".try").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var i = document.getElementById("f-name");
+    if (i) { i.value = b.dataset.p; i.focus(); }
+  });
+});
+</script>
 </body>
 </html>
