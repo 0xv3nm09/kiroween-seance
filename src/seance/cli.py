@@ -180,9 +180,12 @@ def cmd_catalog(_args: argparse.Namespace) -> int:
 def cmd_serve(args: argparse.Namespace) -> int:
     import uvicorn
 
+    from seance import paths
     from seance.api import create_app
 
-    app = create_app()
+    # resolve the runs root here so the API can DISCOVER runs completed by the
+    # CLI or a previous boot — not just the ones created through this process
+    app = create_app(runs_root=paths.runs_root())
     print(f"🕯  Resurrection Console → http://{args.host}:{args.port}")
     uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
     return 0

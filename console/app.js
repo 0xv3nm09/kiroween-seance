@@ -345,7 +345,7 @@
     }
     var survivor = result.survivor;
     var rows = snap.scorecards.map(function (c) {
-      var pct = Math.round(c.identical_pct * 1000) / 10;
+      var pct = c.identical_pct == null ? "—" : Math.round(c.identical_pct * 1000) / 10;
       var kept = c.candidate === survivor;
       var verdict = kept && result.status === "safe-to-fork"
         ? '<span class="ok mono">✓ SAFE_TO_FORK</span>'
@@ -355,7 +355,7 @@
       }
       return '<div class="cand ' + (kept ? "kept" : "killed") + '">' +
         '<span class="br">' + c.candidate + "</span>" +
-        '<span>' + pct + "% identical · " + c.examples + " inputs · api_diff " + c.api_diff +
+        '<span>' + pct + "% identical · " + c.examples + " inputs · api_diff " + (c.api_diff == null ? "—" : c.api_diff) +
         ' · <span class="mono" style="font-size:.68rem">' + escapeHtml(c.containment) + "</span></span>" +
         verdict + "</div>";
     }).join("");
