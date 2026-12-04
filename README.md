@@ -46,13 +46,14 @@ runs; anything that is fixture data is labelled as such.
 
 ## See it four ways
 
-**1 · Live deployment — the full product, LIVE NOW:**
-**<http://139.84.166.142:8787>** — a Vultr VM (Delhi NCR, `vc2-1c-1gb` ≈ $5/mo
-hourly-billed) running the console with live séances streamed over SSE, parked
-at the consent gate until a human approves. Try the cold open there:
-`POST /api/revive {"name":"evil-leftpad"}` → `refused`, execution log empty.
-Re-deploy anywhere with the same two-step pattern as our airlock, mandate and
-loci deployments — VM once in the console, then
+**1 · Live deployment — the full product, LIVE NOW over HTTPS:**
+**<https://139-84-166-142.sslip.io>** (auto-provisioned Let's Encrypt on a
+sslip.io wildcard — the same Caddy pattern as our airlock, mandate and loci
+deployments; direct engine: <http://139.84.166.142:8787>). A Vultr VM (Delhi
+NCR, `vc2-1c-1gb` ≈ $5/mo hourly-billed) running the console with live
+séances streamed over SSE, parked at the consent gate until a human approves.
+Try the cold open there: `POST /api/revive {"name":"evil-leftpad"}` →
+`refused`, execution log empty. Redeploy anywhere:
 `bash scripts/vultr_deploy.sh root@<vm-ip>`. Runbook:
 [`docs/DEPLOY.md`](docs/DEPLOY.md) §3.
 

@@ -28,10 +28,11 @@ COPYFILE_DISABLE=1 tar czf /tmp/seance-src.tgz \
 scp -q /tmp/seance-src.tgz "$HOST:/tmp/seance-src.tgz"
 rm -f /tmp/seance-src.tgz
 
-ssh "$HOST" 'bash -s' <<'REMOTE'
+ssh "$HOST" 'bash -s' -- "$IP" <<'REMOTE'
 set -euo pipefail
+IP="$1"
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq && apt-get install -y -qq curl ca-certificates git ufw > /dev/null
+apt-get update -qq && apt-get install -y -qq curl ca-certificates git ufw caddy > /dev/null
 curl -LsSf https://astral.sh/uv/install.sh | sh > /dev/null 2>&1
 export PATH="$HOME/.local/bin:$PATH"
 curl -fsSL https://deb.nodesource.com/setup_26.x | bash - > /dev/null 2>&1
@@ -60,7 +61,16 @@ WantedBy=multi-user.target
 UNIT
 systemctl daemon-reload && systemctl enable --now seance
 
+# HTTPS — Caddy + sslip.io wildcard: https://<dashed-ip>.sslip.io
+# (the airlock / mandate / loci pattern; Let's Encrypt is automatic)
+cat > /etc/caddy/Caddyfile <<CADDY
+https://$(echo "$IP" | tr '.' '-').sslip.io {
+    reverse_proxy 127.0.0.1:8787
+}
+CADDY
+systemctl reload caddy
 ufw allow 22/tcp > /dev/null && ufw allow 8787/tcp > /dev/null
+ufw allow 80/tcp > /dev/null && ufw allow 443/tcp > /dev/null
 yes | ufw enable > /dev/null 2>&1 || true
 sleep 2 && systemctl is-active seance
 REMOTE
@@ -68,13 +78,17 @@ REMOTE
 echo "── verify"
 sleep 2
 IP="${HOST##*@}"
+HTTPS_URL="https://$(echo "$IP" | tr '.' '-').sslip.io"
 curl -sf "http://$IP:8787/api/catalog" | head -c 120; echo
-curl -s -o /dev/null -w "   home page: HTTP %{http_code}\n" "http://$IP:8787/"
+curl -sf --max-time 30 "$HTTPS_URL/api/catalog" | head -c 120; echo
+curl -s -o /dev/null -w "   http  :$IP:8787 → %{http_code}\n" "http://$IP:8787/"
+curl -s -o /dev/null -w "   https $HTTPS_URL → %{http_code}\n" "$HTTPS_URL/"
 
 cat <<OUT
 
 ──────────────────────────────────────────────────────────────
-  LIVE: http://$IP:8787
+  LIVE (https): $HTTPS_URL
+  LIVE (direct): http://$IP:8787
   ssh: ssh $HOST    logs: ssh $HOST journalctl -u seance
   destroy when judging is done (Vultr console → instance → destroy)
 ──────────────────────────────────────────────────────────────
