@@ -1,21 +1,37 @@
 # Posters
 
-## `seance-poster.png` — the main project poster
+Two, for two jobs. Every figure on both is read out of the repo, not written
+for the poster.
 
-2048 × 3072 (2:3). Every figure on it is read from the repo, not authored:
+## `seance-poster-landscape.png` — the judge one-sheet
 
-| On the poster | Source |
-|---|---|
-| 63.7M blast radius · 13 corpses · 926,432 dependents | `console/seed.json` → `catalog[]` |
-| 11 / 11 ledger chains verified · 3.94 s engine time · 16 inputs per séance | `benchmarks/latest.json` → `metrics` |
-| 0 model tokens in the verdict | `src/seance/gate.py` imports `models` only |
-| The eight recorded séances and their verdicts | `console/seed.json` → `runs[]` |
-| 120 tests | `tests/` |
+4800 × 3440. Dense, technical, scannable: what works, how, and the numbers
+behind it. The format judges can read in thirty seconds.
+
+| Section | What it shows | Source |
+|---|---|---|
+| Six KPI tiles | blast radius, dependents, open CVEs, candidates → survivors, model tokens, engine time | `console/seed.json`, `benchmarks/latest.json` |
+| 01 · The gate, in rule order | the six ordered rules with **real hit counts**, replayed over all 20 recorded candidates | `src/seance/gate.py` + `seed.json` scorecards |
+| 02 · Three seats | Archaeologist, Surgeon, Coroner, the gate, the sandbox | `src/seance/seats/`, `gate.py`, `sandbox/` |
+| 03 · Every verdict recorded | all eight séances, verdict and identical-% | `seed.json` → `runs[]` |
+| 04 · Kiro at work | 11 logged events across 3 sessions | `console/kiro-activity.json` |
+| Use-case strip | all sixteen | `evidence/UC-INDEX.md` |
+
+The rule hit counts are a replay, not a transcription: the gate's rule order is
+applied to every recorded scorecard, and it reproduces every stored verdict.
+R-01 reads 0 because the malicious corpse was refused at the exhume screen and
+never reached the gate.
+
+## `seance-poster.png` — the title poster
+
+2048 × 3072 portrait. The hook, three headline numbers, and the run table.
+
+---
+
+Both carry the refusals on purpose. `mathbox-nonfix` is 100% behaviour-identical
+and refused because the CVE class never closed; `chronos` is INCONCLUSIVE
+because it changes under observation. A poster showing only successes would
+argue against the gate it exists to demonstrate.
 
 Regenerate the numbers before re-exporting if the seed or the benchmark is
 re-run: `scripts/generate_seed.py`, `scripts/record_benchmarks.py`.
-
-The two refusal rows are deliberate. `pypi:mathbox-nonfix` is 100% behaviour-
-identical and still refused, because the CVE class did not close; `pypi:chronos`
-is INCONCLUSIVE because the corpse changes under observation. A poster that
-showed only the successes would argue against the gate it exists to demonstrate.
